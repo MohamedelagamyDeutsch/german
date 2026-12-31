@@ -139,6 +139,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lessonnote ul.notelist{margin:4px 0 0;padding-inline-start:20px}
 .lessonnote ul.notelist li{margin:3px 0}
 .noteedit{display:flex;gap:6px;margin:0 2px 10px;flex-wrap:wrap}
+.subhead{display:flex;align-items:center;gap:8px;margin:14px 2px 4px;padding:8px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.subhead .st{flex:1;min-width:0;font-weight:800;font-size:.87rem;unicode-bidi:plaintext;text-align:start}
+.subhead .sn{font-size:.74rem;color:var(--muted);font-weight:800}
+.subhead .ib{width:30px;height:30px;font-size:.8rem}
+.empty.sm{padding:14px 10px;font-size:.84rem}
 .grouphead{font-size:.78rem;color:var(--muted);font-weight:800;margin:14px 4px 2px;unicode-bidi:plaintext;text-align:start}
 .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:.9rem}
 
@@ -200,7 +205,7 @@ body[data-theme="light"] #toast{background:#1b2237;color:#fff}
 <div class="wrap" id="app"></div>
 <div id="toast"></div>
 
-<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[{"id":"a1","emoji":"📘","title":"المستوى A1","sub":"","lessons":[{"id":"l1","title":"درس التحيات","note":"8. Wie geht es ___? (رسمي)\nالمطلوب منك في الموضوع ده\nمش عايزك تحفظ الكلمات بس، لازم تقدر:\n- تقدم نفسك لمدة دقيقة أو دقيقتين من غير ما تبص.\n- تسأل أي شخص عن بياناته.\n- تتكلم رسمي وغير رسمي.\n- تكتب إيميل تعارف.\n- تفهم شخص بيقدم نفسه بالألماني.\n- تجيب 100% في الاختبار."},{"id":"l2","title":"الحروف","note":"حرف ß بيتنطق زي ss، يعني «س»، مش «باء».\nبعد صوت طويل أو صوت مركب بنستخدم ß غالبًا، وبعد الصوت القصير بنستخدم ss.\nأهم الحروف المركبة — أولًا: SCH — بتتنطق «ش».\nالنطق العربي للمساعدة فقط، خصوصًا الأصوات اللي مش موجودة عندنا."}],"items":[{"de":"Wie geht es Ihnen?","ar":"إزيك؟ — رسمي","pr":"ڤي جيت إس إينِن","lesson":"l1"},{"de":"heißen","ar":"يُدعى","pr":"هايْسن","lesson":"l2"},{"de":"groß","ar":"كبير","pr":"جروس","lesson":"l2"},{"de":"die Straße","ar":"الشارع","pr":"دي شتراسه","lesson":"l2"},{"de":"weiß","ar":"أبيض — يعرف","pr":"ڤايس","lesson":"l2"},{"de":"draußen","ar":"بره","pr":"دراوسن","lesson":"l2"},{"de":"fleißig","ar":"مجتهد","pr":"فلايسيخ","lesson":"l2"},{"de":"Fuß","ar":"قدم","pr":"فوس","lesson":"l2"},{"de":"Fluss","ar":"نهر","pr":"فلوس","lesson":"l2"},{"de":"Schule","ar":"مدرسة","pr":"شوله","lesson":"l2"},{"de":"schön","ar":"جميل","pr":"شون","lesson":"l2"},{"de":"schreiben","ar":"يكتب","pr":"شرايبن","lesson":"l2"},{"de":"sprechen","ar":"يتكلم","pr":"شبريخن","lesson":"l2"},{"de":"schwimmen","ar":"يسبح","pr":"شفِمّن","lesson":"l2"},{"de":"die Tasche","ar":"شنطة","pr":"تاشه","lesson":"l2"},{"de":"der Tisch","ar":"ترابيزة","pr":"تِش","lesson":"l2"},{"de":"schnell","ar":"سريع","pr":"شنِل","lesson":"l2"},{"de":"die Küche","ar":"المطبخ","pr":"دي كوخه","lesson":"l2"},{"de":"zurück","ar":"راجع","pr":"تسو روك","lesson":"l2"}]}]}</script>
+<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[{"id":"a1","emoji":"📘","title":"المستوى A1","sub":"","lessons":[{"id":"l1","title":"درس التحيات","note":"8. Wie geht es ___? (رسمي)\nالمطلوب منك في الموضوع ده\nمش عايزك تحفظ الكلمات بس، لازم تقدر:\n- تقدم نفسك لمدة دقيقة أو دقيقتين من غير ما تبص.\n- تسأل أي شخص عن بياناته.\n- تتكلم رسمي وغير رسمي.\n- تكتب إيميل تعارف.\n- تفهم شخص بيقدم نفسه بالألماني.\n- تجيب 100% في الاختبار."},{"id":"l3","title":"الحروف والنطق","groups":[{"id":"g0","title":"الحروف العادية (Das Alphabet)"},{"id":"g1","title":"الحروف المتحركة – Vokale","note":"A E I O U — الحروف دي ممكن تتنطق بصوت طويل أو قصير، والفرق بينهم ممكن يغير معنى الكلمة.\n\nإزاي تعرف الصوت طويل ولا قصير؟\n- الحرف المكرر غالبًا صوته طويل: Saal.\n- وجود h بعد حرف متحرك ممكن يطوّل الصوت: Zahl.\n- حرف متحرك وبعده حرفان ساكنان غالبًا صوته قصير: Mutter.\n- فيه استثناءات، فلازم تسمع الكلمة كمان."},{"id":"g2","title":"صوت ö","note":"1. انطق صوت e.\n2. خلي لسانك في نفس المكان.\n3. ضم شفايفك كأنك بتنطق o.\n4. اطلع الصوت من غير ما تحرك لسانك للخلف."},{"id":"g3","title":"صوت ü"},{"id":"g4","title":"حرف ß","note":"حرف ß بيتنطق زي ss، يعني «س»، مش «باء».\nبعد صوت طويل أو صوت مركب بنستخدم ß غالبًا، وبعد الصوت القصير بنستخدم ss."},{"id":"g5","title":"SCH","note":"أولًا: SCH — بتتنطق «ش»."},{"id":"g6","title":"صوت ich","note":"النوع الأول: صوت ich — بعد i وe وä وö وü غالبًا بيطلع صوت احتكاكي من منتصف اللسان، قريب من ش خفيفة جدًا، لكنه مش ش ولا خ عربية."},{"id":"g7","title":"صوت ach","note":"النوع الثاني: صوت ach — بعد a وo وu وau غالبًا بيتنطق قريب من الخاء العربية."},{"id":"g8","title":"تدريب مهم","note":"اقرأ الأزواج دي وركز في اختلاف الصوت — ich – ach · nicht – Nacht · Bücher – Buch · sprechen – machen · möchten – machen"},{"id":"g9","title":"EI","note":"ثالثًا: EI — بتتنطق «آي»."},{"id":"g10","title":"IE","note":"رابعًا: IE — بتتنطق «إي» طويلة."},{"id":"g11","title":"أمثلة للمقارنة","note":"mein — بتاعي\nmir — لي\nzwei — اتنين\nvier — أربعة\nschreiben — يكتب\nspielen — يلعب"},{"id":"g12","title":"EU و ÄU","note":"خامسًا: EU و ÄU — الاتنين تقريبًا بيتنطقوا «أوي»."},{"id":"g13","title":"SP","note":"سادسًا: SP — لما تيجي في بداية الكلمة أو المقطع غالبًا بتتنطق «شپ»، والـ p هنا پ مش ب. لكن في كلمات زي die Wespe الصوت مختلف، والـ s مش ش."},{"id":"g14","title":"ST","note":"سابعًا: ST — في بداية الكلمة أو المقطع غالبًا بتتنطق «شت». لكن في ist وfest بتنطق «سْت» عادي."}]}],"items":[{"de":"Wie geht es Ihnen?","ar":"إزيك؟ — رسمي","pr":"ڤي جيت إس إينِن","lesson":"l1"},{"de":"A","ar":"آ","pr":"","lesson":"l3","group":"g0"},{"de":"B","ar":"بيه","pr":"","lesson":"l3","group":"g0"},{"de":"C","ar":"تسيه","pr":"","lesson":"l3","group":"g0"},{"de":"D","ar":"ديه","pr":"","lesson":"l3","group":"g0"},{"de":"E","ar":"إيه","pr":"","lesson":"l3","group":"g0"},{"de":"F","ar":"إف","pr":"","lesson":"l3","group":"g0"},{"de":"G","ar":"جيه","pr":"","lesson":"l3","group":"g0"},{"de":"H","ar":"ها","pr":"","lesson":"l3","group":"g0"},{"de":"I","ar":"إي","pr":"","lesson":"l3","group":"g0"},{"de":"J","ar":"يوت","pr":"","lesson":"l3","group":"g0"},{"de":"K","ar":"كا","pr":"","lesson":"l3","group":"g0"},{"de":"L","ar":"إل","pr":"","lesson":"l3","group":"g0"},{"de":"M","ar":"إم","pr":"","lesson":"l3","group":"g0"},{"de":"N","ar":"إن","pr":"","lesson":"l3","group":"g0"},{"de":"O","ar":"أو","pr":"","lesson":"l3","group":"g0"},{"de":"P","ar":"پيه","pr":"","lesson":"l3","group":"g0"},{"de":"Q","ar":"كو","pr":"","lesson":"l3","group":"g0"},{"de":"R","ar":"إر","pr":"","lesson":"l3","group":"g0"},{"de":"S","ar":"إس","pr":"","lesson":"l3","group":"g0"},{"de":"T","ar":"تيه","pr":"","lesson":"l3","group":"g0"},{"de":"U","ar":"أوو","pr":"","lesson":"l3","group":"g0"},{"de":"V","ar":"فاو","pr":"","lesson":"l3","group":"g0"},{"de":"W","ar":"فيه","pr":"","lesson":"l3","group":"g0"},{"de":"X","ar":"إكس","pr":"","lesson":"l3","group":"g0"},{"de":"Y","ar":"إبسيلون","pr":"","lesson":"l3","group":"g0"},{"de":"Z","ar":"تسِت","pr":"","lesson":"l3","group":"g0"},{"de":"Ä","ar":"آ أوملاوت","pr":"","lesson":"l3","group":"g0"},{"de":"Ö","ar":"أو أوملاوت","pr":"","lesson":"l3","group":"g0"},{"de":"Ü","ar":"أوو أوملاوت","pr":"","lesson":"l3","group":"g0"},{"de":"ß","ar":"إس تسِت","pr":"","lesson":"l3","group":"g0"},{"de":"die Stadt","ar":"المدينة","pr":"دي شتات","lesson":"l3","group":"g1"},{"de":"der Staat","ar":"الدولة","pr":"دير شتات","lesson":"l3","group":"g1"},{"de":"offen","ar":"مفتوح","pr":"أوفن","lesson":"l3","group":"g1"},{"de":"der Ofen","ar":"الفرن","pr":"دير أوفن","lesson":"l3","group":"g1"},{"de":"bitten","ar":"يطلب","pr":"بتن","lesson":"l3","group":"g1"},{"de":"bieten","ar":"يعرض","pr":"بيتن","lesson":"l3","group":"g1"},{"de":"die Ratte","ar":"الجرذ","pr":"دي راته","lesson":"l3","group":"g1"},{"de":"raten","ar":"ينصح — يخمّن","pr":"راتن","lesson":"l3","group":"g1"},{"de":"hören","ar":"يسمع","pr":"هورن","lesson":"l3","group":"g2"},{"de":"können","ar":"يستطيع","pr":"كونن","lesson":"l3","group":"g2"},{"de":"möchten","ar":"يود","pr":"موشتِن","lesson":"l3","group":"g2"},{"de":"die Wohnungstür","ar":"باب الشقة","pr":"دي ڤونونجستور","lesson":"l3","group":"g2"},{"de":"zwölf","ar":"١٢","pr":"تسڤولف","lesson":"l3","group":"g2"},{"de":"öffnen","ar":"يفتح","pr":"أوفنن","lesson":"l3","group":"g2"},{"de":"müde","ar":"تعبان","pr":"مويده","lesson":"l3","group":"g3"},{"de":"fünf","ar":"خمسة","pr":"فونف","lesson":"l3","group":"g3"},{"de":"für","ar":"لأجل","pr":"فور","lesson":"l3","group":"g3"},{"de":"über","ar":"فوق — عن","pr":"أوبر","lesson":"l3","group":"g3"},{"de":"früh","ar":"بدري","pr":"فرو","lesson":"l3","group":"g3"},{"de":"die Tür","ar":"الباب","pr":"دي تور","lesson":"l3","group":"g3"},{"de":"die Küche","ar":"المطبخ","pr":"دي كوخه","lesson":"l3","group":"g3"},{"de":"zurück","ar":"راجع","pr":"تسو روك","lesson":"l3","group":"g3"},{"de":"heißen","ar":"يُدعى","pr":"هايْسن","lesson":"l3","group":"g4"},{"de":"groß","ar":"كبير","pr":"جروس","lesson":"l3","group":"g4"},{"de":"die Straße","ar":"الشارع","pr":"دي شتراسه","lesson":"l3","group":"g4"},{"de":"weiß","ar":"أبيض — يعرف","pr":"ڤايس","lesson":"l3","group":"g4"},{"de":"draußen","ar":"بره","pr":"دراوسن","lesson":"l3","group":"g4"},{"de":"fleißig","ar":"مجتهد","pr":"فلايسيخ","lesson":"l3","group":"g4"},{"de":"Fuß","ar":"قدم","pr":"فوس","lesson":"l3","group":"g4"},{"de":"Fluss","ar":"نهر","pr":"فلوس","lesson":"l3","group":"g4"},{"de":"Schule","ar":"مدرسة","pr":"شوله","lesson":"l3","group":"g5"},{"de":"schön","ar":"جميل","pr":"شون","lesson":"l3","group":"g5"},{"de":"schreiben","ar":"يكتب","pr":"شرايبن","lesson":"l3","group":"g5"},{"de":"sprechen","ar":"يتكلم","pr":"شبريخن","lesson":"l3","group":"g5"},{"de":"schwimmen","ar":"يسبح","pr":"شفِمّن","lesson":"l3","group":"g5"},{"de":"die Tasche","ar":"شنطة","pr":"تاشه","lesson":"l3","group":"g5"},{"de":"der Tisch","ar":"ترابيزة","pr":"تِش","lesson":"l3","group":"g5"},{"de":"schnell","ar":"سريع","pr":"شنِل","lesson":"l3","group":"g5"},{"de":"ich","ar":"أنا","pr":"إش","lesson":"l3","group":"g6"},{"de":"mich","ar":"إياي","pr":"مِش","lesson":"l3","group":"g6"},{"de":"dich","ar":"إياك","pr":"دِش","lesson":"l3","group":"g6"},{"de":"richtig","ar":"صحيح","pr":"ريشتِش","lesson":"l3","group":"g6"},{"de":"wichtig","ar":"مهم","pr":"ڤيشتِش","lesson":"l3","group":"g6"},{"de":"die Milch","ar":"اللبن","pr":"دي ميلش","lesson":"l3","group":"g6"},{"de":"nicht","ar":"ليس","pr":"نيشت","lesson":"l3","group":"g6"},{"de":"machen","ar":"يعمل","pr":"ماخن","lesson":"l3","group":"g7"},{"de":"lachen","ar":"يضحك","pr":"لاخن","lesson":"l3","group":"g7"},{"de":"das Buch","ar":"الكتاب","pr":"داس بوخ","lesson":"l3","group":"g7"},{"de":"auch","ar":"أيضًا","pr":"أوخ","lesson":"l3","group":"g7"},{"de":"die Woche","ar":"الأسبوع","pr":"دي ڤوخه","lesson":"l3","group":"g7"},{"de":"die Tochter","ar":"البنت","pr":"دي توختر","lesson":"l3","group":"g7"},{"de":"brauchen","ar":"يحتاج","pr":"براوخن","lesson":"l3","group":"g7"},{"de":"mein","ar":"بتاعي","pr":"ماين","lesson":"l3","group":"g9"},{"de":"dein","ar":"بتاعك","pr":"داين","lesson":"l3","group":"g9"},{"de":"ein","ar":"واحد — أداة نكرة","pr":"آين","lesson":"l3","group":"g9"},{"de":"kein","ar":"لا يوجد — نفي","pr":"كاين","lesson":"l3","group":"g9"},{"de":"bleiben","ar":"يبقى","pr":"بلايبن","lesson":"l3","group":"g9"},{"de":"arbeiten","ar":"يشتغل","pr":"أربايتن","lesson":"l3","group":"g9"},{"de":"die Zeit","ar":"الوقت","pr":"دي تسايت","lesson":"l3","group":"g9"},{"de":"das Fleisch","ar":"اللحمة","pr":"داس فلايش","lesson":"l3","group":"g9"},{"de":"zwei","ar":"اتنين","pr":"تسڤاي","lesson":"l3","group":"g9"},{"de":"sie","ar":"هي — هم","pr":"زي","lesson":"l3","group":"g10"},{"de":"wie","ar":"إزاي","pr":"ڤي","lesson":"l3","group":"g10"},{"de":"vier","ar":"أربعة","pr":"فير","lesson":"l3","group":"g10"},{"de":"lieben","ar":"يحب","pr":"ليبن","lesson":"l3","group":"g10"},{"de":"spielen","ar":"يلعب","pr":"شپيلن","lesson":"l3","group":"g10"},{"de":"wieder","ar":"مرة تانية","pr":"ڤيدر","lesson":"l3","group":"g10"},{"de":"der Brief","ar":"الجواب","pr":"دير بريف","lesson":"l3","group":"g10"},{"de":"das Bier","ar":"البيرة","pr":"داس بير","lesson":"l3","group":"g10"},{"de":"viel","ar":"كثير","pr":"فيل","lesson":"l3","group":"g10"},{"de":"fliegen","ar":"يطير","pr":"فليجن","lesson":"l3","group":"g10"},{"de":"mir","ar":"لي","pr":"مير","lesson":"l3","group":"g11"},{"de":"heute","ar":"النهارده","pr":"هويتِه","lesson":"l3","group":"g12"},{"de":"neun","ar":"تسعة","pr":"نوين","lesson":"l3","group":"g12"},{"de":"neu","ar":"جديد","pr":"نوي","lesson":"l3","group":"g12"},{"de":"deutsch","ar":"ألماني","pr":"دويتش","lesson":"l3","group":"g12"},{"de":"die Leute","ar":"الناس","pr":"دي لويتِه","lesson":"l3","group":"g12"},{"de":"teuer","ar":"غالي","pr":"تويِر","lesson":"l3","group":"g12"},{"de":"die Freunde","ar":"الأصحاب","pr":"دي فروينده","lesson":"l3","group":"g12"},{"de":"die Häuser","ar":"البيوت","pr":"دي هويزر","lesson":"l3","group":"g12"},{"de":"die Bäume","ar":"الأشجار","pr":"دي بويمه","lesson":"l3","group":"g12"},{"de":"die Räume","ar":"الغرف","pr":"دي رويمه","lesson":"l3","group":"g12"},{"de":"Sport","ar":"رياضة","pr":"شپورت","lesson":"l3","group":"g13"},{"de":"spät","ar":"متأخر","pr":"شپيت","lesson":"l3","group":"g13"},{"de":"sparen","ar":"يوفر","pr":"شپارن","lesson":"l3","group":"g13"},{"de":"der Spaß","ar":"المتعة","pr":"دير شپاس","lesson":"l3","group":"g13"},{"de":"die Sprache","ar":"اللغة","pr":"دي شپراخه","lesson":"l3","group":"g13"},{"de":"stehen","ar":"يقف","pr":"شتيهن","lesson":"l3","group":"g14"},{"de":"studieren","ar":"يدرس في الجامعة","pr":"شتوديرن","lesson":"l3","group":"g14"},{"de":"der Student","ar":"الطالب الجامعي","pr":"دير شتودنت","lesson":"l3","group":"g14"},{"de":"stark","ar":"قوي","pr":"شتارك","lesson":"l3","group":"g14"},{"de":"der Stuhl","ar":"الكرسي","pr":"دير شتول","lesson":"l3","group":"g14"},{"de":"starten","ar":"يبدأ","pr":"شتارتن","lesson":"l3","group":"g14"}]}]}</script>
 
 <script>
 (function(){
@@ -209,7 +214,7 @@ var BASE;
 try { BASE = JSON.parse(document.getElementById('data').textContent); }
 catch(e){ BASE = {site:{title:'الألماني بتاعي',subtitle:''},sections:[]}; }
 
-var CK='de_a1_content_v4', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
+var CK='de_a1_content_v5', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
 var storeOK = true;
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ storeOK=false; return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ storeOK=false; toast('الجهاز ده مش بيحفظ التعديلات — نزّل الموقع بعد أي تعديل'); } }
@@ -234,6 +239,8 @@ function totalWords(){ var n=0; content.sections.forEach(function(s){ n+=s.items
 function learnedCount(){ var n=0; content.sections.forEach(function(s){ s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) n++; }); }); return n; }
 function secById(id){ for(var i=0;i<content.sections.length;i++) if(content.sections[i].id===id) return content.sections[i]; return null; }
 function lessonsOf(s){ if(!Array.isArray(s.lessons)) s.lessons=[]; return s.lessons; }
+function groupsOf(L){ if(!Array.isArray(L.groups)) L.groups=[]; return L.groups; }
+function groupById(L,id){ var gs=groupsOf(L); for(var i=0;i<gs.length;i++){ if(gs[i].id===id) return gs[i]; } return null; }
 function lessonById(s,id){ var ls=lessonsOf(s); for(var i=0;i<ls.length;i++){ if(ls[i].id===id) return ls[i]; } return null; }
 function wordsIn(s,lid){
   return s.items.filter(function(it){
@@ -391,9 +398,38 @@ function renderSection(id){
         html+='<div class="noteedit">'
             + '<button class="btn sm" data-act="editnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">'+(L.note?'✎ عدّل الملاحظة':'＋ ملاحظة')+'</button>'
             + (L.note?'<button class="btn sm" data-act="delnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">✕ امسح الملاحظة</button>':'')
+            + '<button class="btn sm" data-act="addgroup" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">＋ مجموعة</button>'
             + '</div>';
       }
-      if(items.length){
+      var gs=groupsOf(L);
+      if(gs.length){
+        gs.forEach(function(G){
+          var gi=items.filter(function(it){ return it.group===G.id; });
+          html+='<div class="subhead"><span class="st">'+esc(G.title)+'</span><span class="sn">'+gi.length+'</span>'
+              + (editMode?'<button class="ib del" data-act="delgroup" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" data-gid="'+esc(G.id)+'" aria-label="مسح المجموعة">✕</button>':'')
+              + '</div>';
+          if(G.note) html+=noteHTML(G.note);
+          if(editMode){
+            html+='<div class="noteedit">'
+                + '<button class="btn sm" data-act="editgnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" data-gid="'+esc(G.id)+'">'+(G.note?'✎ عدّل الملاحظة':'＋ ملاحظة')+'</button>'
+                + (G.note?'<button class="btn sm" data-act="delgnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" data-gid="'+esc(G.id)+'">✕ امسح الملاحظة</button>':'')
+                + '</div>';
+          }
+          if(gi.length){
+            html+='<div class="list">';
+            gi.forEach(function(it){ html+=rowHTML(s,it,editMode); });
+            html+='</div>';
+          } else {
+            html+='<div class="empty sm">مفيش كلمات في المجموعة دي.</div>';
+          }
+        });
+        var rest=items.filter(function(it){ return !it.group || !groupById(L,it.group); });
+        if(rest.length){
+          html+='<div class="subhead"><span class="st">كلمات من غير مجموعة</span><span class="sn">'+rest.length+'</span></div><div class="list">';
+          rest.forEach(function(it){ html+=rowHTML(s,it,editMode); });
+          html+='</div>';
+        }
+      } else if(items.length){
         html+='<div class="list">';
         items.forEach(function(it){ html+=rowHTML(s,it,editMode); });
         html+='</div>';
@@ -498,8 +534,17 @@ function addWordDialog(sid){
     + '<label>النطق بالعربي (اختياري)</label><input id="w-pr" placeholder="دي شتراسه">'
     + '<label>القسم</label><select id="w-sec">'+opts+'</select>'
     + '<label>الدرس</label><select id="w-les"></select>'
+    + '<label>المجموعة</label><select id="w-grp"></select>'
     + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="w-save">حفظ</button></div>'
   );
+  function fillGroups(){
+    var s=secById(d.querySelector('#w-sec').value);
+    var L=s?lessonById(s,d.querySelector('#w-les').value):null;
+    var gs=L?groupsOf(L):[];
+    var h='<option value="">بدون مجموعة</option>';
+    gs.forEach(function(G){ h+='<option value="'+esc(G.id)+'">'+esc(G.title)+'</option>'; });
+    d.querySelector('#w-grp').innerHTML=h;
+  }
   function fillLessons(){
     var s=secById(d.querySelector('#w-sec').value);
     var ls=s?lessonsOf(s):[];
@@ -508,9 +553,11 @@ function addWordDialog(sid){
     var sel=d.querySelector('#w-les');
     sel.innerHTML=h;
     if(ls.length) sel.value=ls[0].id;
+    fillGroups();
   }
   fillLessons();
   d.querySelector('#w-sec').onchange=fillLessons;
+  d.querySelector('#w-les').onchange=fillGroups;
   d.querySelector('[data-close]').onclick=function(){ d.close(); };
   d.querySelector('#w-save').onclick=function(){
     var de=d.querySelector('#w-de').value.trim();
@@ -518,14 +565,37 @@ function addWordDialog(sid){
     var pr=d.querySelector('#w-pr').value.trim();
     var sid2=d.querySelector('#w-sec').value;
     var lid=d.querySelector('#w-les').value||'';
+    var gid=d.querySelector('#w-grp').value||'';
     if(!de||!ar){ toast('اكتب الكلمة الألماني والعربي'); return; }
     var s=secById(sid2);
     if(!s) return;
     if(lid && !lessonById(s,lid)) lid='';
-    s.items.push({de:de,ar:ar,pr:pr,lesson:lid});
+    var L2=lid?lessonById(s,lid):null;
+    if(gid && (!L2 || !groupById(L2,gid))) gid='';
+    var it={de:de,ar:ar,pr:pr};
+    if(lid) it.lesson=lid;
+    if(gid) it.group=gid;
+    s.items.push(it);
     saveContent(); d.close(); toast('اتضافت ✓'); render();
   };
   setTimeout(function(){ d.querySelector('#w-de').focus(); },50);
+}
+function addGroupDialog(sid,lid){
+  var s=secById(sid); if(!s) return;
+  var L=lessonById(s,lid); if(!L) return;
+  var d=dialog(
+    '<h3>مجموعة جديدة في «'+esc(L.title)+'»</h3>'
+    + '<label>اسم المجموعة</label><input id="g-t" placeholder="حروف متحركة">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="g-save">إنشاء</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#g-save').onclick=function(){
+    var t=d.querySelector('#g-t').value.trim();
+    if(!t){ toast('اكتب اسم المجموعة'); return; }
+    groupsOf(L).push({id:'g'+Date.now().toString(36), title:t});
+    saveContent(); d.close(); toast('اتعملت ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#g-t').focus(); },50);
 }
 function addLessonDialog(sid){
   var s=secById(sid);
@@ -544,21 +614,24 @@ function addLessonDialog(sid){
   };
   setTimeout(function(){ d.querySelector('#l-t').focus(); },50);
 }
-function noteDialog(sid,lid){
+function noteDialog(sid,lid,gid){
   var s=secById(sid); if(!s) return;
   var L=lessonById(s,lid); if(!L) return;
+  var G=gid?groupById(L,gid):null;
+  if(gid && !G) return;
+  var tgt=G||L;
   var d=dialog(
-    '<h3>ملاحظة «'+esc(L.title)+'»</h3>'
+    '<h3>ملاحظة «'+esc(tgt.title)+'»</h3>'
     + '<label>النص — كل سطر بيظهر في سطر لوحده، وابدأ السطر بـ - عشان يطلع نقطة</label>'
     + '<textarea id="n-t"></textarea>'
     + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="n-save">حفظ</button></div>'
   );
   var ta=d.querySelector('#n-t');
-  ta.value=L.note||'';
+  ta.value=tgt.note||'';
   d.querySelector('[data-close]').onclick=function(){ d.close(); };
   d.querySelector('#n-save').onclick=function(){
     var v=ta.value.replace(/\r\n/g,'\n').replace(/\s+$/,'');
-    if(v) L.note=v; else delete L.note;
+    if(v) tgt.note=v; else delete tgt.note;
     saveContent(); d.close(); render(); toast(v?'اتحفظت ✓':'اتمسحت');
   };
   setTimeout(function(){ ta.focus(); },50);
@@ -589,6 +662,7 @@ function helpDialog(){
     + '<p>افتح أي قسم ← <b>＋ كلمة</b> ← اكتب الألماني والعربي ← اختار الدرس ← حفظ.</p>'
     + '<h4>2) ضيف درس جوه القسم</h4>'
     + '<p>افتح القسم ← <b>＋ درس</b> ← اكتب اسم الدرس ← إنشاء. الكلمة بتتحط تحت الدرس اللي تختاره من قائمة «الدرس».</p>'
+    + '<p>وعايز تقسّم الدرس لمجموعات؟ دوس <b>✎ تعديل</b> جوه القسم ← <b>＋ مجموعة</b> تحت الدرس ← اكتب اسم المجموعة. وبعد كده في «＋ كلمة» اختار المجموعة من قائمة «المجموعة».</p>'
     + '<h4>3) ضيف ملاحظة تحت الدرس</h4>'
     + '<p>دوس <b>✎ تعديل</b> جوه القسم ← <b>＋ ملاحظة</b> تحت الدرس ← اكتب النص. كل سطر بيظهر في سطر، وابدأ السطر بـ <code>-</code> عشان يطلع نقطة.</p>'
     + '<h4>4) ضيف قسم</h4>'
@@ -666,6 +740,26 @@ document.addEventListener('click',function(e){
   if(act==='clearq'){ var qi=document.getElementById('q'); if(qi){ qi.value=''; onSearch(''); } return; }
   if(act==='editmode'){ editMode=!editMode; render(); return; }
   if(act==='addword'){ addWordDialog(el.getAttribute('data-id')); return; }
+  if(act==='addgroup'){ addGroupDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid')); return; }
+  if(act==='delgroup'){
+    var dsid=el.getAttribute('data-sid'), dlid=el.getAttribute('data-lid'), dgid=el.getAttribute('data-gid');
+    var dpk='G:'+dsid+'::'+dgid;
+    if(!pendingDel[dpk]){ pendingDel[dpk]=1; el.textContent='متأكد؟'; el.style.width='auto'; el.style.padding='0 10px';
+      setTimeout(function(){ pendingDel[dpk]=0; render(); },3000); return; }
+    var dsec=secById(dsid); var dL=dsec?lessonById(dsec,dlid):null; if(!dL) return;
+    dL.groups=groupsOf(dL).filter(function(G){ return G.id!==dgid; });
+    dsec.items=dsec.items.filter(function(it){ return it.group!==dgid; });
+    saveContent(); render(); toast('اتمسحت المجموعة وكلماتها'); return;
+  }
+  if(act==='editgnote'){ noteDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid'), el.getAttribute('data-gid')); return; }
+  if(act==='delgnote'){
+    var gsSid=el.getAttribute('data-sid'), gsLid=el.getAttribute('data-lid'), gsGid=el.getAttribute('data-gid');
+    var gnpk='GN:'+gsSid+'::'+gsGid;
+    if(!pendingDel[gnpk]){ pendingDel[gnpk]=1; el.textContent='متأكد؟';
+      setTimeout(function(){ pendingDel[gnpk]=0; render(); },3000); return; }
+    var gsSec=secById(gsSid), gsL=gsSec?lessonById(gsSec,gsLid):null, gsG=gsL?groupById(gsL,gsGid):null; if(!gsG) return;
+    delete gsG.note; saveContent(); render(); toast('اتمسحت'); return;
+  }
   if(act==='editnote'){ noteDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid')); return; }
   if(act==='delnote'){
     var nsid=el.getAttribute('data-sid'), nlid=el.getAttribute('data-lid');
