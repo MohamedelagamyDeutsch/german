@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الألماني بتاعي — A1</title>
+<meta name="theme-color" content="#0b1020">
+<style>
+:root{
+  --bg:#080c18; --bg2:#0f1526; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --txt:#e9ecf5; --muted:#98a2bd;
+  --acc:#8b5cf6; --acc2:#ec4899; --ok:#22c55e; --warn:#f59e0b; --track:rgba(255,255,255,.09);
+  --fs:17px; --r:18px;
+}
+body[data-theme="light"]{
+  --bg:#f4f6fb; --bg2:#ffffff; --card:#ffffff; --card2:#f3f4fa;
+  --line:#e4e7f0; --txt:#121828; --muted:#5d6680;
+  --acc:#6d28d9; --acc2:#db2777; --track:#e6e9f2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  line-height:1.55;min-height:100vh;
+  background-image:radial-gradient(900px 480px at 50% -160px, rgba(139,92,246,.30), transparent 65%),
+                   radial-gradient(700px 420px at 90% 10%, rgba(236,72,153,.14), transparent 60%);
+  background-repeat:no-repeat;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+body[data-theme="light"]{background-image:radial-gradient(900px 480px at 50% -180px, rgba(139,92,246,.16), transparent 65%);}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:8px;padding:14px 2px 6px}
+.brand{font-weight:800;font-size:.95rem;letter-spacing:.2px;display:flex;align-items:center;gap:6px;min-width:0}
+.brand .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.tools{display:flex;gap:6px;flex-shrink:0}
+.chip{
+  border:1px solid var(--line);background:var(--card);border-radius:12px;
+  min-width:42px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:.9rem;font-weight:700;padding:0 10px;transition:.15s;
+}
+.chip:active{transform:scale(.94)}
+.chip.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+
+/* hero */
+.hero{text-align:center;padding:16px 6px 4px}
+.hero h1{
+  font-size:1.75rem;margin:0 0 6px;line-height:1.25;font-weight:900;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(139,92,246,.35));
+}
+.hero p{margin:0;color:var(--muted);font-size:.9rem}
+
+/* search */
+.search{position:relative;margin:16px 0 10px}
+.search input{
+  width:100%;height:50px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);padding:0 44px 0 14px;font-size:.95rem;outline:none;
+}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+.search .ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1rem;pointer-events:none}
+.search .x{
+  position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--muted);font-size:1.1rem;padding:8px;display:none;
+}
+.search.has .x{display:block}
+
+/* progress */
+.prog{display:flex;align-items:center;gap:10px;margin:4px 0 16px;color:var(--muted);font-size:.8rem}
+.prog .track{flex:1;height:7px;border-radius:99px;background:var(--track);overflow:hidden}
+.prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .35s}
+
+/* pills */
+.pills{display:flex;flex-direction:column;gap:10px}
+.pill{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+  padding:15px 16px;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  font-weight:800;font-size:1rem;transition:.15s;
+  box-shadow:0 0 24px rgba(139,92,246,.07) inset;
+}
+.pill:active{transform:scale(.985);border-color:var(--acc)}
+.pill .em{font-size:1.25rem;line-height:1}
+.pill .meta{flex:1;min-width:0}
+.pill .sub{display:block;font-weight:600;font-size:.75rem;color:var(--muted);margin-top:2px;unicode-bidi:plaintext;text-align:start}
+.pill .n{
+  flex-shrink:0;font-size:.75rem;font-weight:800;color:var(--acc);
+  background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);
+  border-radius:99px;padding:3px 9px;min-width:34px;text-align:center;
+}
+
+/* actions */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.btn{
+  border:1px solid var(--line);background:var(--card);border-radius:14px;
+  padding:13px 12px;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{border-color:transparent;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.btn.wide{grid-column:1 / -1}
+.btn.sm{padding:9px 12px;font-size:.8rem;border-radius:11px}
+
+/* word list */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.row{
+  display:flex;align-items:center;gap:10px;padding:12px 12px;
+  border:1px solid var(--line);border-radius:15px;background:var(--card);
+}
+.row.done{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.07)}
+.row .txt{flex:1;min-width:0}
+.row .de{font-weight:800;font-size:1.02rem;direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word}
+.row .ar{font-size:.88rem;color:var(--txt);opacity:.95;margin-top:1px}
+.row .pr{font-size:.76rem;color:var(--muted)}
+.row .rb{display:flex;gap:6px;flex-shrink:0}
+.ib{
+  width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+}
+.ib:active{transform:scale(.92)}
+.ib.ok{color:var(--ok);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.12)}
+.ib.del{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
+.ib.hide{display:none}
+.grouphead{font-size:.78rem;color:var(--muted);font-weight:800;margin:14px 4px 2px;unicode-bidi:plaintext;text-align:start}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:.9rem}
+
+/* quiz */
+.qcard{
+  border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--card2),var(--card));
+  padding:34px 18px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 0 40px rgba(139,92,246,.10) inset;
+}
+.qcard .q{font-size:1.6rem;font-weight:900;direction:ltr}
+.qcard .a{font-size:1.15rem;font-weight:800;color:var(--acc)}
+.qcard .ap{font-size:.85rem;color:var(--muted)}
+.qcard .hint{font-size:.8rem;color:var(--muted)}
+.qbar{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.8rem;margin:10px 2px}
+
+/* dialog */
+dialog{
+  border:1px solid var(--line);background:var(--bg2);color:var(--txt);
+  border-radius:20px;padding:18px;width:min(92vw,420px);margin:auto;
+}
+dialog::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(3px)}
+dialog h3{margin:0 0 12px;font-size:1.05rem}
+dialog label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 4px;font-weight:700}
+dialog input,dialog select{
+  width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);padding:0 12px;font-size:.95rem;outline:none;
+}
+dialog input:focus,dialog select:focus{border-color:var(--acc)}
+dialog input.de{direction:ltr;text-align:start}
+.dlgbtns{display:flex;gap:8px;margin-top:16px}
+.dlgbtns .btn{flex:1}
+
+/* toast */
+#toast{
+  position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;
+  background:#1b2237;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  padding:11px 16px;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+#toast.show{opacity:1;transform:translateY(-4px)}
+body[data-theme="light"] #toast{background:#1b2237;color:#fff}
+.help p{margin:0 0 10px;font-size:.88rem;color:var(--txt)}
+.help h4{margin:14px 0 6px;font-size:.92rem;color:var(--acc)}
+.help ol,.help ul{margin:0;padding-inline-start:20px;font-size:.86rem;color:var(--muted);line-height:1.7}
+.help code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.8rem;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.foot{text-align:center;color:var(--muted);font-size:.72rem;margin:22px 0 4px}
+@media(min-width:600px){
+  .pills{display:grid;grid-template-columns:1fr 1fr}
+  .actions{grid-template-columns:1fr 1fr 1fr}
+  .btn.wide{grid-column:auto}
+}
+</style>
+</head>
+<body data-theme="dark">
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+
+<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":"كل كلماتك من الوحدة ١ لـ ١١ في مكان واحد — اضغط أي كلمة تسمعها"},"sections":[{"id":"abc","emoji":"🔤","title":"الحروف","sub":"Das Alphabet","items":[{"de":"A a","ar":"آه","pr":""},{"de":"B b","ar":"بيه","pr":""},{"de":"C c","ar":"تسيه","pr":""},{"de":"D d","ar":"ديه","pr":""},{"de":"E e","ar":"إيه","pr":""},{"de":"F f","ar":"إف","pr":""},{"de":"G g","ar":"جيه","pr":""},{"de":"H h","ar":"ها","pr":""},{"de":"I i","ar":"إي","pr":""},{"de":"J j","ar":"يوت","pr":""},{"de":"K k","ar":"كا","pr":""},{"de":"L l","ar":"إل","pr":""},{"de":"M m","ar":"إم","pr":""},{"de":"N n","ar":"إن","pr":""},{"de":"O o","ar":"أو","pr":""},{"de":"P p","ar":"پيه","pr":""},{"de":"Q q","ar":"كو","pr":""},{"de":"R r","ar":"إر","pr":""},{"de":"S s","ar":"إس","pr":""},{"de":"T t","ar":"تيه","pr":""},{"de":"U u","ar":"أو","pr":""},{"de":"V v","ar":"فاو","pr":""},{"de":"W w","ar":"ڤيه","pr":""},{"de":"X x","ar":"إكس","pr":""},{"de":"Y y","ar":"إپسيلون","pr":""},{"de":"Z z","ar":"تسيت","pr":""},{"de":"Ä ä","ar":"آ أوملاوت","pr":""},{"de":"Ö ö","ar":"أو أوملاوت","pr":""},{"de":"Ü ü","ar":"أو أوملاوت","pr":""},{"de":"ß","ar":"إس تسيت","pr":""}]},{"id":"num","emoji":"🔢","title":"الأرقام","sub":"Die Zahlen","items":[{"de":"null","ar":"صفر","pr":""},{"de":"eins","ar":"واحد","pr":""},{"de":"zwei","ar":"اتنين","pr":""},{"de":"drei","ar":"تلاتة","pr":""},{"de":"vier","ar":"أربعة","pr":""},{"de":"fünf","ar":"خمسة","pr":""},{"de":"sechs","ar":"ستة","pr":""},{"de":"sieben","ar":"سبعة","pr":""},{"de":"acht","ar":"تمانية","pr":""},{"de":"neun","ar":"تسعة","pr":""},{"de":"zehn","ar":"عشرة","pr":""},{"de":"elf","ar":"حداشر","pr":""},{"de":"zwölf","ar":"اتناشر","pr":""},{"de":"dreizehn","ar":"تلاتاشر","pr":""},{"de":"vierzehn","ar":"أربعتاشر","pr":""},{"de":"fünfzehn","ar":"خمستاشر","pr":""},{"de":"sechzehn","ar":"ستاشر","pr":""},{"de":"siebzehn","ar":"سبعتاشر","pr":""},{"de":"achtzehn","ar":"تمنتاشر","pr":""},{"de":"neunzehn","ar":"تسعتاشر","pr":""},{"de":"zwanzig","ar":"عشرين","pr":""},{"de":"dreißig","ar":"تلاتين","pr":""},{"de":"vierzig","ar":"أربعين","pr":""},{"de":"fünfzig","ar":"خمسين","pr":""},{"de":"sechzig","ar":"ستين","pr":""},{"de":"siebzig","ar":"سبعين","pr":""},{"de":"achtzig","ar":"تمنين","pr":""},{"de":"neunzig","ar":"تسعين","pr":""},{"de":"hundert","ar":"مية","pr":""},{"de":"tausend","ar":"ألف","pr":""}]},{"id":"col","emoji":"🎨","title":"الألوان","sub":"Die Farben","items":[{"de":"rot","ar":"أحمر","pr":""},{"de":"blau","ar":"أزرق","pr":""},{"de":"gelb","ar":"أصفر","pr":""},{"de":"grün","ar":"أخضر","pr":""},{"de":"schwarz","ar":"أسود","pr":""},{"de":"weiß","ar":"أبيض","pr":""},{"de":"grau","ar":"رمادي","pr":""},{"de":"braun","ar":"بني","pr":""},{"de":"orange","ar":"برتقالي","pr":""},{"de":"rosa","ar":"وردي","pr":""},{"de":"lila","ar":"موف","pr":""},{"de":"beige","ar":"بيج","pr":""},{"de":"golden","ar":"ذهبي","pr":""},{"de":"silbern","ar":"فضي","pr":""}]},{"id":"days","emoji":"📅","title":"أيام الأسبوع","sub":"Die Woche","items":[{"de":"der Montag","ar":"الاتنين","pr":""},{"de":"der Dienstag","ar":"التلات","pr":""},{"de":"der Mittwoch","ar":"الأربع","pr":""},{"de":"der Donnerstag","ar":"الخميس","pr":""},{"de":"der Freitag","ar":"الجمعة","pr":""},{"de":"der Samstag","ar":"السبت","pr":""},{"de":"der Sonntag","ar":"الحد","pr":""},{"de":"das Wochenende","ar":"الويك إند","pr":""},{"de":"heute","ar":"النهاردة","pr":""},{"de":"morgen","ar":"بكرة","pr":""},{"de":"gestern","ar":"امبارح","pr":""},{"de":"übermorgen","ar":"بعد بكرة","pr":""},{"de":"vorgestern","ar":"أول امبارح","pr":""}]},{"id":"mon","emoji":"🗓️","title":"الشهور والفصول","sub":"Monate & Jahreszeiten","items":[{"de":"der Januar","ar":"يناير","pr":""},{"de":"der Februar","ar":"فبراير","pr":""},{"de":"der März","ar":"مارس","pr":""},{"de":"der April","ar":"أبريل","pr":""},{"de":"der Mai","ar":"مايو","pr":""},{"de":"der Juni","ar":"يونيو","pr":""},{"de":"der Juli","ar":"يوليو","pr":""},{"de":"der August","ar":"أغسطس","pr":""},{"de":"der September","ar":"سبتمبر","pr":""},{"de":"der Oktober","ar":"أكتوبر","pr":""},{"de":"der November","ar":"نوفمبر","pr":""},{"de":"der Dezember","ar":"ديسمبر","pr":""},{"de":"der Frühling","ar":"الربيع","pr":""},{"de":"der Sommer","ar":"الصيف","pr":""},{"de":"der Herbst","ar":"الخريف","pr":""},{"de":"der Winter","ar":"الشتا","pr":""}]},{"id":"u1","emoji":"👋","title":"الوحدة 1 · التحية والتعريف","sub":"Begrüßung & Vorstellung","items":[{"de":"Guten Morgen","ar":"صباح الخير","pr":""},{"de":"Guten Tag","ar":"نهارك سعيد / يومك سعيد","pr":""},{"de":"Guten Abend","ar":"مساء الخير","pr":""},{"de":"Gute Nacht","ar":"تصبح على خير","pr":""},{"de":"Hallo","ar":"أهلاً","pr":""},{"de":"Tschüss","ar":"سلام / باي","pr":""},{"de":"Auf Wiedersehen","ar":"مع السلامة - رسمي","pr":""},{"de":"Wie geht es dir?","ar":"عامل ايه؟ - غير رسمي","pr":""},{"de":"Wie geht es Ihnen?","ar":"حضرتك عامل ايه؟ - رسمي","pr":""},{"de":"Mir geht es gut","ar":"أنا كويس","pr":""},{"de":"Mir geht es sehr gut","ar":"أنا كويس جداً","pr":""},{"de":"Nicht so gut","ar":"مش أوي","pr":""},{"de":"Es geht","ar":"ماشي الحال","pr":""},{"de":"der Name","ar":"الاسم","pr":""},{"de":"das Alter","ar":"السن","pr":""},{"de":"das Land","ar":"البلد","pr":""},{"de":"die Stadt","ar":"المدينة","pr":""},{"de":"die Sprache","ar":"اللغة","pr":""},{"de":"der Beruf","ar":"الشغل","pr":""},{"de":"die Telefonnummer","ar":"رقم التليفون","pr":""}]},{"id":"u2","emoji":"👨‍👩‍👧","title":"الوحدة 2 · العائلة","sub":"Familie","items":[{"de":"die Familie","ar":"العائلة","pr":""},{"de":"die Eltern","ar":"الوالدين","pr":""},{"de":"der Vater / der Papa","ar":"الأب / بابا","pr":""},{"de":"die Mutter / die Mama","ar":"الأم / ماما","pr":""},{"de":"der Sohn","ar":"الابن","pr":""},{"de":"die Tochter","ar":"الابنة","pr":""},{"de":"das Kind","ar":"الطفل","pr":""},{"de":"der Bruder","ar":"الأخ","pr":""},{"de":"die Schwester","ar":"الأخت","pr":""},{"de":"die Geschwister","ar":"الأخوات","pr":""},{"de":"der Großvater / der Opa","ar":"الجد","pr":""},{"de":"die Großmutter / die Oma","ar":"الجدة","pr":""},{"de":"der Onkel","ar":"العم أو الخال","pr":""},{"de":"die Tante","ar":"العمة أو الخالة","pr":""},{"de":"der Cousin","ar":"ابن العم","pr":""},{"de":"die Cousine","ar":"بنت العم","pr":""},{"de":"der Enkel","ar":"الحفيد","pr":""},{"de":"die Enkelin","ar":"الحفيدة","pr":""},{"de":"verheiratet","ar":"متجوز","pr":""},{"de":"ledig","ar":"أعزب","pr":""},{"de":"geschieden","ar":"مطلق","pr":""},{"de":"der Partner / die Partnerin","ar":"الشريك","pr":""}]},{"id":"u3","emoji":"💼","title":"الوحدة 3 · الشغل والمهنة","sub":"Arbeit und Beruf","items":[{"de":"der Beruf","ar":"المهنة","pr":""},{"de":"die Arbeit","ar":"الشغل","pr":""},{"de":"arbeiten","ar":"يشتغل","pr":""},{"de":"die Stelle","ar":"الوظيفة الشاغرة","pr":""},{"de":"der Job","ar":"الوظيفة","pr":""},{"de":"das Büro","ar":"المكتب","pr":""},{"de":"die Firma","ar":"الشركة","pr":""},{"de":"der Kollege / die Kollegin","ar":"الزميل","pr":""},{"de":"der Chef / die Chefin","ar":"المدير","pr":""},{"de":"das Gehalt","ar":"المرتب","pr":""},{"de":"die Arbeitszeit","ar":"ساعات العمل","pr":""},{"de":"Vollzeit / Teilzeit","ar":"دوام كامل / جزئي","pr":""},{"de":"die Ausbildung","ar":"التعليم المهني","pr":""},{"de":"das Praktikum","ar":"التدريب","pr":""},{"de":"arbeitslos","ar":"عاطل","pr":""},{"de":"der Lehrer / die Lehrerin","ar":"مدرس","pr":""},{"de":"der Arzt / die Ärztin","ar":"دكتور","pr":""},{"de":"der Ingenieur / die Ingenieurin","ar":"مهندس","pr":""},{"de":"der Verkäufer / die Verkäuferin","ar":"بياع","pr":""},{"de":"der Koch / die Köchin","ar":"طباخ","pr":""},{"de":"der Fahrer / die Fahrerin","ar":"سواق","pr":""},{"de":"der Student / die Studentin","ar":"طالب جامعي","pr":""},{"de":"der Schüler / die Schülerin","ar":"تلميذ","pr":""},{"de":"der Auszubildende","ar":"متدرب","pr":""}]},{"id":"u4","emoji":"🍽️","title":"الوحدة 4 · الأكل والشرب","sub":"Essen und Trinken","items":[{"de":"das Wasser","ar":"الماء","pr":""},{"de":"der Kaffee","ar":"القهوة","pr":""},{"de":"der Tee","ar":"الشاي","pr":""},{"de":"die Milch","ar":"اللبن","pr":""},{"de":"der Saft","ar":"العصير","pr":""},{"de":"das Bier","ar":"البيرة","pr":""},{"de":"der Wein","ar":"النبيت","pr":""},{"de":"die Cola","ar":"الكولا","pr":""},{"de":"das Getränk","ar":"المشروب","pr":""},{"de":"das Essen","ar":"الأكل","pr":""},{"de":"das Brot","ar":"العيش","pr":""},{"de":"das Brötchen","ar":"الكايزر","pr":""},{"de":"der Käse","ar":"الجبنة","pr":""},{"de":"die Butter","ar":"الزبدة","pr":""},{"de":"das Ei","ar":"البيضة","pr":""},{"de":"das Fleisch","ar":"اللحمة","pr":""},{"de":"das Hähnchen","ar":"الفراخ","pr":""},{"de":"der Fisch","ar":"السمك","pr":""},{"de":"der Reis","ar":"الرز","pr":""},{"de":"die Nudeln","ar":"المكرونة","pr":""},{"de":"die Kartoffel","ar":"البطاطس","pr":""},{"de":"das Gemüse","ar":"الخضار","pr":""},{"de":"das Obst","ar":"الفاكهة","pr":""},{"de":"der Apfel","ar":"التفاحة","pr":""},{"de":"die Banane","ar":"الموزة","pr":""},{"de":"die Tomate","ar":"الطماطم","pr":""},{"de":"der Salat","ar":"السلطة","pr":""},{"de":"die Suppe","ar":"الشوربة","pr":""},{"de":"der Kuchen","ar":"الكيك","pr":""},{"de":"das Eis","ar":"الآيس كريم","pr":""},{"de":"das Restaurant","ar":"المطعم","pr":""},{"de":"die Speisekarte","ar":"المنيو","pr":""},{"de":"die Rechnung","ar":"الفاتورة","pr":""},{"de":"der Kellner","ar":"الويتر","pr":""},{"de":"bestellen","ar":"يطلب","pr":""},{"de":"essen","ar":"ياكل","pr":""},{"de":"trinken","ar":"يشرب","pr":""},{"de":"schmecken","ar":"يطلع طعمه","pr":""},{"de":"lecker","ar":"لذيذ","pr":""},{"de":"satt","ar":"شبعان","pr":""},{"de":"Hunger haben","ar":"يكون جعان","pr":""},{"de":"Durst haben","ar":"يكون عطشان","pr":""},{"de":"das Frühstück","ar":"الفطار","pr":""},{"de":"das Mittagessen","ar":"الغدا","pr":""},{"de":"das Abendessen","ar":"العشا","pr":""},{"de":"Ich esse gern Fisch.","ar":"بحب آكل سمك.","pr":""},{"de":"Ich trinke lieber Tee.","ar":"بفضّل الشاي.","pr":""},{"de":"Am liebsten esse ich Nudeln.","ar":"أكتر حاجة بحبها المكرونة.","pr":""}]},{"id":"u5","emoji":"🏠","title":"الوحدة 5 · السكن","sub":"Wohnen","items":[{"de":"die Wohnung","ar":"الشقة","pr":""},{"de":"das Haus","ar":"البيت","pr":""},{"de":"das Zimmer","ar":"الأوضة","pr":""},{"de":"das Schlafzimmer","ar":"أوضة النوم","pr":""},{"de":"das Wohnzimmer","ar":"الصالة","pr":""},{"de":"die Küche","ar":"المطبخ","pr":""},{"de":"das Bad / das Badezimmer","ar":"الحمام","pr":""},{"de":"der Balkon","ar":"البلكونة","pr":""},{"de":"der Garten","ar":"الجنينة","pr":""},{"de":"der Flur","ar":"الممر","pr":""},{"de":"die Tür","ar":"الباب","pr":""},{"de":"das Fenster","ar":"الشباك","pr":""},{"de":"die Wand","ar":"الحيطة","pr":""},{"de":"der Boden","ar":"الأرضية","pr":""},{"de":"das Dach","ar":"السطح","pr":""},{"de":"der Keller","ar":"القبو","pr":""},{"de":"der Tisch","ar":"الطربيزة","pr":""},{"de":"der Stuhl","ar":"الكرسي","pr":""},{"de":"das Sofa","ar":"الكنبة","pr":""},{"de":"das Bett","ar":"السرير","pr":""},{"de":"der Schrank","ar":"الدولاب","pr":""},{"de":"das Regal","ar":"الرف","pr":""},{"de":"die Lampe","ar":"اللمبة","pr":""},{"de":"der Teppich","ar":"السجادة","pr":""},{"de":"der Spiegel","ar":"المراية","pr":""},{"de":"der Kühlschrank","ar":"التلاجة","pr":""},{"de":"der Herd","ar":"البوتاجاز","pr":""},{"de":"die Waschmaschine","ar":"الغسالة","pr":""},{"de":"die Möbel","ar":"الأثاث","pr":""},{"de":"möbliert","ar":"مفروش","pr":""},{"de":"die Miete","ar":"الإيجار","pr":""},{"de":"die Nebenkosten","ar":"المصاريف الإضافية","pr":""},{"de":"der Vermieter","ar":"المالك","pr":""},{"de":"der Mieter","ar":"المستأجر","pr":""},{"de":"der Mietvertrag","ar":"عقد الإيجار","pr":""},{"de":"die Kaution","ar":"التأمين","pr":""},{"de":"mieten","ar":"يأجّر","pr":""},{"de":"umziehen","ar":"ينقل","pr":""},{"de":"der Umzug","ar":"النقل","pr":""},{"de":"die Adresse","ar":"العنوان","pr":""},{"de":"der Stock / die Etage","ar":"الدور","pr":""},{"de":"der Aufzug","ar":"الأسانسير","pr":""},{"de":"die WG","ar":"شقة مشتركة","pr":""}]},{"id":"u6","emoji":"🛒","title":"الوحدة 6 · التسوق","sub":"Einkaufen","items":[{"de":"einkaufen","ar":"يتسوق","pr":""},{"de":"der Supermarkt","ar":"السوبرماركت","pr":""},{"de":"der Markt","ar":"السوق","pr":""},{"de":"das Geschäft","ar":"المحل","pr":""},{"de":"die Bäckerei","ar":"الفرن","pr":""},{"de":"die Metzgerei","ar":"الجزارة","pr":""},{"de":"die Apotheke","ar":"الصيدلية","pr":""},{"de":"die Kasse","ar":"الكاشير","pr":""},{"de":"der Einkaufswagen","ar":"عربية السوبرماركت","pr":""},{"de":"die Tüte","ar":"الكيس","pr":""},{"de":"der Preis","ar":"السعر","pr":""},{"de":"das Angebot","ar":"العرض","pr":""},{"de":"der Kassenzettel","ar":"الإيصال","pr":""},{"de":"bar bezahlen","ar":"يدفع كاش","pr":""},{"de":"mit Karte bezahlen","ar":"يدفع بالكارت","pr":""},{"de":"das Kleingeld","ar":"الفكة","pr":""},{"de":"das Wechselgeld","ar":"الباقي","pr":""},{"de":"billig","ar":"رخيص","pr":""},{"de":"günstig","ar":"بسعر كويس","pr":""},{"de":"teuer","ar":"غالي","pr":""},{"de":"kosten","ar":"يكلف","pr":""},{"de":"kaufen","ar":"يشتري","pr":""},{"de":"verkaufen","ar":"يبيع","pr":""},{"de":"brauchen","ar":"يحتاج","pr":""},{"de":"suchen","ar":"يدور على","pr":""},{"de":"nehmen","ar":"ياخد","pr":""},{"de":"die Größe","ar":"المقاس","pr":""},{"de":"die Farbe","ar":"اللون","pr":""},{"de":"das Kilo","ar":"الكيلو","pr":""},{"de":"das Gramm","ar":"الجرام","pr":""},{"de":"der Liter","ar":"اللتر","pr":""},{"de":"die Flasche","ar":"الأزازة","pr":""},{"de":"die Packung","ar":"الباكو","pr":""},{"de":"Nehmen Sie das?","ar":"هتاخد ده؟","pr":""},{"de":"Bezahlen Sie bitte an der Kasse.","ar":"ادفع عند الكاشير لو سمحت.","pr":""},{"de":"Geben Sie mir bitte eine Tüte.","ar":"اديني كيس لو سمحت.","pr":""}]},{"id":"u7","emoji":"⚽","title":"الوحدة 7 · وقت الفراغ والهوايات","sub":"Freizeit und Hobbys","items":[{"de":"die Freizeit","ar":"وقت الفراغ","pr":""},{"de":"das Hobby / die Hobbys","ar":"الهواية / الهوايات","pr":""},{"de":"lesen","ar":"يقرا","pr":""},{"de":"Musik hören","ar":"يسمع موسيقى","pr":""},{"de":"singen","ar":"يغني","pr":""},{"de":"tanzen","ar":"يرقص","pr":""},{"de":"spielen","ar":"يلعب","pr":""},{"de":"Fußball spielen","ar":"يلعب كورة","pr":""},{"de":"Tennis spielen","ar":"يلعب تنس","pr":""},{"de":"schwimmen","ar":"يعوم","pr":""},{"de":"joggen","ar":"يجري","pr":""},{"de":"Fahrrad fahren","ar":"يركب عجلة","pr":""},{"de":"kochen","ar":"يطبخ","pr":""},{"de":"backen","ar":"يعمل حلويات","pr":""},{"de":"reisen","ar":"يسافر","pr":""},{"de":"fotografieren","ar":"يصوّر","pr":""},{"de":"malen","ar":"يرسم","pr":""},{"de":"wandern","ar":"يمشي في الجبال","pr":""},{"de":"ausgehen","ar":"يخرج","pr":""},{"de":"fernsehen","ar":"يتفرج تلفزيون","pr":""},{"de":"Freunde treffen","ar":"يقابل صحابه","pr":""},{"de":"ins Kino gehen","ar":"يروح السينما","pr":""},{"de":"spazieren gehen","ar":"يتمشى","pr":""},{"de":"das Spiel","ar":"الماتش","pr":""},{"de":"der Film","ar":"الفيلم","pr":""},{"de":"das Konzert","ar":"الحفلة","pr":""},{"de":"die Musik","ar":"الموسيقى","pr":""},{"de":"das Buch","ar":"الكتاب","pr":""},{"de":"der Sport","ar":"الرياضة","pr":""},{"de":"der Verein","ar":"النادي","pr":""},{"de":"das Mitglied","ar":"العضو","pr":""},{"de":"interessant","ar":"مشوق","pr":""},{"de":"langweilig","ar":"ممل","pr":""},{"de":"anstrengend","ar":"متعب","pr":""},{"de":"entspannend","ar":"مريح","pr":""},{"de":"immer","ar":"دايماً","pr":""},{"de":"oft","ar":"كتير","pr":""},{"de":"manchmal","ar":"ساعات","pr":""},{"de":"nie","ar":"أبداً","pr":""},{"de":"jeden Tag","ar":"كل يوم","pr":""},{"de":"Ich spiele gern Fußball.","ar":"بحب ألعب كورة.","pr":""},{"de":"Ich lese nicht gern.","ar":"مش بحب أقرا.","pr":""},{"de":"Ich sehe lieber fern.","ar":"بفضّل أتفرج تلفزيون.","pr":""},{"de":"Am liebsten schlafe ich.","ar":"أكتر حاجة بحبها النوم.","pr":""}]},{"id":"u8","emoji":"🕒","title":"الوحدة 8 · الوقت واليوم","sub":"Uhrzeit und Tagesablauf","items":[{"de":"die Uhr","ar":"الساعة (الجهاز)","pr":"دي أوا"},{"de":"die Uhrzeit","ar":"الوقت","pr":"دي أوتسايت"},{"de":"die Stunde","ar":"ساعة (مدة)","pr":"دي شتونده"},{"de":"die Minute","ar":"دقيقة","pr":"دي مينوته"},{"de":"der Tag","ar":"اليوم","pr":"دير تاج"},{"de":"die Woche","ar":"الأسبوع","pr":"دي ڤوخه"},{"de":"der Monat","ar":"الشهر","pr":"دير مونات"},{"de":"das Jahr","ar":"السنة","pr":"داس يار"},{"de":"heute","ar":"النهاردة","pr":"هويته"},{"de":"morgen","ar":"بكرة","pr":"مورجن"},{"de":"gestern","ar":"امبارح","pr":"جيستارن"},{"de":"jetzt","ar":"دلوقتي","pr":"يتست"},{"de":"früh","ar":"بدري","pr":"فرو"},{"de":"spät","ar":"متأخر","pr":"شپيت"},{"de":"der Morgen","ar":"الصبح","pr":"دير مورجن"},{"de":"der Mittag","ar":"الضهر","pr":"دير ميتاج"},{"de":"der Abend","ar":"المسا","pr":"دير آبند"},{"de":"die Nacht","ar":"الليل","pr":"دي ناخت"},{"de":"aufstehen","ar":"يصحى","pr":"أوف شتين"},{"de":"frühstücken","ar":"يفطر","pr":"فرو شتوكِن"},{"de":"anfangen","ar":"يبدأ","pr":"أنفانجن"},{"de":"aufhören","ar":"يخلص","pr":"أوفهورن"},{"de":"nach Hause gehen","ar":"يروح البيت","pr":"ناخ هاوزه جيهن"},{"de":"schlafen gehen","ar":"ينام","pr":"شلافن جيهن"},{"de":"duschen","ar":"يستحمى","pr":"دوشن"},{"de":"anziehen","ar":"يلبس","pr":"أنتسيين"},{"de":"müde","ar":"تعبان","pr":"مويده"},{"de":"der Wecker","ar":"المنبه","pr":"دير ڤيكّا"},{"de":"der Termin","ar":"الميعاد","pr":"دير تيرمين"},{"de":"keine Zeit haben","ar":"مش فاضي","pr":"كاينه تسايت هابن"}]},{"id":"u9","emoji":"📆","title":"الوحدة 9 · المواعيد والاتفاقات","sub":"Termine und Verabredungen","items":[{"de":"der Termin","ar":"الميعاد","pr":"دير تيرمين"},{"de":"die Verabredung","ar":"الاتفاق","pr":"دي فيرآبرِدونج"},{"de":"der Kalender","ar":"الكالندر","pr":"دير كاليندا"},{"de":"das Treffen","ar":"المقابلة","pr":"داس تريفِن"},{"de":"die Besprechung","ar":"الاجتماع","pr":"دي بيشپريشونج"},{"de":"der Arzttermin","ar":"ميعاد الدكتور","pr":"دير آرتست تيرمين"},{"de":"der Geburtstag","ar":"عيد الميلاد","pr":"دير جيبورتستاج"},{"de":"die Party","ar":"الحفلة","pr":"دي بارتي"},{"de":"die Einladung","ar":"العزومة","pr":"دي آينلادونج"},{"de":"Zeit haben","ar":"عنده وقت","pr":"تسايت هابن"},{"de":"keine Zeit haben","ar":"مش فاضي","pr":"كاينه تسايت هابن"},{"de":"frei","ar":"فاضي","pr":"فراي"},{"de":"besetzt","ar":"مشغول","pr":"بيزِتست"},{"de":"pünktlich","ar":"في الميعاد","pr":"بونكتليش"},{"de":"früh","ar":"بدري","pr":"فرو"},{"de":"spät","ar":"متأخر","pr":"شپيت"},{"de":"das Wochenende","ar":"الويك إند","pr":"داس ڤوخِنإنده"},{"de":"diese Woche","ar":"الأسبوع ده","pr":"ديزه ڤوخه"},{"de":"nächste Woche","ar":"الأسبوع الجاي","pr":"نيخشتن ڤوخه"},{"de":"übermorgen","ar":"بعد بكرة","pr":"أوبا مورجن"},{"de":"heute Abend","ar":"المسا","pr":"هويته آبند"},{"de":"morgen früh","ar":"بكرة الصبح","pr":"مورجن فرو"},{"de":"absagen","ar":"يلغي","pr":"أبزاجن"},{"de":"verschieben","ar":"يأجل","pr":"فيرشيبِن"},{"de":"einladen","ar":"يعزم","pr":"آينلادن"},{"de":"mitkommen","ar":"ييجي مع","pr":"ميتكومن"},{"de":"warten","ar":"يستنى","pr":"ڤارتن"},{"de":"anfangen","ar":"يبدأ","pr":"أنفانجن"},{"de":"Wann hast du Zeit?","ar":"امتى فاضي؟","pr":""},{"de":"Um wie viel Uhr?","ar":"الساعة كام؟","pr":""},{"de":"Am welchen Tag?","ar":"أي يوم؟","pr":""},{"de":"von … bis: von neun bis elf","ar":"من ٩ لـ ١١","pr":""},{"de":"Leider kann ich nicht.","ar":"للأسف مش هقدر","pr":""},{"de":"Können wir das verschieben?","ar":"نأجله؟","pr":""},{"de":"Ich muss leider absagen.","ar":"لازم ألغي للأسف","pr":""},{"de":"Hast du am Samstag Zeit?","ar":"عندك وقت السبت؟","pr":"هاست دو أم زامستاج تسايت"},{"de":"Ja, ich habe Zeit.","ar":"أيوه فاضي","pr":"يا، إش هابه تسايت"},{"de":"Nein, leider nicht.","ar":"لأ للأسف","pr":"ناين، لايدا نيشت"},{"de":"Ich habe um drei Uhr einen Termin.","ar":"عندي ميعاد ٣","pr":"إش هابه أوم دراي أوا آينن تيرمين"},{"de":"Am Montag um fünf Uhr.","ar":"الاتنين ٥","pr":"أم مونتاج أوم فونف أوا"},{"de":"Ich lade dich zu meiner Party ein.","ar":"بعزمك على حفلتي","pr":"إش لاده دِش تسو ماينا بارتي آين"},{"de":"Kommst du mit?","ar":"هتيجي معايا؟","pr":"كومست دو ميت"},{"de":"Ich bin pünktlich.","ar":"أنا في الميعاد","pr":"إش بين بونكتليش"},{"de":"Ich komme zu spät.","ar":"أنا هتأخر","pr":"إش كومه تسو شپيت"},{"de":"Von neun bis elf habe ich Unterricht.","ar":"من ٩ لـ ١١ عندي درس","pr":"فون نوين بيس إلف هابه إش أونترإيشت"},{"de":"Termin = «تيرمين»","ar":"التشديد على المقطع الأخير: تير-مين","pr":""},{"de":"pünktlich = «بونكتليش»","ar":"ü، والـ lich في الآخر «ليش»","pr":""},{"de":"Wochenende = «ڤوخِنإنده»","ar":"ch بعد o = «خ»","pr":""},{"de":"nächste = «نيخشتن»","ar":"chs = «كس»","pr":""},{"de":"Zeit / frei / einladen","ar":"الـ ei دايمًا «آي»","pr":""}]},{"id":"u10","emoji":"🚆","title":"الوحدة 10 · السفر والمواصلات","sub":"Reisen und Verkehr","items":[{"de":"die Reise","ar":"الرحلة","pr":"دي رايزه"},{"de":"reisen","ar":"يسافر","pr":"رايزن"},{"de":"fahren","ar":"يروح بمركبة","pr":"فارن"},{"de":"fliegen","ar":"يطير","pr":"فليجن"},{"de":"der Zug","ar":"القطر","pr":"دير تسوج"},{"de":"der Bahnhof","ar":"محطة القطر","pr":"دير بانوف"},{"de":"der Flughafen","ar":"المطار","pr":"دير فلوغهافن"},{"de":"das Flugzeug","ar":"الطيارة","pr":"داس فلوغتسويج"},{"de":"der Bus","ar":"الأتوبيس","pr":"دير بوس"},{"de":"die U-Bahn","ar":"المترو","pr":"دي أوبان"},{"de":"das Taxi","ar":"التاكسي","pr":"داس تاكسي"},{"de":"das Auto","ar":"العربية","pr":"داس أوتو"},{"de":"das Fahrrad","ar":"العجلة","pr":"داس فاررات"},{"de":"zu Fuß","ar":"على رجلك","pr":"تسو فوس"},{"de":"die Fahrkarte","ar":"التذكرة","pr":"دي فاركارته"},{"de":"der Fahrplan","ar":"الجدول","pr":"دير فاربلان"},{"de":"die Haltestelle","ar":"المحطة","pr":"دي هالتيشتيله"},{"de":"das Gleis","ar":"الرصيف","pr":"داس جلايس"},{"de":"die Abfahrt","ar":"القيام","pr":"دي أبفارت"},{"de":"die Ankunft","ar":"الوصول","pr":"دي أنكونفت"},{"de":"die Verspätung","ar":"التأخير","pr":"دي فيرشبيتونج"},{"de":"der Koffer","ar":"الشنطة","pr":"دير كوفا"},{"de":"die Tasche","ar":"شنطة صغيرة","pr":"دي تاشه"},{"de":"der Pass","ar":"الباسبور","pr":"دير باس"},{"de":"der Urlaub","ar":"الأجازة","pr":"دير أورلاوب"},{"de":"das Hotel","ar":"الفندق","pr":"داس هوتيل"},{"de":"die Unterkunft","ar":"مكان الإقامة","pr":"دي أونتركُنفت"},{"de":"die Grenze","ar":"الحدود","pr":"دي جريتسه"},{"de":"abfahren","ar":"يقوم","pr":"أبفارن"},{"de":"ankommen","ar":"يوصل","pr":"أنكومن"},{"de":"einsteigen","ar":"يركب","pr":"آينشتايجن"},{"de":"aussteigen","ar":"ينزل","pr":"أوسشتايجن"},{"de":"umsteigen","ar":"يغيّر","pr":"أومشتايجن"},{"de":"buchen","ar":"يحجز","pr":"بوخن"},{"de":"reservieren","ar":"يحجز","pr":"ريزيرفيرن"},{"de":"packen","ar":"يحزم","pr":"باكن"},{"de":"verpassen","ar":"يفوّت","pr":"فيرباسن"},{"de":"nach Hause","ar":"للبيت / zu Hause","pr":"في البيت"},{"de":"Ich reise gern.","ar":"بحب أسافر","pr":"إش رايزه جيرن"},{"de":"Ich fahre mit dem Zug nach Berlin.","ar":"بروح برلين بالقطر","pr":"إش فارِه ميت ديم تسوج ناخ بيرلين"},{"de":"Der Zug fährt um acht Uhr ab.","ar":"القطر بيقوم ٨","pr":"دير تسوج فيرت أوم أخت أوا أب"},{"de":"Wann kommt der Zug an?","ar":"القطر بيوصل امتى؟","pr":"ڤان كومت دير تسوج أن"},{"de":"Ich muss umsteigen.","ar":"لازم أغيّر","pr":"إش موس أومشتايجن"},{"de":"Wo ist der Bahnhof?","ar":"المحطة فين؟","pr":"ڤو إست دير بانوف"},{"de":"Ich habe eine Fahrkarte.","ar":"معايا تذكرة","pr":"إش هابه آينه فاركارته"},{"de":"Der Zug hat Verspätung.","ar":"القطر متأخر","pr":"دير تسوج هات فيرشبيتونج"},{"de":"Ich buche ein Hotel.","ar":"بحجز فندق","pr":"إش بوخه آين هوتيل"},{"de":"Ich fliege nach Deutschland.","ar":"بطير لألمانيا","pr":"إش فليجه ناخ دويتشلاند"},{"de":"Ich packe meinen Koffer.","ar":"بحزم شنطتي","pr":"إش باكه ماينن كوفا"},{"de":"Ich gehe zu Fuß.","ar":"بروح على رجليا","pr":"إش جيهه تسو فوس"},{"de":"Wie komme ich zum Bahnhof?","ar":"أوصل المحطة إزاي؟","pr":"ڤي كومه إش تسوم بانوف"},{"de":"Zug = «تسوج»","ar":"z = تس","pr":""},{"de":"Bahnhof = «بانوف»","ar":"h في النص بتتقري خفيفة","pr":""},{"de":"Verspätung = «فيرشبيتونج»","ar":"ä = «إ» و‑ung = «ونج»","pr":""},{"de":"umsteigen = «أومشتايجن»","ar":"ei = «آي»","pr":""},{"de":"zu Fuß = «تسو فوس»","ar":"ß = «س»","pr":""}]},{"id":"u11","emoji":"🧭","title":"الوحدة 11 · إيجاد الطريق","sub":"Wegbeschreibung","items":[{"de":"die Straße","ar":"الشارع","pr":"دي شتراسه"},{"de":"die Ecke","ar":"الناصية","pr":"دي إكّه"},{"de":"die Ampel","ar":"إشارة المرور","pr":"دي أمبل"},{"de":"die Kreuzung","ar":"التقاطع","pr":"دي كرويتسونج"},{"de":"der Platz","ar":"الميدان","pr":"دير بلاتس"},{"de":"die Brücke","ar":"الكوبري","pr":"دي بروكه"},{"de":"der Kreisverkehr","ar":"الدوار","pr":"دير كرايسفيركير"},{"de":"die Haltestelle","ar":"موقف المواصلات","pr":"دي هالتيشتيله"},{"de":"die Post","ar":"البوسطة","pr":"دي بوست"},{"de":"die Bank","ar":"البنك","pr":"دي بانك"},{"de":"die Apotheke","ar":"الصيدلية","pr":"دي أبوتيكه"},{"de":"das Krankenhaus","ar":"المستشفى","pr":"داس كرانكنهاوس"},{"de":"die Kirche","ar":"الكنيسة","pr":"دي كيرشه"},{"de":"der Supermarkt","ar":"السوبرماركت","pr":"دير سوبرماركت"},{"de":"die Altstadt","ar":"البلد القديمة","pr":"دي ألتشتات"},{"de":"das Zentrum","ar":"وسط البلد","pr":"داس تسنتروم"},{"de":"links","ar":"شمال","pr":"لينكس"},{"de":"rechts","ar":"يمين","pr":"ريشتس"},{"de":"geradeaus","ar":"على طول","pr":"جيراده أوس"},{"de":"oben","ar":"فوق","pr":"أوبن"},{"de":"unten","ar":"تحت","pr":"أونتن"},{"de":"hier","ar":"هنا","pr":"هير"},{"de":"dort","ar":"هناك","pr":"دورت"},{"de":"nah","ar":"قريب","pr":"نا"},{"de":"weit","ar":"بعيد","pr":"ڤايت"},{"de":"die Richtung","ar":"الاتجاه","pr":"دي ريشتونج"},{"de":"der Weg","ar":"الطريق","pr":"دير ڤيج"},{"de":"gehen","ar":"يمشي","pr":"جيهن"},{"de":"abbiegen","ar":"يلف","pr":"أببيجن"},{"de":"überqueren","ar":"يعدّي","pr":"أوبِرفيرن"},{"de":"folgen","ar":"يتبع","pr":"فولجن"},{"de":"suchen","ar":"يدوّر على","pr":"زوخن"},{"de":"finden","ar":"يلاقي","pr":"فيندن"},{"de":"fragen","ar":"يسأل","pr":"فراجن"},{"de":"zeigen","ar":"يورّي","pr":"تسايجن"},{"de":"nehmen","ar":"ياخد","pr":"نيمن"},{"de":"dauern","ar":"يستغرق","pr":"داورن"},{"de":"Gehen Sie geradeaus.","ar":"امشي على طول","pr":""},{"de":"Biegen Sie links ab.","ar":"خد شمال","pr":""},{"de":"Nehmen Sie die erste Straße rechts.","ar":"خد أول شارع يمين","pr":""},{"de":"Folgen Sie der Straße.","ar":"اتبع الشارع","pr":""},{"de":"Wo? (فين","ar":"مكان ثابت) ← Dativ: Die Post ist an der Ecke.","pr":""},{"de":"Wohin? (رايح فين","ar":"حركة) ← Akkusativ: Gehen Sie an die Ecke.","pr":""},{"de":"Entschuldigung, wo ist der Bahnhof?","ar":"لو سمحت، المحطة فين؟","pr":"إنتشولديجونج، ڤو إست دير بانوف"},{"de":"Wie komme ich zum Bahnhof?","ar":"أوصل المحطة إزاي؟","pr":"ڤي كومه إش تسوم بانوف"},{"de":"Es ist an der Ecke.","ar":"عند الناصية","pr":"إس إست أن دير إكّه"},{"de":"Es ist neben der Apotheke.","ar":"جنب الصيدلية","pr":"إس إست نيبِن دير أبوتيكه"},{"de":"Es ist nicht weit.","ar":"مش بعيد","pr":"إس إست نيشت ڤايت"},{"de":"Zehn Minuten zu Fuß.","ar":"١٠ دقايق على الرجل","pr":"تسين مينوتن تسو فوس"},{"de":"Ich habe mich verlaufen.","ar":"أنا تهت","pr":"إش هابه مِش فيرلاوفن"},{"de":"Ich suche die Post.","ar":"بدوّر على البوسطة","pr":"إش زوخه دي بوست"},{"de":"Können Sie mir helfen?","ar":"تقدر تساعدني؟","pr":"كونن زي مير هيلفن"},{"de":"Straße = «شتراسه»","ar":"st = «شت»، ß = «س»","pr":""},{"de":"rechts = «ريشتس»","ar":"chs = «كس»","pr":""},{"de":"abbiegen = «أببيجن»","ar":"bb = «ب» واحدة","pr":""},{"de":"Kreuzung = «كرويتسونج»","ar":"eu = «أوي»، z = «تس»","pr":""},{"de":"Ecke = «إكّه»","ar":"ck = «ك»","pr":""}]}]}</script>
+
+<script>
+(function(){
+"use strict";
+var BASE;
+try { BASE = JSON.parse(document.getElementById('data').textContent); }
+catch(e){ BASE = {site:{title:'الألماني بتاعي',subtitle:''},sections:[]}; }
+
+var CK='de_a1_content_v1', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
+var storeOK = true;
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ storeOK=false; return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ storeOK=false; toast('الجهاز ده مش بيحفظ التعديلات — نزّل الموقع بعد أي تعديل'); } }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+var content = lsGet(CK,null) || clone(BASE);
+var learned = lsGet(LK,{});
+var fontPx  = lsGet(FK,17);
+var theme   = lsGet(TK,'dark');
+var editMode = false;
+var pendingDel = {};
+
+var app = document.getElementById('app');
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function toast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('show'); },2600);
+}
+function totalWords(){ var n=0; content.sections.forEach(function(s){ n+=s.items.length; }); return n; }
+function learnedCount(){ var n=0; content.sections.forEach(function(s){ s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) n++; }); }); return n; }
+function secById(id){ for(var i=0;i<content.sections.length;i++) if(content.sections[i].id===id) return content.sections[i]; return null; }
+function saveContent(){ lsSet(CK,content); }
+function saveLearned(){ lsSet(LK,learned); }
+function speak(text){
+  try{
+    if(!window.speechSynthesis){ toast('الصوت مش متاح على المتصفح ده'); return; }
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='de-DE'; u.rate=0.92;
+    var vs=speechSynthesis.getVoices()||[];
+    for(var i=0;i<vs.length;i++){ if(/^de/i.test(vs[i].lang)){ u.voice=vs[i]; break; } }
+    speechSynthesis.speak(u);
+  }catch(e){ toast('الصوت مش متاح'); }
+}
+function setFont(px){ fontPx=Math.max(15,Math.min(23,px)); document.documentElement.style.setProperty('--fs',fontPx+'px'); lsSet(FK,fontPx); }
+function setTheme(t){ theme=t; document.body.setAttribute('data-theme',t); lsSet(TK,t); }
+function go(hash){ if(location.hash===hash){ render(); } else { location.hash=hash; } }
+
+/* ---------- router ---------- */
+window.addEventListener('hashchange',render);
+
+function render(){
+  var h=location.hash.replace(/^#\/?/,'');
+  var parts=h.split('/');
+  if(parts[0]==='s' && parts[1]) return renderSection(decodeURIComponent(parts[1]));
+  if(parts[0]==='q' && parts[1]) return renderQuiz(decodeURIComponent(parts[1]));
+  return renderHome();
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var tot=totalWords(), lc=learnedCount();
+  var html='';
+  html+='<div class="bar">'
+      + '<div class="brand">🇩🇪 <span class="t">'+esc(content.site.title)+'</span></div>'
+      + '<div class="spacer"></div>'
+      + '<div class="tools">'
+      +   '<button class="chip" data-act="fsdown" aria-label="تصغير الخط">A−</button>'
+      +   '<button class="chip" data-act="fsup" aria-label="تكبير الخط">A+</button>'
+      +   '<button class="chip" data-act="theme" aria-label="تبديل الوضع">'+(theme==='dark'?'🌙':'☀️')+'</button>'
+      + '</div></div>';
+  html+='<div class="hero"><h1>'+esc(content.site.title)+'</h1><p>'+esc(content.site.subtitle)+'</p>'
+      + (editMode?'<button class="btn sm" data-act="editsite" style="margin-top:8px">✎ غيّر الاسم والوصف</button>':'')
+      + '</div>';
+  html+='<div class="search" id="searchbox">'
+      + '<span class="ic">🔍</span>'
+      + '<input id="q" type="search" placeholder="دوّر على كلمة بالعربي أو بالألماني" autocomplete="off">'
+      + '<button class="x" data-act="clearq" aria-label="مسح">✕</button>'
+      + '</div>';
+  html+='<div class="prog"><span id="pcount">'+lc+' من '+tot+' كلمة</span>'
+      + '<div class="track"><div class="fill" style="width:'+(tot?Math.round(lc/tot*100):0)+'%"></div></div></div>';
+  html+='<div id="listarea">'+pillsHTML()+'</div>';
+  html+='<div class="actions">'
+      + '<button class="btn" data-act="addsection">＋ قسم جديد</button>'
+      + '<button class="btn'+(editMode?' primary':'')+'" data-act="editmode">'+(editMode?'خلصت التعديل':'✎ تعديل')+'</button>'
+      + '<button class="btn" data-act="export">⬇️ نزّل الموقع</button>'
+      + '<button class="btn" data-act="help">؟ إزاي تضيف كلامك</button>'
+      + (editMode?'<button class="btn wide" data-act="reset">🗑 رجوع للأصل</button>':'')
+      + '</div>';
+  html+='<div class="foot">كل حاجة في ملف واحد — الموقع بتاعك انت</div>';
+  app.innerHTML=html;
+  document.title=content.site.title+' — A1';
+  var q=document.getElementById('q');
+  q.addEventListener('input',function(){ onSearch(q.value); });
+}
+function pillsHTML(){
+  var html='<div class="pills">';
+  content.sections.forEach(function(s){
+    var done=0; s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) done++; });
+    html+='<button class="pill" data-act="open" data-id="'+esc(s.id)+'">'
+        + '<span class="em">'+esc(s.emoji||'📘')+'</span>'
+        + '<span class="meta">'+esc(s.title)+(s.sub?'<span class="sub">'+esc(s.sub)+'</span>':'')+'</span>'
+        + '<span class="n">'+(done? done+'/'+s.items.length : s.items.length)+'</span>'
+        + '</button>';
+  });
+  html+='</div>';
+  return html;
+}
+function onSearch(v){
+  var box=document.getElementById('searchbox');
+  var area=document.getElementById('listarea');
+  v=(v||'').trim();
+  box.classList.toggle('has',!!v);
+  if(!v){ area.innerHTML=pillsHTML(); return; }
+  var q=v.toLowerCase(), groups=[], n=0;
+  content.sections.forEach(function(s){
+    var rows=[];
+    s.items.forEach(function(it){
+      if((it.de+' '+it.ar+' '+(it.pr||'')).toLowerCase().indexOf(q)>-1) rows.push(it);
+    });
+    if(rows.length){ groups.push({s:s,rows:rows}); n+=rows.length; }
+  });
+  if(!n){ area.innerHTML='<div class="empty">مفيش نتيجة لـ «'+esc(v)+'»</div>'; return; }
+  var html='<div class="grouphead">'+n+' نتيجة</div>';
+  groups.forEach(function(g){
+    html+='<div class="grouphead" style="color:var(--acc)">'+esc(g.s.emoji||'')+' '+esc(g.s.title)+'</div><div class="list">';
+    g.rows.forEach(function(it){ html+=rowHTML(g.s,it,false); });
+    html+='</div>';
+  });
+  area.innerHTML=html;
+}
+
+/* ---------- section ---------- */
+function renderSection(id){
+  var s=secById(id);
+  if(!s){ go('#/'); return; }
+  var done=0; s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) done++; });
+  var html='';
+  html+='<div class="bar">'
+      + '<button class="chip" data-act="back" aria-label="رجوع">→</button>'
+      + '<div class="brand"><span class="t">'+esc(s.emoji||'📘')+' '+esc(s.title)+'</span></div>'
+      + '<div class="spacer"></div>'
+      + '<button class="chip'+(editMode?' on':'')+'" data-act="editmode" aria-label="تعديل">✎</button>'
+      + '</div>';
+  if(s.sub) html+='<div class="grouphead">'+esc(s.sub)+'</div>';
+  html+='<div class="prog"><span>'+done+' من '+s.items.length+' محفوظة</span>'
+      + '<div class="track"><div class="fill" style="width:'+(s.items.length?Math.round(done/s.items.length*100):0)+'%"></div></div></div>';
+  html+='<div class="actions" style="margin-top:0">'
+      + '<button class="btn primary" data-act="quiz" data-id="'+esc(s.id)+'">🎯 اختبر نفسك</button>'
+      + '<button class="btn" data-act="addword" data-id="'+esc(s.id)+'">＋ كلمة</button>'
+      + '</div>';
+  if(!s.items.length){ html+='<div class="empty">القسم ده فاضي — اضغط «＋ كلمة» وزوّد أول كلمة فيه.</div>'; }
+  else {
+    html+='<div class="list">';
+    s.items.forEach(function(it){ html+=rowHTML(s,it,editMode); });
+    html+='</div>';
+  }
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+}
+function rowHTML(s,it,withDel){
+  var key=s.id+'::'+it.de, on=!!learned[key];
+  return '<div class="row'+(on?' done':'')+'" data-key="'+esc(key)+'">'
+    + '<div class="txt">'
+    +   '<div class="de">'+esc(it.de)+'</div>'
+    +   '<div class="ar">'+esc(it.ar)+(it.pr?' <span class="pr">· '+esc(it.pr)+'</span>':'')+'</div>'
+    + '</div>'
+    + '<div class="rb">'
+    +   '<button class="ib" data-act="say" data-say="'+esc(it.de)+'" aria-label="اسمع">🔊</button>'
+    +   '<button class="ib'+(on?' ok':'')+'" data-act="mark" data-key="'+esc(key)+'" aria-label="محفوظة">'+(on?'✓':'○')+'</button>'
+    +   '<button class="ib del'+(withDel?'':' hide')+'" data-act="del" data-sid="'+esc(s.id)+'" data-de="'+esc(it.de)+'" aria-label="مسح">✕</button>'
+    + '</div></div>';
+}
+
+/* ---------- quiz ---------- */
+var quiz=null;
+function renderQuiz(id){
+  var s=secById(id);
+  if(!s||!s.items.length){ go('#/'); return; }
+  if(!quiz||quiz.sid!==id){
+    var arr=s.items.slice();
+    for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i];arr[i]=arr[j];arr[j]=t; }
+    quiz={sid:id,arr:arr,i:0,show:false,ok:0};
+  }
+  if(quiz.i>=quiz.arr.length) return quizDone(s);
+  var it=quiz.arr[quiz.i];
+  var html='';
+  html+='<div class="bar"><button class="chip" data-act="back" aria-label="رجوع">→</button>'
+      + '<div class="brand"><span class="t">🎯 '+esc(s.title)+'</span></div><div class="spacer"></div>'
+      + '<button class="chip" data-act="say" data-say="'+esc(it.de)+'" aria-label="اسمع">🔊</button></div>';
+  html+='<div class="qbar"><span dir="ltr">'+(quiz.i+1)+' / '+quiz.arr.length+'</span><span>عرفت '+quiz.ok+'</span></div>';
+  html+='<div class="qcard" data-act="flip">'
+      + '<div class="q">'+esc(it.de)+'</div>'
+      + (quiz.show
+          ? '<div class="a">'+esc(it.ar)+'</div>'+(it.pr?'<div class="ap">'+esc(it.pr)+'</div>':'')
+          : '<div class="hint">اضغط عشان تشوف المعنى</div>')
+      + '</div>';
+  if(quiz.show){
+    html+='<div class="actions">'
+        + '<button class="btn" data-act="no">مش عارفها</button>'
+        + '<button class="btn primary" data-act="yes">عرفتها ✓</button>'
+        + '</div>';
+  } else {
+    html+='<div class="actions"><button class="btn wide primary" data-act="flip">شوف المعنى</button></div>';
+  }
+  app.innerHTML=html;
+}
+function quizDone(s){
+  var html='';
+  html+='<div class="bar"><button class="chip" data-act="back">→</button><div class="brand"><span class="t">🎯 '+esc(s.title)+'</span></div></div>';
+  html+='<div class="qcard"><div class="q" style="font-size:1.3rem">خلصت 🎉</div>'
+      + '<div class="a">عرفت '+quiz.ok+' من '+quiz.arr.length+'</div>'
+      + '<div class="hint">الكلمات اللي عرفتها اتعلّمت عليها ✓</div></div>';
+  html+='<div class="actions">'
+      + '<button class="btn" data-act="again" data-id="'+esc(s.id)+'">لفة تانية</button>'
+      + '<button class="btn primary" data-act="back">رجوع للقسم</button>'
+      + '</div>';
+  app.innerHTML=html;
+}
+
+/* ---------- dialogs ---------- */
+function dialog(html){
+  var d=document.createElement('dialog');
+  d.innerHTML=html;
+  document.body.appendChild(d);
+  d.addEventListener('close',function(){ d.remove(); });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  d.showModal();
+  return d;
+}
+function addWordDialog(sid){
+  var opts=content.sections.map(function(s){
+    return '<option value="'+esc(s.id)+'"'+(s.id===sid?' selected':'')+'>'+esc(s.title)+'</option>';
+  }).join('');
+  var d=dialog(
+    '<h3>كلمة جديدة</h3>'
+    + '<label>بالألماني</label><input class="de" id="w-de" placeholder="die Straße" autocapitalize="off" spellcheck="false">'
+    + '<label>بالعربي</label><input id="w-ar" placeholder="الشارع">'
+    + '<label>النطق بالعربي (اختياري)</label><input id="w-pr" placeholder="دي شتراسه">'
+    + '<label>القسم</label><select id="w-sec">'+opts+'</select>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="w-save">حفظ</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#w-save').onclick=function(){
+    var de=d.querySelector('#w-de').value.trim();
+    var ar=d.querySelector('#w-ar').value.trim();
+    var pr=d.querySelector('#w-pr').value.trim();
+    var sid2=d.querySelector('#w-sec').value;
+    if(!de||!ar){ toast('اكتب الكلمة الألماني والعربي'); return; }
+    var s=secById(sid2);
+    if(!s) return;
+    s.items.push({de:de,ar:ar,pr:pr});
+    saveContent(); d.close(); toast('اتضافت ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#w-de').focus(); },50);
+}
+function addSectionDialog(){
+  var d=dialog(
+    '<h3>قسم جديد</h3>'
+    + '<label>اسم القسم</label><input id="s-t" placeholder="مثال: كلمات المدرسة">'
+    + '<label>بالألماني (اختياري)</label><input class="de" id="s-s" placeholder="Schule">'
+    + '<label>إيموجي (اختياري)</label><input id="s-e" placeholder="🏫" maxlength="4">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="s-save">إنشاء</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#s-save').onclick=function(){
+    var t=d.querySelector('#s-t').value.trim();
+    if(!t){ toast('اكتب اسم القسم'); return; }
+    var id='c'+Date.now().toString(36);
+    content.sections.push({id:id,emoji:d.querySelector('#s-e').value.trim()||'📘',title:t,sub:d.querySelector('#s-s').value.trim(),items:[]});
+    saveContent(); d.close(); toast('اتعمل ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#s-t').focus(); },50);
+}
+function helpDialog(){
+  var d=dialog(
+    '<h3>إزاي تضيف كلامك</h3>'
+    + '<div class="help">'
+    + '<h4>1) ضيف كلمة</h4>'
+    + '<p>افتح أي قسم ← <b>＋ كلمة</b> ← اكتب الألماني والعربي ← حفظ.</p>'
+    + '<h4>2) ضيف قسم</h4>'
+    + '<p>من الصفحة الأولى: <b>＋ قسم جديد</b> ← اكتب الاسم ← إنشاء، وبعدها ضيف فيه كلمات.</p>'
+    + '<h4>3) نزّل نسخة من موقعك</h4>'
+    + '<p>اضغط <b>⬇️ نزّل الموقع</b>. هينزل ملف <code>index.html</code> فيه كل اللي ضفته. ده الملف اللي ترفعه أونلاين أو تحتفظ بيه.</p>'
+    + '<h4>4) حطّه أونلاين مجانًا (GitHub Pages)</h4>'
+    + '<ol>'
+    + '<li>اعمل حساب على <code>github.com</code>.</li>'
+    + '<li>اعمل Repository جديد اسمه مثلًا <code>german</code> واختار <b>Public</b>.</li>'
+    + '<li>دوس <b>Add file ← Upload files</b> وارفع ملف <code>index.html</code>.</li>'
+    + '<li>من <b>Settings ← Pages</b>: Branch: <code>main</code> و Folder: <code>/ (root)</code> ثم Save.</li>'
+    + '<li>استنى دقيقة، وموقعك هيبقى على: <code>اسم-حسابك.github.io/german</code></li>'
+    + '</ol>'
+    + '<h4>5) عدّلت بعد ما رفعته؟</h4>'
+    + '<p>نزّل الموقع تاني، وارفع الملف الجديد مكان القديم (Upload files ← هيستبدله). دقيقة وبيتحدّث.</p>'
+    + '<h4>مهم</h4>'
+    + '<p>لو فتحت الملف من تليفونك على طول، التعديلات بتفضل في الصفحة بس وبتضيع لما تقفلها — عشان كده <b>نزّل الموقع بعد أي إضافة</b>. أما على لينك أونلاين، التعديلات بتتحفظ على جهازك لوحده.</p>'
+    + '</div>'
+    + '<div class="dlgbtns"><button class="btn primary" data-close="1">تمام</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+}
+function editSiteDialog(){
+  var d=dialog(
+    '<h3>اسم الموقع</h3>'
+    + '<label>العنوان</label><input id="e-t" value="'+esc(content.site.title)+'">'
+    + '<label>الوصف تحت العنوان</label><input id="e-s" value="'+esc(content.site.subtitle)+'">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="e-save">حفظ</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#e-save').onclick=function(){
+    var t=d.querySelector('#e-t').value.trim(), sb=d.querySelector('#e-s').value.trim();
+    if(!t){ toast('اكتب عنوان'); return; }
+    content.site.title=t; content.site.subtitle=sb; saveContent(); d.close(); render(); toast('اتحفظ ✓');
+  };
+}
+function resetDialog(){
+  var d=dialog(
+    '<h3>رجوع للأصل</h3><p style="font-size:.88rem;color:var(--muted);margin:0">هيمسح كل الكلمات والأقسام اللي ضفتها انت، ويرجّع الموقع زي ما استلمته. الكلمات المحفوظة (✓) مش هتتمسح.</p>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="r-ok">امسح</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#r-ok').onclick=function(){
+    content=clone(BASE); saveContent(); d.close(); toast('رجع للأصل'); render();
+  };
+}
+
+/* ---------- export ---------- */
+function exportSite(){
+  var doc=document.documentElement.cloneNode(true);
+  var dataEl=doc.querySelector('#data');
+  if(dataEl) dataEl.textContent=JSON.stringify(content).replace(/<\//g,'<\\/');
+  var a0=doc.querySelector('#app'); if(a0) a0.innerHTML='';
+  var html='<!doctype html>\n'+doc.outerHTML;
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download='index.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },6000);
+  toast('نزل ملف index.html — ده موقعك بكل اللي ضفته');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+  if(act==='fsdown'){ setFont(fontPx-1); return; }
+  if(act==='fsup'){ setFont(fontPx+1); return; }
+  if(act==='theme'){ setTheme(theme==='dark'?'light':'dark'); render(); return; }
+  if(act==='open'){ go('#/s/'+encodeURIComponent(el.getAttribute('data-id'))); return; }
+  if(act==='back'){ go('#/'); return; }
+  if(act==='clearq'){ var qi=document.getElementById('q'); if(qi){ qi.value=''; onSearch(''); } return; }
+  if(act==='editmode'){ editMode=!editMode; render(); return; }
+  if(act==='addword'){ addWordDialog(el.getAttribute('data-id')); return; }
+  if(act==='addsection'){ addSectionDialog(); return; }
+  if(act==='help'){ helpDialog(); return; }
+  if(act==='editsite'){ editSiteDialog(); return; }
+  if(act==='reset'){ resetDialog(); return; }
+  if(act==='export'){ exportSite(); return; }
+  if(act==='say'){ speak(el.getAttribute('data-say')); return; }
+  if(act==='mark'){
+    var k=el.getAttribute('data-key');
+    if(learned[k]) delete learned[k]; else learned[k]=1;
+    saveLearned(); render(); return;
+  }
+  if(act==='del'){
+    var sid=el.getAttribute('data-sid'), de=el.getAttribute('data-de');
+    var pk=sid+'::'+de;
+    if(!pendingDel[pk]){ pendingDel[pk]=1; el.textContent='متأكد؟'; el.style.width='auto'; el.style.padding='0 10px';
+      setTimeout(function(){ pendingDel[pk]=0; render(); },3000); return; }
+    var s=secById(sid); if(!s) return;
+    s.items=s.items.filter(function(it){ return it.de!==de; });
+    delete learned[pk]; saveContent(); saveLearned(); render(); toast('اتمسحت'); return;
+  }
+  if(act==='quiz'){ quiz=null; go('#/q/'+encodeURIComponent(el.getAttribute('data-id'))); return; }
+  if(act==='flip'){ if(!quiz) return; quiz.show=!quiz.show; renderQuiz(quiz.sid); return; }
+  if(act==='yes'||act==='no'){
+    if(!quiz) return;
+    var cur=quiz.arr[quiz.i];
+    if(act==='yes'){ learned[quiz.sid+'::'+cur.de]=1; quiz.ok++; saveLearned(); }
+    quiz.i++; quiz.show=false; renderQuiz(quiz.sid); return;
+  }
+  if(act==='again'){ quiz=null; renderQuiz(el.getAttribute('data-id')); return; }
+});
+
+/* ---------- boot ---------- */
+document.documentElement.style.setProperty('--fs',fontPx+'px');
+document.body.setAttribute('data-theme',theme);
+if(!location.hash) location.hash='#/';
+render();
+window.addEventListener('error',function(ev){
+  document.documentElement.setAttribute('data-err', (ev.message||'err')+' @'+(ev.lineno||0));
+});
+})();
+</script>
+</body>
+</html>
