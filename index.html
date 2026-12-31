@@ -184,6 +184,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   transition:transform .12s ease,border-color .18s ease;
 }
 .ib:active{transform:scale(.92)}
+.ib.playing{color:var(--acc);border-color:var(--acc);background:rgba(139,92,246,.14);animation:ipulse 1.1s ease-in-out infinite}
+@keyframes ipulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.ib.playing{animation:none}}
 .ib.ok{color:var(--ok);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.12)}
 .ib.del{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
 .ib.hide{display:none}
@@ -291,6 +294,7 @@ var BASE;
 try { BASE = JSON.parse(document.getElementById('data').textContent); }
 catch(e){ BASE = {site:{title:'الألماني بتاعي',subtitle:''},sections:[]}; }
 
+var AUDIO={"Wie geht es Ihnen?":"wie-geht-es-ihnen.mp3","A":"a.mp3","B":"b.mp3","C":"c.mp3","D":"d.mp3","E":"e.mp3","F":"f.mp3","G":"g.mp3","H":"h.mp3","I":"i.mp3","J":"j.mp3","K":"k.mp3","L":"l.mp3","M":"m.mp3","N":"n.mp3","O":"o.mp3","P":"p.mp3","Q":"q.mp3","R":"r.mp3","S":"s.mp3","T":"t.mp3","U":"u.mp3","V":"v.mp3","W":"w.mp3","X":"x.mp3","Y":"y.mp3","Z":"z.mp3","\u00c4":"ae.mp3","\u00d6":"oe.mp3","\u00dc":"ue.mp3","\u00df":"ss.mp3","die Stadt":"die-stadt.mp3","der Staat":"der-staat.mp3","offen":"offen.mp3","der Ofen":"der-ofen.mp3","bitten":"bitten.mp3","bieten":"bieten.mp3","die Ratte":"die-ratte.mp3","raten":"raten.mp3","h\u00f6ren":"hoeren.mp3","k\u00f6nnen":"koennen.mp3","m\u00f6chten":"moechten.mp3","die Wohnungst\u00fcr":"die-wohnungstuer.mp3","zw\u00f6lf":"zwoelf.mp3","\u00f6ffnen":"oeffnen.mp3","m\u00fcde":"muede.mp3","f\u00fcnf":"fuenf.mp3","f\u00fcr":"fuer.mp3","\u00fcber":"ueber.mp3","fr\u00fch":"frueh.mp3","die T\u00fcr":"die-tuer.mp3","die K\u00fcche":"die-kueche.mp3","zur\u00fcck":"zurueck.mp3","hei\u00dfen":"heissen.mp3","gro\u00df":"gross.mp3","die Stra\u00dfe":"die-strasse.mp3","wei\u00df":"weiss.mp3","drau\u00dfen":"draussen.mp3","flei\u00dfig":"fleissig.mp3","Fu\u00df":"fuss.mp3","Fluss":"fluss.mp3","Schule":"schule.mp3","sch\u00f6n":"schoen.mp3","schreiben":"schreiben.mp3","sprechen":"sprechen.mp3","schwimmen":"schwimmen.mp3","die Tasche":"die-tasche.mp3","der Tisch":"der-tisch.mp3","schnell":"schnell.mp3","ich":"ich.mp3","mich":"mich.mp3","dich":"dich.mp3","richtig":"richtig.mp3","wichtig":"wichtig.mp3","die Milch":"die-milch.mp3","nicht":"nicht.mp3","machen":"machen.mp3","lachen":"lachen.mp3","das Buch":"das-buch.mp3","auch":"auch.mp3","die Woche":"die-woche.mp3","die Tochter":"die-tochter.mp3","brauchen":"brauchen.mp3","mein":"mein.mp3","dein":"dein.mp3","ein":"ein.mp3","kein":"kein.mp3","bleiben":"bleiben.mp3","arbeiten":"arbeiten.mp3","die Zeit":"die-zeit.mp3","das Fleisch":"das-fleisch.mp3","zwei":"zwei.mp3","sie":"sie.mp3","wie":"wie.mp3","vier":"vier.mp3","lieben":"lieben.mp3","spielen":"spielen.mp3","wieder":"wieder.mp3","der Brief":"der-brief.mp3","das Bier":"das-bier.mp3","viel":"viel.mp3","fliegen":"fliegen.mp3","mir":"mir.mp3","heute":"heute.mp3","neun":"neun.mp3","neu":"neu.mp3","deutsch":"deutsch.mp3","die Leute":"die-leute.mp3","teuer":"teuer.mp3","die Freunde":"die-freunde.mp3","die H\u00e4user":"die-haeuser.mp3","die B\u00e4ume":"die-baeume.mp3","die R\u00e4ume":"die-raeume.mp3","Sport":"sport.mp3","sp\u00e4t":"spaet.mp3","sparen":"sparen.mp3","der Spa\u00df":"der-spass.mp3","die Sprache":"die-sprache.mp3","stehen":"stehen.mp3","studieren":"studieren.mp3","der Student":"der-student.mp3","stark":"stark.mp3","der Stuhl":"der-stuhl.mp3","starten":"starten.mp3"};
 var CK='de_a1_content_v5', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1', PK='de_a1_palette_v1';
 var storeOK = true;
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ storeOK=false; return d; } }
@@ -352,7 +356,8 @@ function noteHTML(txt){
 }
 function saveContent(){ lsSet(CK,content); }
 function saveLearned(){ lsSet(LK,learned); }
-function speak(text){
+var audioCur=null;
+function ttsSay(text){
   try{
     if(!window.speechSynthesis){ toast('الصوت مش متاح على المتصفح ده'); return; }
     speechSynthesis.cancel();
@@ -362,6 +367,22 @@ function speak(text){
     for(var i=0;i<vs.length;i++){ if(/^de/i.test(vs[i].lang)){ u.voice=vs[i]; break; } }
     speechSynthesis.speak(u);
   }catch(e){ toast('الصوت مش متاح'); }
+}
+function speak(text,btn){
+  if(audioCur){ try{ audioCur.pause(); }catch(e){} audioCur=null; }
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  if(btn){ var bs=document.querySelectorAll('.ib.playing'); for(var j=0;j<bs.length;j++) bs[j].classList.remove('playing'); }
+  var f=AUDIO[text];
+  if(!f){ ttsSay(text); return; }
+  var a, fell=false;
+  try{ a=new Audio('audio/'+f); }catch(e){ ttsSay(text); return; }
+  function fallback(){ if(fell) return; fell=true; if(btn) btn.classList.remove('playing'); ttsSay(text); }
+  a.addEventListener('ended',function(){ if(audioCur===a) audioCur=null; if(btn) btn.classList.remove('playing'); });
+  a.addEventListener('error',fallback);
+  audioCur=a; window.__lastAudio=a;
+  if(btn) btn.classList.add('playing');
+  var p=a.play();
+  if(p&&p.catch) p.catch(fallback);
 }
 function setFont(px){ fontPx=Math.max(15,Math.min(23,px)); document.documentElement.style.setProperty('--fs',fontPx+'px'); lsSet(FK,fontPx); }
 function setTheme(t){ theme=t; document.body.setAttribute('data-theme',t); lsSet(TK,t); }
@@ -908,7 +929,7 @@ document.addEventListener('click',function(e){
   if(act==='editsite'){ editSiteDialog(); return; }
   if(act==='reset'){ resetDialog(); return; }
   if(act==='export'){ exportSite(); return; }
-  if(act==='say'){ speak(el.getAttribute('data-say')); return; }
+  if(act==='say'){ speak(el.getAttribute('data-say'), el); return; }
   if(act==='mark'){
     var k=el.getAttribute('data-key');
     if(learned[k]) delete learned[k]; else learned[k]=1;
