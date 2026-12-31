@@ -130,6 +130,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lessonhead .lt{flex:1;min-width:0;font-weight:800;font-size:.95rem;unicode-bidi:plaintext;text-align:start}
 .lessonhead .ln{font-size:.78rem;color:var(--muted);font-weight:800}
 .lessonhead .ib{width:34px;height:34px}
+.lessonnote{margin:4px 2px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:.9rem;line-height:1.75}
+.lessonnote p,.lessonnote li{unicode-bidi:plaintext;text-align:start;margin:0}
+.lessonnote p{margin:0 0 6px}
+.lessonnote p:first-child{font-weight:800}
+.lessonnote p:last-child{margin-bottom:0}
+.lessonnote .notegap{height:6px}
+.lessonnote ul.notelist{margin:4px 0 0;padding-inline-start:20px}
+.lessonnote ul.notelist li{margin:3px 0}
+.noteedit{display:flex;gap:6px;margin:0 2px 10px;flex-wrap:wrap}
 .grouphead{font-size:.78rem;color:var(--muted);font-weight:800;margin:14px 4px 2px;unicode-bidi:plaintext;text-align:start}
 .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:.9rem}
 
@@ -157,6 +166,11 @@ dialog input,dialog select{
   width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);
   color:var(--txt);padding:0 12px;font-size:.95rem;outline:none;
 }
+dialog textarea{
+  width:100%;min-height:170px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);padding:10px 12px;font-size:.92rem;outline:none;font-family:inherit;line-height:1.7;resize:vertical;
+}
+dialog textarea:focus{border-color:var(--acc)}
 dialog input:focus,dialog select:focus{border-color:var(--acc)}
 dialog input.de{direction:ltr;text-align:start}
 .dlgbtns{display:flex;gap:8px;margin-top:16px}
@@ -186,7 +200,7 @@ body[data-theme="light"] #toast{background:#1b2237;color:#fff}
 <div class="wrap" id="app"></div>
 <div id="toast"></div>
 
-<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[{"id":"a1","emoji":"📘","title":"المستوى A1","sub":"","lessons":[{"id":"l1","title":"درس التحيات"}],"items":[]}]}</script>
+<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[{"id":"a1","emoji":"📘","title":"المستوى A1","sub":"","lessons":[{"id":"l1","title":"درس التحيات","note":"8. Wie geht es ___? (رسمي)\nالمطلوب منك في الموضوع ده\nمش عايزك تحفظ الكلمات بس، لازم تقدر:\n- تقدم نفسك لمدة دقيقة أو دقيقتين من غير ما تبص.\n- تسأل أي شخص عن بياناته.\n- تتكلم رسمي وغير رسمي.\n- تكتب إيميل تعارف.\n- تفهم شخص بيقدم نفسه بالألماني.\n- تجيب 100% في الاختبار."}],"items":[{"de":"Wie geht es Ihnen?","ar":"إزيك؟ — رسمي","pr":"ڤي جيت إس إينِن","lesson":"l1"}]}]}</script>
 
 <script>
 (function(){
@@ -195,7 +209,7 @@ var BASE;
 try { BASE = JSON.parse(document.getElementById('data').textContent); }
 catch(e){ BASE = {site:{title:'الألماني بتاعي',subtitle:''},sections:[]}; }
 
-var CK='de_a1_content_v3', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
+var CK='de_a1_content_v4', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
 var storeOK = true;
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ storeOK=false; return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ storeOK=false; toast('الجهاز ده مش بيحفظ التعديلات — نزّل الموقع بعد أي تعديل'); } }
@@ -226,6 +240,23 @@ function wordsIn(s,lid){
     if(lid) return it.lesson===lid;
     return !it.lesson || !lessonById(s,it.lesson);
   });
+}
+function noteHTML(txt){
+  if(!txt) return '';
+  var lines=String(txt).split('\n'), out='', inList=false;
+  for(var i=0;i<lines.length;i++){
+    var t=lines[i].replace(/\s+$/,''), isB=/^[-\u2022]\s+/.test(t.trim());
+    if(isB){
+      if(!inList){ out+='<ul class="notelist">'; inList=true; }
+      out+='<li>'+esc(t.trim().replace(/^[-\u2022]\s+/,''))+'</li>';
+    } else {
+      if(inList){ out+='</ul>'; inList=false; }
+      if(t.trim()==='') out+='<div class="notegap"></div>';
+      else out+='<p>'+esc(t)+'</p>';
+    }
+  }
+  if(inList) out+='</ul>';
+  return '<div class="lessonnote">'+out+'</div>';
 }
 function saveContent(){ lsSet(CK,content); }
 function saveLearned(){ lsSet(LK,learned); }
@@ -355,6 +386,13 @@ function renderSection(id){
       html+='<div class="lessonhead"><span class="lt">'+esc(L.title)+'</span><span class="ln">'+items.length+'</span>'
           + (editMode?'<button class="ib del" data-act="dellesson" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" aria-label="مسح الدرس">✕</button>':'')
           + '</div>';
+      if(L.note) html+=noteHTML(L.note);
+      if(editMode){
+        html+='<div class="noteedit">'
+            + '<button class="btn sm" data-act="editnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">'+(L.note?'✎ عدّل الملاحظة':'＋ ملاحظة')+'</button>'
+            + (L.note?'<button class="btn sm" data-act="delnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">✕ امسح الملاحظة</button>':'')
+            + '</div>';
+      }
       if(items.length){
         html+='<div class="list">';
         items.forEach(function(it){ html+=rowHTML(s,it,editMode); });
@@ -506,6 +544,25 @@ function addLessonDialog(sid){
   };
   setTimeout(function(){ d.querySelector('#l-t').focus(); },50);
 }
+function noteDialog(sid,lid){
+  var s=secById(sid); if(!s) return;
+  var L=lessonById(s,lid); if(!L) return;
+  var d=dialog(
+    '<h3>ملاحظة «'+esc(L.title)+'»</h3>'
+    + '<label>النص — كل سطر بيظهر في سطر لوحده، وابدأ السطر بـ - عشان يطلع نقطة</label>'
+    + '<textarea id="n-t"></textarea>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="n-save">حفظ</button></div>'
+  );
+  var ta=d.querySelector('#n-t');
+  ta.value=L.note||'';
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#n-save').onclick=function(){
+    var v=ta.value.replace(/\r\n/g,'\n').replace(/\s+$/,'');
+    if(v) L.note=v; else delete L.note;
+    saveContent(); d.close(); render(); toast(v?'اتحفظت ✓':'اتمسحت');
+  };
+  setTimeout(function(){ ta.focus(); },50);
+}
 function addSectionDialog(){
   var d=dialog(
     '<h3>قسم جديد</h3>'
@@ -532,11 +589,13 @@ function helpDialog(){
     + '<p>افتح أي قسم ← <b>＋ كلمة</b> ← اكتب الألماني والعربي ← اختار الدرس ← حفظ.</p>'
     + '<h4>2) ضيف درس جوه القسم</h4>'
     + '<p>افتح القسم ← <b>＋ درس</b> ← اكتب اسم الدرس ← إنشاء. الكلمة بتتحط تحت الدرس اللي تختاره من قائمة «الدرس».</p>'
-    + '<h4>3) ضيف قسم</h4>'
+    + '<h4>3) ضيف ملاحظة تحت الدرس</h4>'
+    + '<p>دوس <b>✎ تعديل</b> جوه القسم ← <b>＋ ملاحظة</b> تحت الدرس ← اكتب النص. كل سطر بيظهر في سطر، وابدأ السطر بـ <code>-</code> عشان يطلع نقطة.</p>'
+    + '<h4>4) ضيف قسم</h4>'
     + '<p>من الصفحة الأولى: <b>＋ قسم جديد</b> ← اكتب الاسم ← إنشاء، وبعدها ضيف فيه دروس وكلمات.</p>'
-    + '<h4>4) نزّل نسخة من موقعك</h4>'
+    + '<h4>5) نزّل نسخة من موقعك</h4>'
     + '<p>اضغط <b>⬇️ نزّل الموقع</b>. هينزل ملف <code>index.html</code> فيه كل اللي ضفته. ده الملف اللي ترفعه أونلاين أو تحتفظ بيه.</p>'
-    + '<h4>5) حطّه أونلاين مجانًا (GitHub Pages)</h4>'
+    + '<h4>6) حطّه أونلاين مجانًا (GitHub Pages)</h4>'
     + '<ol>'
     + '<li>اعمل حساب على <code>github.com</code>.</li>'
     + '<li>اعمل Repository جديد اسمه مثلًا <code>german</code> واختار <b>Public</b>.</li>'
@@ -544,7 +603,7 @@ function helpDialog(){
     + '<li>من <b>Settings ← Pages</b>: Branch: <code>main</code> و Folder: <code>/ (root)</code> ثم Save.</li>'
     + '<li>استنى دقيقة، وموقعك هيبقى على: <code>اسم-حسابك.github.io/german</code></li>'
     + '</ol>'
-    + '<h4>6) عدّلت بعد ما رفعته؟</h4>'
+    + '<h4>7) عدّلت بعد ما رفعته؟</h4>'
     + '<p>نزّل الموقع تاني، وارفع الملف الجديد مكان القديم (Upload files ← هيستبدله). دقيقة وبيتحدّث.</p>'
     + '<h4>مهم</h4>'
     + '<p>لو فتحت الملف من تليفونك على طول، التعديلات بتفضل في الصفحة بس وبتضيع لما تقفلها — عشان كده <b>نزّل الموقع بعد أي إضافة</b>. أما على لينك أونلاين، التعديلات بتتحفظ على جهازك لوحده.</p>'
@@ -607,6 +666,15 @@ document.addEventListener('click',function(e){
   if(act==='clearq'){ var qi=document.getElementById('q'); if(qi){ qi.value=''; onSearch(''); } return; }
   if(act==='editmode'){ editMode=!editMode; render(); return; }
   if(act==='addword'){ addWordDialog(el.getAttribute('data-id')); return; }
+  if(act==='editnote'){ noteDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid')); return; }
+  if(act==='delnote'){
+    var nsid=el.getAttribute('data-sid'), nlid=el.getAttribute('data-lid');
+    var npk='N:'+nsid+'::'+nlid;
+    if(!pendingDel[npk]){ pendingDel[npk]=1; el.textContent='متأكد؟';
+      setTimeout(function(){ pendingDel[npk]=0; render(); },3000); return; }
+    var nsec=secById(nsid), nL=nsec?lessonById(nsec,nlid):null; if(!nL) return;
+    delete nL.note; saveContent(); render(); toast('اتمسحت'); return;
+  }
   if(act==='addlesson'){ addLessonDialog(el.getAttribute('data-id')); return; }
   if(act==='addsection'){ addSectionDialog(); return; }
   if(act==='help'){ helpDialog(); return; }
