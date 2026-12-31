@@ -161,8 +161,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .lessonnote p:first-child{font-weight:800}
 .lessonnote p:last-child{margin-bottom:0}
 .lessonnote .notegap{height:6px}
-.lessonnote ul.notelist{margin:6px 0 0;padding-inline-start:18px}
-.lessonnote ul.notelist li{margin:4px 0}
+.lessonnote ul.notelist,.lessonnote ol.notelist{margin:6px 0 0;padding-inline-start:20px}
+.lessonnote ul.notelist li,.lessonnote ol.notelist li{margin:4px 0}
 .noteedit{display:flex;gap:6px;margin:0 2px 12px;flex-wrap:wrap}
 
 /* ---------- word list ---------- */
@@ -329,19 +329,25 @@ function wordsIn(s,lid){
 }
 function noteHTML(txt){
   if(!txt) return '';
-  var lines=String(txt).split('\n'), out='', inList=false;
+  var lines=String(txt).split('\n'), out='', inList=0;
   for(var i=0;i<lines.length;i++){
-    var t=lines[i].replace(/\s+$/,''), isB=/^[-\u2022]\s+/.test(t.trim());
-    if(isB){
-      if(!inList){ out+='<ul class="notelist">'; inList=true; }
-      out+='<li>'+esc(t.trim().replace(/^[-\u2022]\s+/,''))+'</li>';
+    var t=lines[i].replace(/\s+$/,''), tr=t.trim();
+    var isB=/^[-\u2022]\s+/.test(tr), isN=/^\d+[.)]\s+/.test(tr);
+    if(isB || isN){
+      var want=isN?2:1;
+      if(inList!==want){ if(inList===1) out+='</ul>'; if(inList===2) out+='</ol>'; inList=want;
+        out+=(want===2?'<ol class="notelist">':'<ul class="notelist">'); }
+      out+='<li>'+esc(tr.replace(isN?/^\d+[.)]\s+/:/^[-\u2022]\s+/,''))+'</li>';
     } else {
-      if(inList){ out+='</ul>'; inList=false; }
-      if(t.trim()==='') out+='<div class="notegap"></div>';
+      if(inList===1) out+='</ul>';
+      if(inList===2) out+='</ol>';
+      inList=0;
+      if(tr==='') out+='<div class="notegap"></div>';
       else out+='<p>'+esc(t)+'</p>';
     }
   }
-  if(inList) out+='</ul>';
+  if(inList===1) out+='</ul>';
+  if(inList===2) out+='</ol>';
   return '<div class="lessonnote">'+out+'</div>';
 }
 function saveContent(){ lsSet(CK,content); }
