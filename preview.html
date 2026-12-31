@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 }
 .row.done{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.07)}
 .row .txt{flex:1;min-width:0}
-.row .de{font-weight:700;font-size:1.04rem;direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word;letter-spacing:.1px}
+.row .de{font-weight:700;font-size:1.04rem;direction:ltr;text-align:right;unicode-bidi:isolate;word-break:break-word;letter-spacing:.1px}
 .row .ar{font-size:.88rem;opacity:.95;margin-top:3px}
 .row .pr{font-size:.74rem;color:var(--muted)}
 .row .rb{display:flex;gap:6px;flex-shrink:0}
@@ -461,7 +461,7 @@ function renderSection(id){
   html+='<div class="prog"><span>'+done+' من '+s.items.length+' محفوظة</span>'
       + '<div class="track"><div class="fill" style="width:'+(s.items.length?Math.round(done/s.items.length*100):0)+'%"></div></div></div>';
   html+='<div class="actions" style="margin-top:0">'
-      + '<button class="btn primary" data-act="quiz" data-id="'+esc(s.id)+'">🎯 اختبر نفسك</button>'
+      + '<button class="btn primary wide" data-act="quiz" data-id="'+esc(s.id)+'">🎯 اختبر نفسك</button>'
       + '<button class="btn" data-act="addword" data-id="'+esc(s.id)+'">＋ كلمة</button>'
       + '<button class="btn" data-act="addlesson" data-id="'+esc(s.id)+'">＋ درس</button>'
       + '</div>';
