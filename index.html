@@ -195,7 +195,7 @@ var BASE;
 try { BASE = JSON.parse(document.getElementById('data').textContent); }
 catch(e){ BASE = {site:{title:'الألماني بتاعي',subtitle:''},sections:[]}; }
 
-var CK='de_a1_content_v2', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
+var CK='de_a1_content_v3', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1';
 var storeOK = true;
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ storeOK=false; return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ storeOK=false; toast('الجهاز ده مش بيحفظ التعديلات — نزّل الموقع بعد أي تعديل'); } }
