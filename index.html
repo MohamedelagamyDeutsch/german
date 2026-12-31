@@ -332,7 +332,7 @@ function noteHTML(txt){
   var lines=String(txt).split('\n'), out='', inList=0;
   for(var i=0;i<lines.length;i++){
     var t=lines[i].replace(/\s+$/,''), tr=t.trim();
-    var isB=/^[-\u2022]\s+/.test(tr), isN=/^\d+[.)]\s+/.test(tr);
+    var isB=/^[-\u2022]\s+/.test(tr), isN=(inList===2 && /^\d+[.)]\s+/.test(tr)) || /^1[.)]\s+/.test(tr);
     if(isB || isN){
       var want=isN?2:1;
       if(inList!==want){ if(inList===1) out+='</ul>'; if(inList===2) out+='</ol>'; inList=want;
