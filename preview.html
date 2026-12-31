@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الألماني بتاعي — A1</title>
+<meta name="theme-color" content="#0b1020">
+<style>
+:root{
+  --bg:#070a14; --bg2:#0d1220; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+  --txt:#e9edf7; --muted:#98a3bd;
+  --acc:#8b5cf6; --acc2:#ec4899;
+  --glow1:rgba(139,92,246,.30); --glow2:rgba(236,72,153,.15);
+  --track:rgba(255,255,255,.09); --bar:rgba(7,10,20,.72);
+  --fs:17px; --shadow:0 12px 34px rgba(0,0,0,.38);
+}
+body[data-palette="blue"]{--acc:#3b82f6;--acc2:#22d3ee;--glow1:rgba(59,130,246,.28);--glow2:rgba(34,211,238,.13)}
+body[data-palette="green"]{--acc:#10b981;--acc2:#a3e635;--glow1:rgba(16,185,129,.24);--glow2:rgba(163,230,53,.11)}
+body[data-palette="gold"]{--acc:#eab308;--acc2:#fb923c;--glow1:rgba(234,179,8,.22);--glow2:rgba(251,146,60,.13)}
+body[data-theme="light"]{
+  --bg:#f5f6fb; --bg2:#ffffff; --card:#ffffff; --card2:#f2f4fa;
+  --line:#e3e6f0; --line2:#eceef6; --txt:#101728; --muted:#5c6680; --track:#e6e9f2;
+  --bar:rgba(245,246,251,.82); --shadow:0 10px 26px rgba(16,24,40,.08);
+}
+body[data-theme="light"][data-palette="purple"]{--acc:#6d28d9;--acc2:#db2777;--glow1:rgba(109,40,217,.10);--glow2:rgba(219,39,119,.07)}
+body[data-theme="light"][data-palette="blue"]{--acc:#1d4ed8;--acc2:#0891b2;--glow1:rgba(29,78,216,.10);--glow2:rgba(8,145,178,.07)}
+body[data-theme="light"][data-palette="green"]{--acc:#047857;--acc2:#4d7c0f;--glow1:rgba(4,120,87,.09);--glow2:rgba(77,124,15,.07)}
+body[data-theme="light"][data-palette="gold"]{--acc:#a16207;--acc2:#c2410c;--glow1:rgba(161,98,7,.09);--glow2:rgba(194,65,12,.07)}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,"SF Arabic","Noto Naskh Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.6;min-height:100vh;
+  background-image:radial-gradient(820px 460px at 50% -200px,var(--glow1),transparent 62%),
+                   radial-gradient(640px 400px at 105% 2%,var(--glow2),transparent 60%);
+  background-repeat:no-repeat;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+
+/* ---------- sticky top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:58px;
+  margin:0 -14px;padding:0 14px;
+  background:var(--bar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line2);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;font-weight:900;font-size:.95rem;letter-spacing:.1px}
+.brand .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.tools{display:flex;gap:6px;flex-shrink:0}
+.chip{
+  min-width:40px;height:38px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;
+  transition:transform .12s ease,border-color .18s ease,color .18s ease;
+}
+.chip:active{transform:scale(.93)}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:30px 4px 2px}
+.hero h1{
+  margin:0;font-size:clamp(1.6rem,6.4vw,2.1rem);line-height:1.22;font-weight:900;letter-spacing:-.4px;
+  background:linear-gradient(96deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{margin:10px auto 0;max-width:32ch;color:var(--muted);font-size:.86rem;line-height:1.75}
+.hero p:empty{display:none}
+.meta{margin:12px 0 0;text-align:center;color:var(--muted);font-size:.76rem;font-weight:800;letter-spacing:.3px}
+
+.search{position:relative;margin:20px 0 0}
+.search input{
+  width:100%;height:50px;border-radius:15px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);padding:0 46px 0 44px;font-size:.95rem;outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+.search .ic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.95rem;pointer-events:none}
+.search .x{
+  position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--muted);font-size:1rem;padding:8px;display:none;
+}
+.search.has .x{display:block}
+
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--muted);font-size:.78rem;font-weight:700}
+.prog .track{flex:1;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .4s ease}
+
+.pills{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.pill{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;
+  border:1px solid var(--line);border-radius:16px;background:var(--card);
+  transition:transform .12s ease,border-color .18s ease,background .18s ease;
+}
+.pill:active{transform:scale(.99);border-color:var(--acc)}
+.pill .em{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;
+  background:var(--card2);border:1px solid var(--line2);flex-shrink:0}
+.pill .meta{flex:1;min-width:0;font-weight:800;font-size:.98rem}
+.pill .sub{display:block;font-weight:600;font-size:.75rem;color:var(--muted);margin-top:3px;unicode-bidi:plaintext;text-align:start}
+.pill .n{flex-shrink:0;font-size:.76rem;font-weight:800;color:var(--muted);
+  background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:4px 10px;min-width:36px;text-align:center}
+
+/* ---------- buttons ---------- */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.btn{
+  height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);
+  font-weight:800;font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s ease,border-color .18s ease,background .18s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  background:linear-gradient(96deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;
+  box-shadow:0 8px 22px -12px var(--acc);
+}
+.btn.wide{grid-column:1 / -1}
+.btn.sm{height:36px;padding:0 12px;font-size:.78rem;border-radius:11px}
+.actions.one{grid-template-columns:1fr}
+.utils{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.utils .btn{color:var(--muted);background:transparent;border-color:var(--line2)}
+.utils .btn.primary{color:#fff;background:linear-gradient(96deg,var(--acc),var(--acc2));border-color:transparent}
+
+/* ---------- lessons & groups ---------- */
+.lessonhead{
+  display:flex;align-items:center;gap:10px;margin:22px 0 10px;padding:13px 14px;border-radius:16px;
+  background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+}
+.lessonhead .lt{flex:1;min-width:0;font-weight:900;font-size:1rem;unicode-bidi:plaintext;text-align:start}
+.lessonhead .ln{flex-shrink:0;font-size:.74rem;font-weight:800;color:var(--muted);
+  background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:3px 9px}
+.lessonhead .ib{width:32px;height:32px;font-size:.85rem}
+
+.subhead{
+  display:flex;align-items:center;gap:9px;margin:22px 0 8px;padding:0 2px;scroll-margin-top:72px;
+}
+.subhead:before{content:"";width:3px;height:17px;border-radius:99px;background:linear-gradient(180deg,var(--acc),var(--acc2));flex-shrink:0}
+.subhead .st{flex:1;min-width:0;font-weight:800;font-size:.9rem;letter-spacing:.1px;unicode-bidi:plaintext;text-align:start}
+.subhead .sn{flex-shrink:0;font-size:.72rem;font-weight:800;color:var(--muted)}
+.subhead .ib{width:30px;height:30px;font-size:.8rem}
+
+.jump{display:flex;gap:8px;overflow-x:auto;margin:6px -2px 2px;padding:2px 2px 6px;scrollbar-width:none;-ms-overflow-style:none}
+.jump::-webkit-scrollbar{display:none}
+.jchip{
+  flex:0 0 auto;height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap;
+  transition:border-color .18s ease,color .18s ease;
+}
+.jchip:active{border-color:var(--acc);color:var(--acc)}
+
+.lessonnote{
+  margin:2px 0 12px;padding:14px 16px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--line2);
+  font-size:.9rem;line-height:1.9;
+}
+.lessonnote p,.lessonnote li{unicode-bidi:plaintext;text-align:start;margin:0}
+.lessonnote p{margin:0 0 8px}
+.lessonnote p:first-child{font-weight:800}
+.lessonnote p:last-child{margin-bottom:0}
+.lessonnote .notegap{height:6px}
+.lessonnote ul.notelist,.lessonnote ol.notelist{margin:6px 0 0;padding-inline-start:20px}
+.lessonnote ul.notelist li,.lessonnote ol.notelist li{margin:4px 0}
+.noteedit{display:flex;gap:6px;margin:0 2px 12px;flex-wrap:wrap}
+
+/* ---------- word list ---------- */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.row{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);
+  transition:border-color .18s ease,background .18s ease;
+}
+.row.done{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.07)}
+.row .txt{flex:1;min-width:0}
+.row .de{font-weight:700;font-size:1.04rem;direction:ltr;text-align:right;unicode-bidi:isolate;word-break:break-word;letter-spacing:.1px}
+.row .ar{font-size:.88rem;opacity:.95;margin-top:3px}
+.row .pr{font-size:.74rem;color:var(--muted)}
+.row .rb{display:flex;gap:6px;flex-shrink:0}
+.ib{
+  width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  transition:transform .12s ease,border-color .18s ease;
+}
+.ib:active{transform:scale(.92)}
+.ib.playing{color:var(--acc);border-color:var(--acc);background:rgba(139,92,246,.14);animation:ipulse 1.1s ease-in-out infinite}
+@keyframes ipulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.ib.playing{animation:none}}
+.ib.ok{color:var(--ok);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.12)}
+.ib.del{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
+.ib.hide{display:none}
+
+.grouphead{font-size:.78rem;color:var(--muted);font-weight:800;margin:16px 4px 2px;unicode-bidi:plaintext;text-align:start}
+.empty{
+  text-align:center;color:var(--muted);padding:26px 14px;font-size:.86rem;
+  border:1px dashed var(--line);border-radius:14px;margin-top:12px;
+}
+.empty.sm{padding:16px 12px;font-size:.8rem;margin-top:6px}
+
+/* ---------- quiz ---------- */
+.qcard{
+  border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));
+  padding:36px 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  margin-top:14px;
+}
+.qcard .q{font-size:1.5rem;font-weight:900;direction:ltr;unicode-bidi:isolate}
+.qcard .a{font-size:1.1rem;font-weight:700}
+.qcard .ap{font-size:.85rem;color:var(--muted)}
+.qcard .hint{font-size:.8rem;color:var(--muted)}
+.qbar{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.78rem;font-weight:700;margin:14px 2px 0}
+
+/* ---------- dialogs ---------- */
+dialog{
+  border:1px solid var(--line);background:var(--bg2);color:var(--txt);
+  border-radius:20px;padding:18px;width:min(92vw,430px);margin:auto;box-shadow:var(--shadow);
+  max-height:86vh;overflow:auto;overscroll-behavior:contain;outline:none;
+}
+dialog[open]{animation:pop .18s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(3,6,14,.68);backdrop-filter:blur(4px)}
+dialog h3{margin:0 0 14px;font-size:1.05rem;font-weight:900}
+dialog label{display:block;font-size:.78rem;color:var(--muted);margin:12px 0 6px;font-weight:800}
+dialog input,dialog select{
+  width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);padding:0 12px;font-size:.95rem;outline:none;
+}
+dialog textarea{
+  width:100%;min-height:170px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);padding:11px 12px;font-size:.92rem;outline:none;font-family:inherit;line-height:1.8;resize:vertical;
+}
+dialog input:focus,dialog select:focus,dialog textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+dialog input.de{direction:ltr;text-align:start}
+.dlgbtns{display:flex;gap:8px;margin-top:18px}
+.dlgbtns .btn{flex:1}
+
+/* appearance sheet */
+.swatches{display:flex;gap:10px;margin:4px 0 2px}
+.swatch{
+  width:54px;height:54px;border-radius:17px;border:2px solid var(--line);background:var(--card2);
+  display:grid;place-items:center;transition:border-color .18s ease,transform .12s ease;
+}
+.swatch:active{transform:scale(.95)}
+.swatch.on{border-color:var(--txt)}
+.swatch .dot{width:30px;height:30px;border-radius:50%}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes .btn{height:44px}
+
+/* ---------- misc ---------- */
+#toast{
+  position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90vw;
+  background:#151a2b;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:13px;
+  padding:12px 16px;font-size:.84rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+#toast.show{opacity:1;transform:translateY(-4px)}
+.help p{margin:0 0 10px;font-size:.87rem;color:var(--txt);line-height:1.8}
+.help h4{margin:16px 0 6px;font-size:.9rem;color:var(--acc);font-weight:900}
+.help ol,.help ul{margin:0;padding-inline-start:20px;font-size:.85rem;color:var(--muted);line-height:1.8}
+.help code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.78rem;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.foot{text-align:center;color:var(--muted);font-size:.72rem;margin:26px 0 6px;opacity:.85}
+
+
+/* group colour identity */
+.g-t0{--gt:rgba(139,92,246,.15);--gb:rgba(167,139,250,.55)}
+.g-t1{--gt:rgba(59,130,246,.15);--gb:rgba(96,165,250,.55)}
+.g-t2{--gt:rgba(20,184,166,.14);--gb:rgba(45,212,191,.55)}
+.g-t3{--gt:rgba(34,197,94,.13);--gb:rgba(74,222,128,.5)}
+.g-t4{--gt:rgba(163,230,53,.11);--gb:rgba(190,242,100,.5)}
+.g-t5{--gt:rgba(245,158,11,.13);--gb:rgba(251,191,36,.55)}
+.g-t6{--gt:rgba(249,115,22,.13);--gb:rgba(251,146,60,.55)}
+.g-t7{--gt:rgba(236,72,153,.13);--gb:rgba(244,114,182,.55)}
+body[data-theme="light"] .g-t0{--gt:rgba(109,40,217,.085);--gb:rgba(109,40,217,.5)}
+body[data-theme="light"] .g-t1{--gt:rgba(29,78,216,.085);--gb:rgba(29,78,216,.5)}
+body[data-theme="light"] .g-t2{--gt:rgba(13,148,136,.085);--gb:rgba(13,148,136,.5)}
+body[data-theme="light"] .g-t3{--gt:rgba(21,128,61,.085);--gb:rgba(21,128,61,.5)}
+body[data-theme="light"] .g-t4{--gt:rgba(77,124,15,.085);--gb:rgba(77,124,15,.5)}
+body[data-theme="light"] .g-t5{--gt:rgba(180,83,9,.085);--gb:rgba(180,83,9,.5)}
+body[data-theme="light"] .g-t6{--gt:rgba(194,65,12,.085);--gb:rgba(194,65,12,.5)}
+body[data-theme="light"] .g-t7{--gt:rgba(190,24,93,.085);--gb:rgba(190,24,93,.5)}
+.grp .subhead{background-image:linear-gradient(90deg,var(--gt),transparent 92%)}
+.grp .subhead:before{background:var(--gb)}
+.grp .lessonnote{background-image:linear-gradient(160deg,var(--gt),transparent 82%)}
+.grp .row{background-image:linear-gradient(120deg,var(--gt),transparent 78%)}
+
+/* per-row colour strip — the whole edge of the word, not a dash */
+.row{--rh:262;background-image:linear-gradient(to left,hsla(var(--rh),60%,55%,.10),transparent 42%)}
+.row:before{
+  content:'';flex:0 0 auto;width:9px;align-self:stretch;
+  margin-block:-13px;margin-inline-start:-14px;
+  border-top-right-radius:14px;border-bottom-right-radius:14px;
+  background:hsl(var(--rh),62%,58%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.row.sent:before{margin-block:-16px;margin-inline-start:-15px}
+.grp .row{background-image:linear-gradient(to left,hsla(var(--rh),60%,55%,.10),transparent 42%),linear-gradient(120deg,var(--gt),transparent 78%)}
+body[data-theme="light"] .row{background-image:linear-gradient(to left,hsla(var(--rh),64%,46%,.08),transparent 42%)}
+body[data-theme="light"] .grp .row{background-image:linear-gradient(to left,hsla(var(--rh),64%,46%,.08),transparent 42%),linear-gradient(120deg,var(--gt),transparent 78%)}
+body[data-theme="light"] .row:before{background:hsl(var(--rh),64%,44%);box-shadow:none}
+.grp .jchip{background-image:linear-gradient(135deg,var(--gt),transparent 85%)}
+.jchip.g-t0,.jchip.g-t1,.jchip.g-t2,.jchip.g-t3,.jchip.g-t4,.jchip.g-t5,.jchip.g-t6,.jchip.g-t7{background-color:var(--card)}
+/* sentence entries read as sentences */
+.row.sent{padding:16px 15px;align-items:flex-start}
+.row.sent .de{font-size:.97rem;line-height:1.65;font-weight:600;letter-spacing:0}
+.row.sent .ar{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.65}
+.row.sent .rb{margin-top:1px}
+
+/* ---------- motion ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#app>*{animation:fadeUp .3s ease both}
+#app>.bar{animation:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+
+@media(min-width:600px){
+  .pills{display:grid;grid-template-columns:1fr 1fr}
+  .actions{grid-template-columns:1fr 1fr 1fr}
+  .btn.wide{grid-column:auto}
+}
+@media(max-width:380px){
+  .chip{min-width:36px;height:36px;padding:0 8px}
+  .brand{font-size:.88rem}
+  .wrap{padding:0 11px}
+  .bar{margin:0 -11px;padding:0 11px}
+}
+</style>
+</head>
+<body data-theme="dark">
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+
+<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[{"id":"a1","emoji":"📘","title":"المستوى A1","sub":"","lessons":[{"id":"l1","title":"درس التحيات","note":"8. Wie geht es ___? (رسمي)\nالمطلوب منك في الموضوع ده\nمش عايزك تحفظ الكلمات بس، لازم تقدر:\n- تقدم نفسك لمدة دقيقة أو دقيقتين من غير ما تبص.\n- تسأل أي شخص عن بياناته.\n- تتكلم رسمي وغير رسمي.\n- تكتب إيميل تعارف.\n- تفهم شخص بيقدم نفسه بالألماني.\n- تجيب 100% في الاختبار.","groups":[{"id":"gr_l1","title":"التحيات والوداع","tone":3,"note":"خلي بالك: Gute Nacht بتتقال غالبًا قبل النوم أو عند الوداع ليلًا، مش للتحية عند مقابلة حد بالليل."},{"id":"gr_l1_2","title":"السؤال عن الحال","tone":1},{"id":"gr_l1_3","title":"السؤال عن البيانات الشخصية","tone":5},{"id":"gr_l1_4","title":"الكلمات المهمة","tone":2},{"id":"gr_l1_5","title":"الفرق بين du و Sie","tone":6,"note":"du — غير رسمي: مع الأصدقاء والعائلة وفي المواقف غير الرسمية.\nSie — رسمي: مع الموظفين والمقابلات والمواقف الرسمية.\n\nغير رسمي | رسمي\nWie heißt du? | Wie heißen Sie?\nWo wohnst du? | Wo wohnen Sie?\nWoher kommst du? | Woher kommen Sie?\nWie alt bist du? | Wie alt sind Sie?\nSprichst du Deutsch? | Sprechen Sie Deutsch?"},{"id":"gr_l1_6","title":"محادثة تعارف","tone":7},{"id":"gr_l1_7","title":"أهم التعبيرات","tone":0},{"id":"gr_l1_8","title":"تقديم نفسي","tone":4},{"id":"gr_l1_9","title":"Meine Vorstellung","tone":7}]},{"id":"l3","title":"الحروف والنطق","groups":[{"id":"g0","title":"الحروف العادية (Das Alphabet)","tone":0},{"id":"g1","title":"الحروف المتحركة – Vokale","note":"A E I O U — الحروف دي ممكن تتنطق بصوت طويل أو قصير، والفرق بينهم ممكن يغير معنى الكلمة.\n\nإزاي تعرف الصوت طويل ولا قصير؟\n- الحرف المكرر غالبًا صوته طويل: Saal.\n- وجود h بعد حرف متحرك ممكن يطوّل الصوت: Zahl.\n- حرف متحرك وبعده حرفان ساكنان غالبًا صوته قصير: Mutter.\n- فيه استثناءات، فلازم تسمع الكلمة كمان.","tone":1},{"id":"g2","title":"صوت ö","note":"1. انطق صوت e.\n2. خلي لسانك في نفس المكان.\n3. ضم شفايفك كأنك بتنطق o.\n4. اطلع الصوت من غير ما تحرك لسانك للخلف.","tone":2},{"id":"g3","title":"صوت ü","tone":5},{"id":"g4","title":"حرف ß","note":"حرف ß بيتنطق زي ss، يعني «س»، مش «باء».\nبعد صوت طويل أو صوت مركب بنستخدم ß غالبًا، وبعد الصوت القصير بنستخدم ss.","tone":3},{"id":"g5","title":"SCH","note":"أولًا: SCH — بتتنطق «ش».","tone":7},{"id":"g6","title":"صوت ich","note":"النوع الأول: صوت ich — بعد i وe وä وö وü غالبًا بيطلع صوت احتكاكي من منتصف اللسان، قريب من ش خفيفة جدًا، لكنه مش ش ولا خ عربية.","tone":1},{"id":"g7","title":"صوت ach","note":"النوع الثاني: صوت ach — بعد a وo وu وau غالبًا بيتنطق قريب من الخاء العربية.","tone":6},{"id":"g8","title":"تدريب مهم","note":"اقرأ الأزواج دي وركز في اختلاف الصوت — ich – ach · nicht – Nacht · Bücher – Buch · sprechen – machen · möchten – machen","tone":4},{"id":"g9","title":"EI","note":"ثالثًا: EI — بتتنطق «آي».","tone":5},{"id":"g10","title":"IE","note":"رابعًا: IE — بتتنطق «إي» طويلة.","tone":3},{"id":"g11","title":"أمثلة للمقارنة","note":"mein — بتاعي\nmir — لي\nzwei — اتنين\nvier — أربعة\nschreiben — يكتب\nspielen — يلعب","tone":4},{"id":"g12","title":"EU و ÄU","note":"خامسًا: EU و ÄU — الاتنين تقريبًا بيتنطقوا «أوي».","tone":2},{"id":"g13","title":"SP","note":"سادسًا: SP — لما تيجي في بداية الكلمة أو المقطع غالبًا بتتنطق «شپ»، والـ p هنا پ مش ب. لكن في كلمات زي die Wespe الصوت مختلف، والـ s مش ش.","tone":6},{"id":"g14","title":"ST","note":"سابعًا: ST — في بداية الكلمة أو المقطع غالبًا بتتنطق «شت». لكن في ist وfest بتنطق «سْت» عادي.","tone":0},{"id":"g100","title":"حرف Z","note":"حرف Z بيتنطق «تس».","tone":5},{"id":"g101","title":"حرف H","note":"في أول الكلمة بيتنطق «ه»، وبعد حرف متحرك ممكن يطوّل الصوت ومش بيتنطق لوحده.","tone":1},{"id":"g102","title":"حرف R","note":"ممكن يتنطق من الحلق، وممكن في آخر الكلمة يتحول لصوت خفيف قريب من الفتحة.","tone":6},{"id":"g103","title":"حرف S","note":"في بداية الكلمة قبل حرف متحرك غالبًا بيتنطق «ز». لكن ss وß بيتنطقوا «س».","tone":4},{"id":"g104","title":"حرف Q","note":"غالبًا بييجي مع u وبيتنطق «كڤ».","tone":2},{"id":"g105","title":"حرف C","note":"نطقه حسب الكلمة.","tone":7},{"id":"g106","title":"حرف Y","note":"نطقه حسب الكلمة، وأحيانًا زي ü.","tone":5},{"id":"g107","title":"حرف X","note":"بيتنطق «كس».","tone":0},{"id":"g108","title":"نطق المركبات التانية","note":"AU — آو — Haus\nEI — آي — mein\nIE — إي طويلة — vier\nEU — أوي — heute\nÄU — أوي — Häuser\nSCH — ش — Schule\nSP — شپ — Sport\nST — شت — Stadt\nTSH — تش تقريبًا — Tschechien\nTCH — تش — Deutsch\nPF — پف متصلين — Apfel\nQU — كڤ — Quelle\nCK — ك — backen\nTZ — تس — sitzen\nNG — صوت أنفي — lang","tone":4},{"id":"g109","title":"الفرق بين CH و SCH","note":"ich — صوت ch الخفيف.","tone":2},{"id":"g110","title":"الفرق بين PF و F","tone":6},{"id":"g111","title":"الحروف اللي بيتغير نطقها في آخر الكلمة","note":"دي قاعدة مهمة جدًا في الألماني. في آخر الكلمة أو المقطع، بعض الحروف بتتنطق بشكل مختلف عن كتابتها.\n\nb ← p — der Korb\nd ← t — das Kind\ng ← k — der Tag\ng ← k — der Weg\n\nلكن لما تضيف نهاية للكلمة ممكن الصوت يرجع لطبيعته.\nder Tag → die Tage\ndas Kind → die Kinder\nder Hund → die Hunde\nder Korb → die Körbe","tone":3},{"id":"g112","title":"نهاية -ig","note":"في النطق الألماني القياسي الشائع في ألمانيا، نهاية ig غالبًا بتتنطق بصوت ch الخفيف.","tone":5},{"id":"g113","title":"التشديد في الكلمات (Betonung)","note":"مش كل مقطع في الكلمة بيتنطق بنفس القوة.\nغالبًا الكلمات الألمانية الأصلية التشديد فيها على المقطع الأول، لكن فيه استثناءات مهمة.\nالحروف الكبيرة هنا بتوضح المقطع المشدد للتدريب فقط.\n\nMUTter\nVAter\nSCHUle\nARbeiten\nLERnen\nWOHnen\nbeZAHLen\nverSTEHen\nstuDIEren\ntelefoNIEren","tone":0},{"id":"g114","title":"الأفعال المنفصلة","note":"غالبًا التشديد على الجزء المنفصل.","tone":7},{"id":"g115","title":"المقارنات","note":"schon — بالفعل | schön — جميل\nMutter — الأم | Mütter — الأمهات\nBruder — الأخ | Brüder — الإخوة\nzahlen — يدفع | zählen — يعد\nMann — راجل | Männer — رجالة\nOfen — فرن | offen — مفتوح\nbieten — يعرض | bitten — يطلب\nfühlen — يشعر | füllen — يملأ\nhören — يسمع | Herren — سادة\nkonnte — استطاع | könnte — يمكنه","tone":2}]},{"id":"l4","title":"تدريب نطق الجمل","groups":[{"id":"s0","title":"المستوى الأول: جمل سهلة","tone":0},{"id":"s1","title":"المستوى الثاني: جمل أصعب","tone":4},{"id":"s2","title":"المستوى الثالث: جمل فيها أصوات صعبة","tone":7}]}],"items":[{"de":"Wie geht es Ihnen?","ar":"إزيك؟ — رسمي","pr":"ڤي جيت إس إينِن","lesson":"l1","group":"gr_l1"},{"de":"A","ar":"آ","pr":"","lesson":"l3","group":"g0"},{"de":"B","ar":"بيه","pr":"","lesson":"l3","group":"g0"},{"de":"C","ar":"تسيه","pr":"","lesson":"l3","group":"g0"},{"de":"D","ar":"ديه","pr":"","lesson":"l3","group":"g0"},{"de":"E","ar":"إيه","pr":"","lesson":"l3","group":"g0"},{"de":"F","ar":"إف","pr":"","lesson":"l3","group":"g0"},{"de":"G","ar":"جيه","pr":"","lesson":"l3","group":"g0"},{"de":"H","ar":"ها","pr":"","lesson":"l3","group":"g0"},{"de":"I","ar":"إي","pr":"","lesson":"l3","group":"g0"},{"de":"J","ar":"يوت","pr":"","lesson":"l3","group":"g0"},{"de":"K","ar":"كا","pr":"","lesson":"l3","group":"g0"},{"de":"L","ar":"إل","pr":"","lesson":"l3","group":"g0"},{"de":"M","ar":"إم","pr":"","lesson":"l3","group":"g0"},{"de":"N","ar":"إن","pr":"","lesson":"l3","group":"g0"},{"de":"O","ar":"أو","pr":"","lesson":"l3","group":"g0"},{"de":"P","ar":"پيه","pr":"","lesson":"l3","group":"g0"},{"de":"Q","ar":"كو","pr":"","lesson":"l3","group":"g0"},{"de":"R","ar":"إر","pr":"","lesson":"l3","group":"g0"},{"de":"S","ar":"إس","pr":"","lesson":"l3","group":"g0"},{"de":"T","ar":"تيه","pr":"","lesson":"l3","group":"g0"},{"de":"U","ar":"أوو","pr":"","lesson":"l3","group":"g0"},{"de":"V","ar":"فاو","pr":"","lesson":"l3","group":"g0"},{"de":"W","ar":"فيه","pr":"","lesson":"l3","group":"g0"},{"de":"X","ar":"إكس","pr":"","lesson":"l3","group":"g0"},{"de":"Y","ar":"إبسيلون","pr":"","lesson":"l3","group":"g0"},{"de":"Z","ar":"تسِت","pr":"","lesson":"l3","group":"g0"},{"de":"Ä","ar":"آ أوملاوت","pr":"","lesson":"l3","group":"g0"},{"de":"Ö","ar":"أو أوملاوت","pr":"","lesson":"l3","group":"g0"},{"de":"Ü","ar":"أوو أوملاوت","pr":"","lesson":"l3","group":"g0"},{"de":"ß","ar":"إس تسِت","pr":"","lesson":"l3","group":"g0"},{"de":"die Stadt","ar":"المدينة","pr":"دي شتات","lesson":"l3","group":"g1"},{"de":"der Staat","ar":"الدولة","pr":"دير شتات","lesson":"l3","group":"g1"},{"de":"offen","ar":"مفتوح","pr":"أوفن","lesson":"l3","group":"g1"},{"de":"der Ofen","ar":"الفرن","pr":"دير أوفن","lesson":"l3","group":"g1"},{"de":"bitten","ar":"يطلب","pr":"بتن","lesson":"l3","group":"g1"},{"de":"bieten","ar":"يعرض","pr":"بيتن","lesson":"l3","group":"g1"},{"de":"die Ratte","ar":"الجرذ","pr":"دي راته","lesson":"l3","group":"g1"},{"de":"raten","ar":"ينصح — يخمّن","pr":"راتن","lesson":"l3","group":"g1"},{"de":"hören","ar":"يسمع","pr":"هورن","lesson":"l3","group":"g2"},{"de":"können","ar":"يستطيع","pr":"كونن","lesson":"l3","group":"g2"},{"de":"möchten","ar":"يود","pr":"موشتِن","lesson":"l3","group":"g2"},{"de":"die Wohnungstür","ar":"باب الشقة","pr":"دي ڤونونجستور","lesson":"l3","group":"g2"},{"de":"zwölf","ar":"١٢","pr":"تسڤولف","lesson":"l3","group":"g2"},{"de":"öffnen","ar":"يفتح","pr":"أوفنن","lesson":"l3","group":"g2"},{"de":"müde","ar":"تعبان","pr":"مويده","lesson":"l3","group":"g3"},{"de":"fünf","ar":"خمسة","pr":"فونف","lesson":"l3","group":"g3"},{"de":"für","ar":"لأجل","pr":"فور","lesson":"l3","group":"g3"},{"de":"über","ar":"فوق — عن","pr":"أوبر","lesson":"l3","group":"g3"},{"de":"früh","ar":"بدري","pr":"فرو","lesson":"l3","group":"g3"},{"de":"die Tür","ar":"الباب","pr":"دي تور","lesson":"l3","group":"g3"},{"de":"die Küche","ar":"المطبخ","pr":"دي كوخه","lesson":"l3","group":"g3"},{"de":"zurück","ar":"راجع","pr":"تسو روك","lesson":"l3","group":"g3"},{"de":"heißen","ar":"يُدعى","pr":"هايْسن","lesson":"l3","group":"g4"},{"de":"groß","ar":"كبير","pr":"جروس","lesson":"l3","group":"g4"},{"de":"die Straße","ar":"الشارع","pr":"دي شتراسه","lesson":"l3","group":"g4"},{"de":"weiß","ar":"أبيض — يعرف","pr":"ڤايس","lesson":"l3","group":"g4"},{"de":"draußen","ar":"بره","pr":"دراوسن","lesson":"l3","group":"g4"},{"de":"fleißig","ar":"مجتهد","pr":"فلايسيخ","lesson":"l3","group":"g4"},{"de":"Fuß","ar":"قدم","pr":"فوس","lesson":"l3","group":"g4"},{"de":"Fluss","ar":"نهر","pr":"فلوس","lesson":"l3","group":"g4"},{"de":"Schule","ar":"مدرسة","pr":"شوله","lesson":"l3","group":"g5"},{"de":"schön","ar":"جميل","pr":"شون","lesson":"l3","group":"g5"},{"de":"schreiben","ar":"يكتب","pr":"شرايبن","lesson":"l3","group":"g5"},{"de":"sprechen","ar":"يتكلم","pr":"شبريخن","lesson":"l3","group":"g5"},{"de":"schwimmen","ar":"يسبح","pr":"شفِمّن","lesson":"l3","group":"g5"},{"de":"die Tasche","ar":"شنطة","pr":"تاشه","lesson":"l3","group":"g5"},{"de":"der Tisch","ar":"ترابيزة","pr":"تِش","lesson":"l3","group":"g5"},{"de":"schnell","ar":"سريع","pr":"شنِل","lesson":"l3","group":"g5"},{"de":"ich","ar":"أنا","pr":"إش","lesson":"l3","group":"g6"},{"de":"mich","ar":"إياي","pr":"مِش","lesson":"l3","group":"g6"},{"de":"dich","ar":"إياك","pr":"دِش","lesson":"l3","group":"g6"},{"de":"richtig","ar":"صحيح","pr":"ريشتِش","lesson":"l3","group":"g6"},{"de":"wichtig","ar":"مهم","pr":"ڤيشتِش","lesson":"l3","group":"g6"},{"de":"die Milch","ar":"اللبن","pr":"دي ميلش","lesson":"l3","group":"g6"},{"de":"nicht","ar":"ليس","pr":"نيشت","lesson":"l3","group":"g6"},{"de":"machen","ar":"يعمل","pr":"ماخن","lesson":"l3","group":"g7"},{"de":"lachen","ar":"يضحك","pr":"لاخن","lesson":"l3","group":"g7"},{"de":"das Buch","ar":"الكتاب","pr":"داس بوخ","lesson":"l3","group":"g7"},{"de":"auch","ar":"أيضًا","pr":"أوخ","lesson":"l3","group":"g7"},{"de":"die Woche","ar":"الأسبوع","pr":"دي ڤوخه","lesson":"l3","group":"g7"},{"de":"die Tochter","ar":"البنت","pr":"دي توختر","lesson":"l3","group":"g7"},{"de":"brauchen","ar":"يحتاج","pr":"براوخن","lesson":"l3","group":"g7"},{"de":"mein","ar":"بتاعي","pr":"ماين","lesson":"l3","group":"g9"},{"de":"dein","ar":"بتاعك","pr":"داين","lesson":"l3","group":"g9"},{"de":"ein","ar":"واحد — أداة نكرة","pr":"آين","lesson":"l3","group":"g9"},{"de":"kein","ar":"لا يوجد — نفي","pr":"كاين","lesson":"l3","group":"g9"},{"de":"bleiben","ar":"يبقى","pr":"بلايبن","lesson":"l3","group":"g9"},{"de":"arbeiten","ar":"يشتغل","pr":"أربايتن","lesson":"l3","group":"g9"},{"de":"die Zeit","ar":"الوقت","pr":"دي تسايت","lesson":"l3","group":"g9"},{"de":"das Fleisch","ar":"اللحمة","pr":"داس فلايش","lesson":"l3","group":"g9"},{"de":"zwei","ar":"اتنين","pr":"تسڤاي","lesson":"l3","group":"g9"},{"de":"sie","ar":"هي — هم","pr":"زي","lesson":"l3","group":"g10"},{"de":"wie","ar":"إزاي","pr":"ڤي","lesson":"l3","group":"g10"},{"de":"vier","ar":"أربعة","pr":"فير","lesson":"l3","group":"g10"},{"de":"lieben","ar":"يحب","pr":"ليبن","lesson":"l3","group":"g10"},{"de":"spielen","ar":"يلعب","pr":"شپيلن","lesson":"l3","group":"g10"},{"de":"wieder","ar":"مرة تانية","pr":"ڤيدر","lesson":"l3","group":"g10"},{"de":"der Brief","ar":"الجواب","pr":"دير بريف","lesson":"l3","group":"g10"},{"de":"das Bier","ar":"البيرة","pr":"داس بير","lesson":"l3","group":"g10"},{"de":"viel","ar":"كثير","pr":"فيل","lesson":"l3","group":"g10"},{"de":"fliegen","ar":"يطير","pr":"فليجن","lesson":"l3","group":"g10"},{"de":"mir","ar":"لي","pr":"مير","lesson":"l3","group":"g11"},{"de":"heute","ar":"النهارده","pr":"هويتِه","lesson":"l3","group":"g12"},{"de":"neun","ar":"تسعة","pr":"نوين","lesson":"l3","group":"g12"},{"de":"neu","ar":"جديد","pr":"نوي","lesson":"l3","group":"g12"},{"de":"deutsch","ar":"ألماني","pr":"دويتش","lesson":"l3","group":"g12"},{"de":"die Leute","ar":"الناس","pr":"دي لويتِه","lesson":"l3","group":"g12"},{"de":"teuer","ar":"غالي","pr":"تويِر","lesson":"l3","group":"g12"},{"de":"die Freunde","ar":"الأصحاب","pr":"دي فروينده","lesson":"l3","group":"g12"},{"de":"die Häuser","ar":"البيوت","pr":"دي هويزر","lesson":"l3","group":"g12"},{"de":"die Bäume","ar":"الأشجار","pr":"دي بويمه","lesson":"l3","group":"g12"},{"de":"die Räume","ar":"الغرف","pr":"دي رويمه","lesson":"l3","group":"g12"},{"de":"Sport","ar":"رياضة","pr":"شپورت","lesson":"l3","group":"g13"},{"de":"spät","ar":"متأخر","pr":"شپيت","lesson":"l3","group":"g13"},{"de":"sparen","ar":"يوفر","pr":"شپارن","lesson":"l3","group":"g13"},{"de":"der Spaß","ar":"المتعة","pr":"دير شپاس","lesson":"l3","group":"g13"},{"de":"die Sprache","ar":"اللغة","pr":"دي شپراخه","lesson":"l3","group":"g13"},{"de":"stehen","ar":"يقف","pr":"شتيهن","lesson":"l3","group":"g14"},{"de":"studieren","ar":"يدرس في الجامعة","pr":"شتوديرن","lesson":"l3","group":"g14"},{"de":"der Student","ar":"الطالب الجامعي","pr":"دير شتودنت","lesson":"l3","group":"g14"},{"de":"stark","ar":"قوي","pr":"شتارك","lesson":"l3","group":"g14"},{"de":"der Stuhl","ar":"الكرسي","pr":"دير شتول","lesson":"l3","group":"g14"},{"de":"starten","ar":"يبدأ","pr":"شتارتن","lesson":"l3","group":"g14"},{"de":"zehn","ar":"عشرة","pr":"تسين","lesson":"l3","group":"g100"},{"de":"zu","ar":"إلى","pr":"تسو","lesson":"l3","group":"g100"},{"de":"Zimmer","ar":"أوضة","pr":"تسيمر","lesson":"l3","group":"g100"},{"de":"bezahlen","ar":"يدفع","pr":"بتسالن","lesson":"l3","group":"g100"},{"de":"die Zeitung","ar":"الجريدة","pr":"دي تسايتونج","lesson":"l3","group":"g100"},{"de":"zusammen","ar":"مع بعض","pr":"تسوزامن","lesson":"l3","group":"g100"},{"de":"Haus","ar":"بيت","pr":"هاوس","lesson":"l3","group":"g101"},{"de":"Hand","ar":"إيد","pr":"هاند","lesson":"l3","group":"g101"},{"de":"haben","ar":"يمتلك","pr":"هابن","lesson":"l3","group":"g101"},{"de":"sehen","ar":"يشوف","pr":"زيهن","lesson":"l3","group":"g101"},{"de":"wohnen","ar":"يسكن","pr":"ڤونن","lesson":"l3","group":"g101"},{"de":"fahren","ar":"يركب — يسافر","pr":"فارن","lesson":"l3","group":"g101"},{"de":"rot","ar":"أحمر","pr":"روت","lesson":"l3","group":"g102"},{"de":"reisen","ar":"يسافر","pr":"رايزن","lesson":"l3","group":"g102"},{"de":"der Lehrer","ar":"المدرس","pr":"دير ليرر","lesson":"l3","group":"g102"},{"de":"die Mutter","ar":"الأم","pr":"دي موتر","lesson":"l3","group":"g102"},{"de":"besser","ar":"أحسن","pr":"بيسر","lesson":"l3","group":"g102"},{"de":"Sonne","ar":"الشمس","pr":"زونه","lesson":"l3","group":"g103"},{"de":"sagen","ar":"يقول","pr":"زاجن","lesson":"l3","group":"g103"},{"de":"sieben","ar":"سبعة","pr":"زيبن","lesson":"l3","group":"g103"},{"de":"suchen","ar":"يدور على","pr":"زوخن","lesson":"l3","group":"g103"},{"de":"die Quelle","ar":"المصدر","pr":"دي كڤيله","lesson":"l3","group":"g104"},{"de":"bequem","ar":"مريح","pr":"بكڤيم","lesson":"l3","group":"g104"},{"de":"die Qualität","ar":"الجودة","pr":"دي كڤاليتيت","lesson":"l3","group":"g104"},{"de":"das Café","ar":"كافيه","pr":"داس كافيه","lesson":"l3","group":"g105"},{"de":"der Computer","ar":"كمبيوتر","pr":"دير كومپيوتر","lesson":"l3","group":"g105"},{"de":"circa","ar":"تقريبًا","pr":"تسيركا","lesson":"l3","group":"g105"},{"de":"das Handy","ar":"الموبايل","pr":"داس هاندي","lesson":"l3","group":"g106"},{"de":"das Baby","ar":"الطفل","pr":"داس بيبي","lesson":"l3","group":"g106"},{"de":"das System","ar":"النظام","pr":"داس زوستيم","lesson":"l3","group":"g106"},{"de":"die Box","ar":"الصندوق","pr":"دي بوكس","lesson":"l3","group":"g107"},{"de":"die Hexe","ar":"الساحرة","pr":"دي هيكسه","lesson":"l3","group":"g107"},{"de":"der Text","ar":"النص","pr":"دير تيكست","lesson":"l3","group":"g107"},{"de":"Fisch","ar":"فيش","pr":"فيش","lesson":"l3","group":"g109"},{"de":"Kirche","ar":"كنيسة","pr":"كيرشِه (بصوت ch الخفيف)","lesson":"l3","group":"g109"},{"de":"Kirsche","ar":"كرز","pr":"كيرشه (بشين واضحة)","lesson":"l3","group":"g109"},{"de":"Pferd","ar":"حصان","pr":"پفيرد","lesson":"l3","group":"g110"},{"de":"Apfel","ar":"تفاحة","pr":"أپفل","lesson":"l3","group":"g110"},{"de":"Pfanne","ar":"طاسة","pr":"پفانه","lesson":"l3","group":"g110"},{"de":"Kopf","ar":"رأس","pr":"كوپف","lesson":"l3","group":"g110"},{"de":"fertig","ar":"جاهز","pr":"فيرتيش","lesson":"l3","group":"g112"},{"de":"zwanzig","ar":"عشرين","pr":"تسڤانتسيش","lesson":"l3","group":"g112"},{"de":"lustig","ar":"مضحك","pr":"لوستيش","lesson":"l3","group":"g112"},{"de":"billig","ar":"رخيص","pr":"بيليش","lesson":"l3","group":"g112"},{"de":"aufstehen","ar":"يقوم","pr":"أوفشتيهن","lesson":"l3","group":"g114"},{"de":"anrufen","ar":"يتصل","pr":"أنروفن","lesson":"l3","group":"g114"},{"de":"einkaufen","ar":"يتسوق","pr":"آينكاوفن","lesson":"l3","group":"g114"},{"de":"mitkommen","ar":"ييجي معانا","pr":"مِتكومن","lesson":"l3","group":"g114"},{"de":"ausfüllen","ar":"يملأ","pr":"أوسفولن","lesson":"l3","group":"g114"},{"de":"Ich heiße Ahmed.","ar":"أنا اسمي أحمد.","pr":"","lesson":"l4","group":"s0","kind":"s"},{"de":"Ich komme aus Ägypten.","ar":"أنا من مصر.","pr":"","lesson":"l4","group":"s0","kind":"s"},{"de":"Ich wohne in Alexandria.","ar":"أنا ساكن في إسكندرية.","pr":"","lesson":"l4","group":"s0","kind":"s"},{"de":"Ich lerne jeden Tag Deutsch.","ar":"أنا بتعلم ألماني كل يوم.","pr":"","lesson":"l4","group":"s0","kind":"s"},{"de":"Ich möchte nach Deutschland fahren.","ar":"أنا عايز أسافر ألمانيا.","pr":"","lesson":"l4","group":"s0","kind":"s"},{"de":"Ich spreche ein bisschen Deutsch.","ar":"أنا بتكلم ألماني شوية.","pr":"","lesson":"l4","group":"s0","kind":"s"},{"de":"Ich möchte in Deutschland eine Ausbildung machen.","ar":"أنا عايز أعمل أوسبيلدونج في ألمانيا.","pr":"","lesson":"l4","group":"s1","kind":"s"},{"de":"Ich habe an der Universität Tanta studiert.","ar":"أنا درست في جامعة طنطا.","pr":"","lesson":"l4","group":"s1","kind":"s"},{"de":"Ich interessiere mich für Wirtschaft und Finanzen.","ar":"أنا مهتم بالاقتصاد والتمويل.","pr":"","lesson":"l4","group":"s1","kind":"s"},{"de":"Können Sie bitte etwas langsamer sprechen?","ar":"ممكن حضرتك تتكلم أبطأ شوية؟","pr":"","lesson":"l4","group":"s1","kind":"s"},{"de":"Ich habe Ihre Frage nicht richtig verstanden.","ar":"أنا مفهمتش سؤالك كويس.","pr":"","lesson":"l4","group":"s1","kind":"s"},{"de":"Fünf müde Schüler hören schöne Musik.","ar":"خمسة طلاب تعبانين بيسمعوا موسيقى جميلة.","pr":"","lesson":"l4","group":"s2","kind":"s"},{"de":"Ich möchte frisches Gemüse und fünf Äpfel kaufen.","ar":"أنا عايز أشتري خضار طازة وخمس تفاحات.","pr":"","lesson":"l4","group":"s2","kind":"s"},{"de":"Die zwanzig Studenten sprechen sehr gut Deutsch.","ar":"العشرين طالب بيتكلموا ألماني كويس جدًا.","pr":"","lesson":"l4","group":"s2","kind":"s"},{"de":"Heute fährt meine Schwester mit dem Zug nach München.","ar":"أختي هتسافر النهارده بالقطر لميونخ.","pr":"","lesson":"l4","group":"s2","kind":"s"},{"de":"Während des Unterrichts müssen wir aufmerksam zuhören.","ar":"أثناء الدرس لازم نسمع بانتباه.","pr":"","lesson":"l4","group":"s2","kind":"s"},{"de":"Hallo!","ar":"أهلا","pr":"هالو","lesson":"l1","group":"gr_l1"},{"de":"Guten Morgen!","ar":"صباح الخير","pr":"جوتن مورجن","lesson":"l1","group":"gr_l1"},{"de":"Guten Tag!","ar":"نهارك سعيد — مرحبا","pr":"جوتن تاج","lesson":"l1","group":"gr_l1"},{"de":"Guten Abend!","ar":"مساء الخير","pr":"جوتن آبند","lesson":"l1","group":"gr_l1"},{"de":"Gute Nacht!","ar":"تصبح على خير","pr":"جوته ناخت","lesson":"l1","group":"gr_l1"},{"de":"Tschüss!","ar":"باي","pr":"تشوس","lesson":"l1","group":"gr_l1"},{"de":"Auf Wiedersehen!","ar":"إلى اللقاء","pr":"أوف ڤيدرزهن","lesson":"l1","group":"gr_l1"},{"de":"Bis später!","ar":"أشوفك بعدين","pr":"بس شپيتر","lesson":"l1","group":"gr_l1"},{"de":"Bis morgen!","ar":"أشوفك بكرة","pr":"بس مورجن","lesson":"l1","group":"gr_l1"},{"de":"Schönes Wochenende!","ar":"عطلة سعيدة","pr":"شونس ڤوخننده","lesson":"l1","group":"gr_l1"},{"de":"Schönen Tag noch!","ar":"يوم سعيد","pr":"شونن تاج نوخ","lesson":"l1","group":"gr_l1"},{"de":"Wie geht es dir?","ar":"عامل إيه؟","pr":"ڤي جيت إس دير","lesson":"l1","group":"gr_l1_2"},{"de":"Wie geht's?","ar":"أخبارك إيه؟","pr":"ڤي جيتس","lesson":"l1","group":"gr_l1_2"},{"de":"Mir geht es gut.","ar":"أنا كويس.","pr":"مير جيت إس جوت","lesson":"l1","group":"gr_l1_2"},{"de":"Sehr gut, danke.","ar":"كويس جدًا، شكرًا.","pr":"زير جوت دانكه","lesson":"l1","group":"gr_l1_2"},{"de":"Es geht.","ar":"ماشي الحال.","pr":"إس جيت","lesson":"l1","group":"gr_l1_2"},{"de":"Nicht so gut.","ar":"مش كويس أوي.","pr":"نيشت زو جوت","lesson":"l1","group":"gr_l1_2"},{"de":"Mir geht es schlecht.","ar":"أنا مش كويس.","pr":"مير جيت إس شلشت","lesson":"l1","group":"gr_l1_2"},{"de":"Und dir?","ar":"وإنت؟","pr":"أوند دير","lesson":"l1","group":"gr_l1_2"},{"de":"Und Ihnen?","ar":"وحضرتك؟","pr":"أوند إينن","lesson":"l1","group":"gr_l1_2"},{"de":"Ich bin 25 Jahre alt.","ar":"أنا عندي ٢٥ سنة.","pr":"إش بن فونف أوند تسڤانتسيش ياره ألت","lesson":"l1","group":"gr_l1_3"},{"de":"Woher kommst du?","ar":"إنت منين؟","pr":"ڤوهير كومست دو","lesson":"l1","group":"gr_l1_3"},{"de":"Woher kommen Sie?","ar":"حضرتك منين؟","pr":"ڤوهير كومن زي","lesson":"l1","group":"gr_l1_3"},{"de":"Wo wohnst du?","ar":"إنت ساكن فين؟","pr":"ڤو ڤونست دو","lesson":"l1","group":"gr_l1_3"},{"de":"Wo wohnen Sie?","ar":"حضرتك ساكن فين؟","pr":"ڤو ڤونن زي","lesson":"l1","group":"gr_l1_3"},{"de":"Welche Sprachen sprichst du?","ar":"إنت بتتكلم لغات إيه؟","pr":"ڤيلشه شپراخن شپريشست دو","lesson":"l1","group":"gr_l1_3"},{"de":"Was machst du beruflich?","ar":"بتشتغل إيه؟","pr":"ڤاس ماخست دو بروفليش","lesson":"l1","group":"gr_l1_3"},{"de":"Was sind Sie von Beruf?","ar":"حضرتك بتشتغل إيه؟","pr":"ڤاس زيند زي فون بروف","lesson":"l1","group":"gr_l1_3"},{"de":"Ich bin Buchhalter.","ar":"أنا محاسب.","pr":"إش بن بوخهالتر","lesson":"l1","group":"gr_l1_3"},{"de":"Ich bin Student.","ar":"أنا طالب جامعي.","pr":"إش بن شتودنت","lesson":"l1","group":"gr_l1_3"},{"de":"Ich habe Wirtschaftswissenschaften studiert.","ar":"أنا درست علوم اقتصادية وإدارية.","pr":"إش هابه فيرتشافتسڤيسنشافتِن شتوديرت","lesson":"l1","group":"gr_l1_3"},{"de":"Ich komme aus Ägypten.","ar":"أنا من مصر.","pr":"إش كومه أوس إيجيبتن","lesson":"l1","group":"gr_l1_3"},{"de":"Ich wohne in Alexandria.","ar":"أنا ساكن في إسكندرية.","pr":"إش ڤونه إن إسكندريا","lesson":"l1","group":"gr_l1_3"},{"de":"Ich spreche Arabisch, Englisch und ein bisschen Deutsch.","ar":"أنا بتكلم عربي وإنجليزي وشوية ألماني.","pr":"إش شپريخه أرابيش، إنجليش أوند آين بِسخن دويتش","lesson":"l1","group":"gr_l1_3"},{"de":"der Name","ar":"الاسم","pr":"دير ناهمه","lesson":"l1","group":"gr_l1_4"},{"de":"der Vorname","ar":"الاسم الأول","pr":"دير فورناهمه","lesson":"l1","group":"gr_l1_4"},{"de":"der Nachname","ar":"اسم العائلة","pr":"دير ناخناهمه","lesson":"l1","group":"gr_l1_4"},{"de":"das Alter","ar":"السن","pr":"داس ألتر","lesson":"l1","group":"gr_l1_4"},{"de":"das Land","ar":"الدولة","pr":"داس لاند","lesson":"l1","group":"gr_l1_4"},{"de":"der Beruf","ar":"المهنة","pr":"دير بروف","lesson":"l1","group":"gr_l1_4"},{"de":"die Adresse","ar":"العنوان","pr":"دي أدريسه","lesson":"l1","group":"gr_l1_4"},{"de":"die Telefonnummer","ar":"رقم التليفون","pr":"دي تيليفوننومر","lesson":"l1","group":"gr_l1_4"},{"de":"das Geburtsdatum","ar":"تاريخ الميلاد","pr":"داس جيبورتس داتوم","lesson":"l1","group":"gr_l1_4"},{"de":"der Geburtstag","ar":"عيد الميلاد","pr":"دير جيبورتستاج","lesson":"l1","group":"gr_l1_4"},{"de":"der Geburtsort","ar":"مكان الميلاد","pr":"دير جيبورتس أورت","lesson":"l1","group":"gr_l1_4"},{"de":"die Nationalität","ar":"الجنسية","pr":"دي ناتسيوناليتي","lesson":"l1","group":"gr_l1_4"},{"de":"die E-Mail-Adresse","ar":"عنوان الإيميل","pr":"دي إيميل أدريسه","lesson":"l1","group":"gr_l1_4"},{"de":"A: Hallo! Wie heißt du?","ar":"أهلا! اسمك إيه؟","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Hallo! Wie heißt du?"},{"de":"B: Hallo! Ich heiße Ahmed. Und du?","ar":"أهلا! أنا اسمي أحمد، وإنت؟","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Hallo! Ich heiße Ahmed. Und du?"},{"de":"A: Ich heiße Anna. Woher kommst du?","ar":"أنا اسمي آنا. إنت منين؟","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Ich heiße Anna. Woher kommst du?"},{"de":"B: Ich komme aus Ägypten und wohne in Alexandria.","ar":"أنا من مصر وساكن في إسكندرية.","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Ich komme aus Ägypten und wohne in Alexandria."},{"de":"A: Wie alt bist du?","ar":"عندك كام سنة؟","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Wie alt bist du?"},{"de":"B: Ich bin 25 Jahre alt.","ar":"عندي ٢٥ سنة.","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Ich bin 25 Jahre alt."},{"de":"A: Was machst du beruflich?","ar":"بتشتغل إيه؟","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Was machst du beruflich?"},{"de":"B: Ich bin Buchhalter von Beruf.","ar":"أنا محاسب.","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Ich bin Buchhalter von Beruf."},{"de":"A: Sprichst du Deutsch?","ar":"بتتكلم ألماني؟","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Sprichst du Deutsch?"},{"de":"B: Ja, ich lerne seit einem Jahr Deutsch.","ar":"أيوه، أنا بتعلم ألماني من سنة.","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Ja, ich lerne seit einem Jahr Deutsch."},{"de":"A: Freut mich, dich kennenzulernen!","ar":"سعيد بمعرفتك!","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Freut mich, dich kennenzulernen!"},{"de":"B: Freut mich auch!","ar":"وأنا كمان سعيد بمعرفتك!","pr":"","lesson":"l1","group":"gr_l1_6","kind":"s","say":"Freut mich auch!"},{"de":"Freut mich.","ar":"سعيد بمعرفتك.","pr":"فرويت مِش","lesson":"l1","group":"gr_l1_7"},{"de":"Schön, dich kennenzulernen.","ar":"سعيد إني اتعرفت عليك.","pr":"شون، دِش كِنِنليرنن","lesson":"l1","group":"gr_l1_7"},{"de":"Wie bitte?","ar":"نعم؟ ممكن تعيد؟","pr":"ڤي بِته","lesson":"l1","group":"gr_l1_7"},{"de":"Entschuldigung!","ar":"عذرًا!","pr":"إنتشولديجونج","lesson":"l1","group":"gr_l1_7"},{"de":"Können Sie das bitte wiederholen?","ar":"ممكن حضرتك تكرر ده؟","pr":"كونن زي داس بِته ڤيدرهولن","lesson":"l1","group":"gr_l1_7"},{"de":"Ich verstehe nicht.","ar":"أنا مش فاهم.","pr":"إش فيرشتيه نيشت","lesson":"l1","group":"gr_l1_7"},{"de":"Ich spreche nur ein bisschen Deutsch.","ar":"أنا بتكلم ألماني بسيط.","pr":"إش شپريخه نور آين بِسخن دويتش","lesson":"l1","group":"gr_l1_7"},{"de":"Vielen Dank!","ar":"شكرًا جزيلًا.","pr":"فيلن دانك","lesson":"l1","group":"gr_l1_7"},{"de":"Gern geschehen.","ar":"العفو.","pr":"جيرن جِشيهن","lesson":"l1","group":"gr_l1_7"},{"de":"Hallo! Ich möchte mich vorstellen.","ar":"أهلًا! أنا عايز أقدم نفسي.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Ich heiße Ahmed und bin 25 Jahre alt.","ar":"اسمي أحمد وعندي ٢٥ سنة.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Ich komme aus Ägypten und wohne in Alexandria.","ar":"أنا من مصر وساكن في إسكندرية.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Ich habe an der Universität Tanta Wirtschaftswissenschaften studiert.","ar":"درست في جامعة طنطا كلية التجارة.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Ich spreche Arabisch, Englisch und ein bisschen Deutsch.","ar":"بتكلم عربي وإنجليزي وشوية ألماني.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"In meiner Freizeit spiele ich gern Fußball und höre Musik.","ar":"في وقت فراغي بحب ألعب كورة وأسمع موسيقى.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.","ar":"بتعلم ألماني لأني عايز أشتغل في ألمانيا.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Vielen Dank!","ar":"شكرًا جزيلًا.","pr":"","lesson":"l1","group":"gr_l1_8","kind":"s"},{"de":"Hallo Anna,","ar":"أهلًا آنا،","pr":"","lesson":"l1","group":"gr_l1_9","kind":"s"},{"de":"ich heiße Ahmed und komme aus Ägypten. Ich bin 25 Jahre alt und wohne in Alexandria.","ar":"اسمي أحمد وأنا من مصر. عندي ٢٥ سنة وساكن في إسكندرية.","pr":"","lesson":"l1","group":"gr_l1_9","kind":"s"},{"de":"Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. In meiner Freizeit spiele ich gern Fußball.","ar":"بتعلم ألماني لأني عايز أشتغل في ألمانيا. في وقت فراغي بحب ألعب كورة.","pr":"","lesson":"l1","group":"gr_l1_9","kind":"s"},{"de":"Und du? Woher kommst du? Was machst du beruflich?","ar":"وإنت؟ إنت منين؟ بتشتغل إيه؟","pr":"","lesson":"l1","group":"gr_l1_9","kind":"s"},{"de":"Liebe Grüße","ar":"تحياتي","pr":"","lesson":"l1","group":"gr_l1_9","kind":"s"},{"de":"Ahmed","ar":"أحمد","pr":"","lesson":"l1","group":"gr_l1_9","kind":"s"}]},{"id":"g1","emoji":"📗","title":"قواعد المستوى الأول","sub":"","lessons":[],"items":[]}]}</script>
+
+<script>
+(function(){
+"use strict";
+var BASE;
+try { BASE = JSON.parse(document.getElementById('data').textContent); }
+catch(e){ BASE = {site:{title:'الألماني بتاعي',subtitle:''},sections:[]}; }
+
+var AUDIO={"Wie geht es Ihnen?":"wie-geht-es-ihnen.mp3","A":"a.mp3","B":"b.mp3","C":"c.mp3","D":"d.mp3","E":"e.mp3","F":"f.mp3","G":"g.mp3","H":"h.mp3","I":"i.mp3","J":"j.mp3","K":"k.mp3","L":"l.mp3","M":"m.mp3","N":"n.mp3","O":"o.mp3","P":"p.mp3","Q":"q.mp3","R":"r.mp3","S":"s.mp3","T":"t.mp3","U":"u.mp3","V":"v.mp3","W":"w.mp3","X":"x.mp3","Y":"y.mp3","Z":"z.mp3","\u00c4":"ae.mp3","\u00d6":"oe.mp3","\u00dc":"ue.mp3","\u00df":"ss.mp3","die Stadt":"die-stadt.mp3","der Staat":"der-staat.mp3","offen":"offen.mp3","der Ofen":"der-ofen.mp3","bitten":"bitten.mp3","bieten":"bieten.mp3","die Ratte":"die-ratte.mp3","raten":"raten.mp3","h\u00f6ren":"hoeren.mp3","k\u00f6nnen":"koennen.mp3","m\u00f6chten":"moechten.mp3","die Wohnungst\u00fcr":"die-wohnungstuer.mp3","zw\u00f6lf":"zwoelf.mp3","\u00f6ffnen":"oeffnen.mp3","m\u00fcde":"muede.mp3","f\u00fcnf":"fuenf.mp3","f\u00fcr":"fuer.mp3","\u00fcber":"ueber.mp3","fr\u00fch":"frueh.mp3","die T\u00fcr":"die-tuer.mp3","die K\u00fcche":"die-kueche.mp3","zur\u00fcck":"zurueck.mp3","hei\u00dfen":"heissen.mp3","gro\u00df":"gross.mp3","die Stra\u00dfe":"die-strasse.mp3","wei\u00df":"weiss.mp3","drau\u00dfen":"draussen.mp3","flei\u00dfig":"fleissig.mp3","Fu\u00df":"fuss.mp3","Fluss":"fluss.mp3","Schule":"schule.mp3","sch\u00f6n":"schoen.mp3","schreiben":"schreiben.mp3","sprechen":"sprechen.mp3","schwimmen":"schwimmen.mp3","die Tasche":"die-tasche.mp3","der Tisch":"der-tisch.mp3","schnell":"schnell.mp3","ich":"ich.mp3","mich":"mich.mp3","dich":"dich.mp3","richtig":"richtig.mp3","wichtig":"wichtig.mp3","die Milch":"die-milch.mp3","nicht":"nicht.mp3","machen":"machen.mp3","lachen":"lachen.mp3","das Buch":"das-buch.mp3","auch":"auch.mp3","die Woche":"die-woche.mp3","die Tochter":"die-tochter.mp3","brauchen":"brauchen.mp3","mein":"mein.mp3","dein":"dein.mp3","ein":"ein.mp3","kein":"kein.mp3","bleiben":"bleiben.mp3","arbeiten":"arbeiten.mp3","die Zeit":"die-zeit.mp3","das Fleisch":"das-fleisch.mp3","zwei":"zwei.mp3","sie":"sie.mp3","wie":"wie.mp3","vier":"vier.mp3","lieben":"lieben.mp3","spielen":"spielen.mp3","wieder":"wieder.mp3","der Brief":"der-brief.mp3","das Bier":"das-bier.mp3","viel":"viel.mp3","fliegen":"fliegen.mp3","mir":"mir.mp3","heute":"heute.mp3","neun":"neun.mp3","neu":"neu.mp3","deutsch":"deutsch.mp3","die Leute":"die-leute.mp3","teuer":"teuer.mp3","die Freunde":"die-freunde.mp3","die H\u00e4user":"die-haeuser.mp3","die B\u00e4ume":"die-baeume.mp3","die R\u00e4ume":"die-raeume.mp3","Sport":"sport.mp3","sp\u00e4t":"spaet.mp3","sparen":"sparen.mp3","der Spa\u00df":"der-spass.mp3","die Sprache":"die-sprache.mp3","stehen":"stehen.mp3","studieren":"studieren.mp3","der Student":"der-student.mp3","stark":"stark.mp3","der Stuhl":"der-stuhl.mp3","starten":"starten.mp3"};
+var CK='de_a1_content_v7', LK='de_a1_learned_v1', FK='de_a1_font_v1', TK='de_a1_theme_v1', PK='de_a1_palette_v1';
+var storeOK = true;
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ storeOK=false; return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ storeOK=false; toast('الجهاز ده مش بيحفظ التعديلات — نزّل الموقع بعد أي تعديل'); } }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+var content = lsGet(CK,null) || clone(BASE);
+var learned = lsGet(LK,{});
+var fontPx  = lsGet(FK,17);
+var theme   = lsGet(TK,'dark');
+var palette = lsGet(PK,'purple');
+var editMode = false;
+var pendingDel = {};
+
+var app = document.getElementById('app');
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function toast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('show'); },2600);
+}
+function lessonTotal(){ var n=0; content.sections.forEach(function(s){ n+=lessonsOf(s).length; }); return n; }
+function totalWords(){ var n=0; content.sections.forEach(function(s){ n+=s.items.length; }); return n; }
+function learnedCount(){ var n=0; content.sections.forEach(function(s){ s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) n++; }); }); return n; }
+function secById(id){ for(var i=0;i<content.sections.length;i++) if(content.sections[i].id===id) return content.sections[i]; return null; }
+function lessonsOf(s){ if(!Array.isArray(s.lessons)) s.lessons=[]; return s.lessons; }
+function groupsOf(L){ if(!Array.isArray(L.groups)) L.groups=[]; return L.groups; }
+function groupById(L,id){ var gs=groupsOf(L); for(var i=0;i<gs.length;i++){ if(gs[i].id===id) return gs[i]; } return null; }
+function lessonById(s,id){ var ls=lessonsOf(s); for(var i=0;i<ls.length;i++){ if(ls[i].id===id) return ls[i]; } return null; }
+function wordsIn(s,lid){
+  return s.items.filter(function(it){
+    if(lid) return it.lesson===lid;
+    return !it.lesson || !lessonById(s,it.lesson);
+  });
+}
+function noteHTML(txt){
+  if(!txt) return '';
+  var lines=String(txt).split('\n'), out='', inList=0;
+  for(var i=0;i<lines.length;i++){
+    var t=lines[i].replace(/\s+$/,''), tr=t.trim();
+    var isB=/^[-\u2022]\s+/.test(tr), isN=(inList===2 && /^\d+[.)]\s+/.test(tr)) || /^1[.)]\s+/.test(tr);
+    if(isB || isN){
+      var want=isN?2:1;
+      if(inList!==want){ if(inList===1) out+='</ul>'; if(inList===2) out+='</ol>'; inList=want;
+        out+=(want===2?'<ol class="notelist">':'<ul class="notelist">'); }
+      out+='<li>'+esc(tr.replace(isN?/^\d+[.)]\s+/:/^[-\u2022]\s+/,''))+'</li>';
+    } else {
+      if(inList===1) out+='</ul>';
+      if(inList===2) out+='</ol>';
+      inList=0;
+      if(tr==='') out+='<div class="notegap"></div>';
+      else out+='<p>'+esc(t)+'</p>';
+    }
+  }
+  if(inList===1) out+='</ul>';
+  if(inList===2) out+='</ol>';
+  return '<div class="lessonnote">'+out+'</div>';
+}
+function saveContent(){ lsSet(CK,content); }
+function saveLearned(){ lsSet(LK,learned); }
+var audioCur=null;
+function ttsSay(text){
+  try{
+    if(!window.speechSynthesis){ toast('الصوت مش متاح على المتصفح ده'); return; }
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='de-DE'; u.rate=0.92;
+    var vs=speechSynthesis.getVoices()||[];
+    for(var i=0;i<vs.length;i++){ if(/^de/i.test(vs[i].lang)){ u.voice=vs[i]; break; } }
+    speechSynthesis.speak(u);
+  }catch(e){ toast('الصوت مش متاح'); }
+}
+function speak(text,btn){
+  if(audioCur){ try{ audioCur.pause(); }catch(e){} audioCur=null; }
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  if(btn){ var bs=document.querySelectorAll('.ib.playing'); for(var j=0;j<bs.length;j++) bs[j].classList.remove('playing'); }
+  var f=AUDIO[text];
+  if(!f){ ttsSay(text); return; }
+  var a, fell=false;
+  try{ a=new Audio('audio/'+f); }catch(e){ ttsSay(text); return; }
+  function fallback(){ if(fell) return; fell=true; if(btn) btn.classList.remove('playing'); ttsSay(text); }
+  a.addEventListener('ended',function(){ if(audioCur===a) audioCur=null; if(btn) btn.classList.remove('playing'); });
+  a.addEventListener('error',fallback);
+  audioCur=a; window.__lastAudio=a;
+  if(btn) btn.classList.add('playing');
+  var p=a.play();
+  if(p&&p.catch) p.catch(fallback);
+}
+function setFont(px){ fontPx=Math.max(15,Math.min(23,px)); document.documentElement.style.setProperty('--fs',fontPx+'px'); lsSet(FK,fontPx); }
+function setTheme(t){ theme=t; document.body.setAttribute('data-theme',t); lsSet(TK,t); }
+function setPalette(x){ palette=x; document.body.setAttribute('data-palette',x); lsSet(PK,x); }
+var PALETTES=[{id:'purple',a:'#8b5cf6',b:'#ec4899'},{id:'blue',a:'#3b82f6',b:'#22d3ee'},
+              {id:'green',a:'#10b981',b:'#a3e635'},{id:'gold',a:'#eab308',b:'#fb923c'}];
+function go(hash){ if(location.hash===hash){ render(); } else { location.hash=hash; } }
+
+/* ---------- router ---------- */
+window.addEventListener('hashchange',render);
+
+function render(){
+  var h=location.hash.replace(/^#\/?/,'');
+  var parts=h.split('/');
+  if(parts[0]==='s' && parts[1]) return renderSection(decodeURIComponent(parts[1]));
+  if(parts[0]==='q' && parts[1]) return renderQuiz(decodeURIComponent(parts[1]));
+  return renderHome();
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var tot=totalWords(), lc=learnedCount();
+  var html='';
+  html+='<div class="bar">'
+      + '<div class="brand">🇩🇪 <span class="t">'+esc(content.site.title)+'</span></div>'
+      + '<div class="spacer"></div>'
+      + '<div class="tools">'
+      +   '<button class="chip" data-act="fsdown" aria-label="تصغير الخط">A−</button>'
+      +   '<button class="chip" data-act="fsup" aria-label="تكبير الخط">A+</button>'
+      +   '<button class="chip" data-act="appearance" aria-label="المظهر">🎨</button>'
+      + '</div></div>';
+  html+='<div class="hero"><h1>'+esc(content.site.title)+'</h1><p>'+esc(content.site.subtitle)+'</p>'
+      + (editMode?'<button class="btn sm" data-act="editsite" style="margin-top:8px">✎ غيّر الاسم والوصف</button>':'')
+      + '</div>';
+  html+='<div class="meta">'+tot+' كلمة · '+lessonTotal()+' دروس</div>';
+  html+='<div class="search" id="searchbox">'
+      + '<span class="ic">🔍</span>'
+      + '<input id="q" type="search" placeholder="دوّر على كلمة بالعربي أو بالألماني" autocomplete="off">'
+      + '<button class="x" data-act="clearq" aria-label="مسح">✕</button>'
+      + '</div>';
+  html+='<div class="prog"><span id="pcount">'+lc+' من '+tot+' كلمة</span>'
+      + '<div class="track"><div class="fill" style="width:'+(tot?Math.round(lc/tot*100):0)+'%"></div></div></div>';
+  html+='<div id="listarea">'+pillsHTML()+'</div>';
+  html+='<div class="actions one">'
+      + '<button class="btn" data-act="addsection">＋ قسم جديد</button>'
+      + '</div>';
+  html+='<div class="utils">'
+      + '<button class="btn sm'+(editMode?' primary':'')+'" data-act="editmode">'+(editMode?'خلصت التعديل':'✎ تعديل')+'</button>'
+      + '<button class="btn sm" data-act="export">⬇️ نزّل الموقع</button>'
+      + '<button class="btn sm" data-act="help">؟ إزاي تضيف كلامك</button>'
+      + (editMode?'<button class="btn sm" data-act="reset">🗑 رجوع للأصل</button>':'')
+      + '</div>';
+  html+='<div class="foot">كل حاجة في ملف واحد — الموقع بتاعك انت</div>';
+  app.innerHTML=html;
+  document.title=content.site.title+' — A1';
+  var q=document.getElementById('q');
+  q.addEventListener('input',function(){ onSearch(q.value); });
+}
+function pillsHTML(){
+  var html='<div class="pills">';
+  content.sections.forEach(function(s){
+    var done=0; s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) done++; });
+    html+='<button class="pill" data-act="open" data-id="'+esc(s.id)+'">'
+        + '<span class="em">'+esc(s.emoji||'📘')+'</span>'
+        + '<span class="meta">'+esc(s.title)+(s.sub?'<span class="sub">'+esc(s.sub)+'</span>':'')+'</span>'
+        + '<span class="n">'+(done? done+'/'+s.items.length : s.items.length)+'</span>'
+        + '</button>';
+  });
+  html+='</div>';
+  return html;
+}
+function onSearch(v){
+  var box=document.getElementById('searchbox');
+  var area=document.getElementById('listarea');
+  v=(v||'').trim();
+  box.classList.toggle('has',!!v);
+  if(!v){ area.innerHTML=pillsHTML(); return; }
+  var q=v.toLowerCase(), groups=[], n=0;
+  content.sections.forEach(function(s){
+    var rows=[];
+    s.items.forEach(function(it){
+      if((it.de+' '+it.ar+' '+(it.pr||'')).toLowerCase().indexOf(q)>-1) rows.push(it);
+    });
+    if(rows.length){ groups.push({s:s,rows:rows}); n+=rows.length; }
+  });
+  if(!n){ area.innerHTML='<div class="empty">مفيش نتيجة لـ «'+esc(v)+'»</div>'; return; }
+  var html='<div class="grouphead">'+n+' نتيجة</div>';
+  groups.forEach(function(g){
+    html+='<div class="grouphead" style="color:var(--acc)">'+esc(g.s.emoji||'')+' '+esc(g.s.title)+'</div><div class="list">';
+    g.rows.forEach(function(it,ix){ html+=rowHTML(g.s,it,false,ix); });
+    html+='</div>';
+  });
+  area.innerHTML=html;
+}
+
+/* ---------- section ---------- */
+function renderSection(id){
+  var s=secById(id);
+  if(!s){ go('#/'); return; }
+  var done=0; s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) done++; });
+  var ls=lessonsOf(s);
+  var html='';
+  html+='<div class="bar">'
+      + '<button class="chip" data-act="back" aria-label="رجوع">→</button>'
+      + '<div class="brand"><span class="t">'+esc(s.emoji||'📘')+' '+esc(s.title)+'</span></div>'
+      + '<div class="spacer"></div>'
+      + '<button class="chip'+(editMode?' on':'')+'" data-act="editmode" aria-label="تعديل">✎</button>'
+      + '</div>';
+  if(s.sub) html+='<div class="grouphead">'+esc(s.sub)+'</div>';
+  html+='<div class="prog"><span>'+done+' من '+s.items.length+' محفوظة</span>'
+      + '<div class="track"><div class="fill" style="width:'+(s.items.length?Math.round(done/s.items.length*100):0)+'%"></div></div></div>';
+  html+='<div class="actions" style="margin-top:0">'
+      + '<button class="btn primary wide" data-act="quiz" data-id="'+esc(s.id)+'">🎯 اختبر نفسك</button>'
+      + '<button class="btn" data-act="addword" data-id="'+esc(s.id)+'">＋ كلمة</button>'
+      + '<button class="btn" data-act="addlesson" data-id="'+esc(s.id)+'">＋ درس</button>'
+      + '</div>';
+  if(ls.length){
+    ls.forEach(function(L){
+      var items=wordsIn(s,L.id);
+      html+='<div class="lessonhead"><span class="lt">'+esc(L.title)+'</span><span class="ln">'+items.length+'</span>'
+          + (editMode?'<button class="ib del" data-act="dellesson" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" aria-label="مسح الدرس">✕</button>':'')
+          + '</div>';
+      if(L.note) html+=noteHTML(L.note);
+      if(editMode){
+        html+='<div class="noteedit">'
+            + '<button class="btn sm" data-act="editnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">'+(L.note?'✎ عدّل الملاحظة':'＋ ملاحظة')+'</button>'
+            + (L.note?'<button class="btn sm" data-act="delnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">✕ امسح الملاحظة</button>':'')
+            + '<button class="btn sm" data-act="addgroup" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'">＋ مجموعة</button>'
+            + '</div>';
+      }
+      var gs=groupsOf(L);
+      if(gs.length>=3){
+        html+='<div class="jump">';
+        gs.forEach(function(G){ html+='<button class="jchip g-t'+(G.tone||0)+'" data-act="jump" data-gid="'+esc(G.id)+'">'+esc(G.title)+'</button>'; });
+        html+='</div>';
+      }
+      if(gs.length){
+        gs.forEach(function(G){
+          var gi=items.filter(function(it){ return it.group===G.id; });
+          html+='<div class="grp g-t'+(G.tone||0)+'">';
+          html+='<div class="subhead" id="g_'+esc(G.id)+'"><span class="st">'+esc(G.title)+'</span><span class="sn">'+gi.length+'</span>'
+              + (editMode?'<button class="ib del" data-act="delgroup" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" data-gid="'+esc(G.id)+'" aria-label="مسح المجموعة">✕</button>':'')
+              + '</div>';
+          if(G.note) html+=noteHTML(G.note);
+          if(editMode){
+            html+='<div class="noteedit">'
+                + '<button class="btn sm" data-act="editgnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" data-gid="'+esc(G.id)+'">'+(G.note?'✎ عدّل الملاحظة':'＋ ملاحظة')+'</button>'
+                + (G.note?'<button class="btn sm" data-act="delgnote" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" data-gid="'+esc(G.id)+'">✕ امسح الملاحظة</button>':'')
+                + '</div>';
+          }
+          if(gi.length){
+            html+='<div class="list">';
+            gi.forEach(function(it,ix){ html+=rowHTML(s,it,editMode,ix); });
+            html+='</div>';
+          } else if(!G.note){
+            html+='<div class="empty sm">مفيش كلمات في المجموعة دي.</div>';
+          }
+          html+='</div>';
+        });
+        var rest=items.filter(function(it){ return !it.group || !groupById(L,it.group); });
+        if(rest.length){
+          html+='<div class="subhead"><span class="st">كلمات من غير مجموعة</span><span class="sn">'+rest.length+'</span></div><div class="list">';
+          rest.forEach(function(it,ix){ html+=rowHTML(s,it,editMode,ix); });
+          html+='</div>';
+        }
+      } else if(items.length){
+        html+='<div class="list">';
+        items.forEach(function(it,ix){ html+=rowHTML(s,it,editMode,ix); });
+        html+='</div>';
+      } else {
+        html+='<div class="empty">الدرس ده لسه فاضي — اضغط «＋ كلمة» واختار «'+esc(L.title)+'».</div>';
+      }
+    });
+    var loose=wordsIn(s,'');
+    if(loose.length){
+      html+='<div class="grouphead">كلمات من غير درس</div><div class="list">';
+      loose.forEach(function(it,ix){ html+=rowHTML(s,it,editMode,ix); });
+      html+='</div>';
+    }
+  } else if(!s.items.length){
+    html+='<div class="empty">القسم ده فاضي — اضغط «＋ درس» تعمل أول درس، أو «＋ كلمة» تزوّد أول كلمة فيه.</div>';
+  } else {
+    html+='<div class="list">';
+    s.items.forEach(function(it,ix){ html+=rowHTML(s,it,editMode,ix); });
+    html+='</div>';
+  }
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+}
+var ROWHUES=[262,24,142,217,330,84,38,173];
+function rowHue(tone,ri){
+  var i=((tone||0)+(ri||0))%ROWHUES.length; if(i<0) i+=ROWHUES.length;
+  return ROWHUES[i];
+}
+function rowHTML(s,it,withDel,ri){
+  var key=s.id+'::'+it.de, on=!!learned[key];
+  var L=it.lesson?lessonById(s,it.lesson):null, G=(L&&it.group)?groupById(L,it.group):null;
+  return '<div class="row'+(it.kind==='s'?' sent':'')+(on?' done':'')+'" style="--rh:'+rowHue(G?G.tone:0,ri)+'" data-key="'+esc(key)+'">'
+    + '<div class="txt">'
+    +   '<div class="de">'+esc(it.de)+'</div>'
+    +   '<div class="ar">'+esc(it.ar)+(it.pr?' <span class="pr">· '+esc(it.pr)+'</span>':'')+'</div>'
+    + '</div>'
+    + '<div class="rb">'
+    +   '<button class="ib" data-act="say" data-say="'+esc(it.say||it.de)+'" aria-label="اسمع">🔊</button>'
+    +   '<button class="ib'+(on?' ok':'')+'" data-act="mark" data-key="'+esc(key)+'" aria-label="محفوظة">'+(on?'✓':'○')+'</button>'
+    +   '<button class="ib del'+(withDel?'':' hide')+'" data-act="del" data-sid="'+esc(s.id)+'" data-de="'+esc(it.de)+'" aria-label="مسح">✕</button>'
+    + '</div></div>';
+}
+
+/* ---------- quiz ---------- */
+var quiz=null;
+function renderQuiz(id){
+  var s=secById(id);
+  if(!s||!s.items.length){ go('#/'); return; }
+  if(!quiz||quiz.sid!==id){
+    var arr=s.items.slice();
+    for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i];arr[i]=arr[j];arr[j]=t; }
+    quiz={sid:id,arr:arr,i:0,show:false,ok:0};
+  }
+  if(quiz.i>=quiz.arr.length) return quizDone(s);
+  var it=quiz.arr[quiz.i];
+  var html='';
+  html+='<div class="bar"><button class="chip" data-act="back" aria-label="رجوع">→</button>'
+      + '<div class="brand"><span class="t">🎯 '+esc(s.title)+'</span></div><div class="spacer"></div>'
+      + '<button class="chip" data-act="say" data-say="'+esc(it.de)+'" aria-label="اسمع">🔊</button></div>';
+  html+='<div class="qbar"><span dir="ltr">'+(quiz.i+1)+' / '+quiz.arr.length+'</span><span>عرفت '+quiz.ok+'</span></div>';
+  html+='<div class="qcard" data-act="flip">'
+      + '<div class="q">'+esc(it.de)+'</div>'
+      + (quiz.show
+          ? '<div class="a">'+esc(it.ar)+'</div>'+(it.pr?'<div class="ap">'+esc(it.pr)+'</div>':'')
+          : '<div class="hint">اضغط عشان تشوف المعنى</div>')
+      + '</div>';
+  if(quiz.show){
+    html+='<div class="actions">'
+        + '<button class="btn" data-act="no">مش عارفها</button>'
+        + '<button class="btn primary" data-act="yes">عرفتها ✓</button>'
+        + '</div>';
+  } else {
+    html+='<div class="actions"><button class="btn wide primary" data-act="flip">شوف المعنى</button></div>';
+  }
+  app.innerHTML=html;
+}
+function quizDone(s){
+  var html='';
+  html+='<div class="bar"><button class="chip" data-act="back">→</button><div class="brand"><span class="t">🎯 '+esc(s.title)+'</span></div></div>';
+  html+='<div class="qcard"><div class="q" style="font-size:1.3rem">خلصت 🎉</div>'
+      + '<div class="a">عرفت '+quiz.ok+' من '+quiz.arr.length+'</div>'
+      + '<div class="hint">الكلمات اللي عرفتها اتعلّمت عليها ✓</div></div>';
+  html+='<div class="actions">'
+      + '<button class="btn" data-act="again" data-id="'+esc(s.id)+'">لفة تانية</button>'
+      + '<button class="btn primary" data-act="back">رجوع للقسم</button>'
+      + '</div>';
+  app.innerHTML=html;
+}
+
+/* ---------- dialogs ---------- */
+function dialog(html){
+  var d=document.createElement('dialog');
+  d.innerHTML=html;
+  d.setAttribute('tabindex','-1');
+  document.body.appendChild(d);
+  d.addEventListener('close',function(){ d.remove(); });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  d.showModal();
+  d.focus();
+  d.scrollTop=0;
+  return d;
+}
+function addWordDialog(sid){
+  var opts=content.sections.map(function(s){
+    return '<option value="'+esc(s.id)+'"'+(s.id===sid?' selected':'')+'>'+esc(s.title)+'</option>';
+  }).join('');
+  var d=dialog(
+    '<h3>كلمة جديدة</h3>'
+    + '<label>بالألماني</label><input class="de" id="w-de" placeholder="die Straße" autocapitalize="off" spellcheck="false">'
+    + '<label>بالعربي</label><input id="w-ar" placeholder="الشارع">'
+    + '<label>النطق بالعربي (اختياري)</label><input id="w-pr" placeholder="دي شتراسه">'
+    + '<label>القسم</label><select id="w-sec">'+opts+'</select>'
+    + '<label>الدرس</label><select id="w-les"></select>'
+    + '<label>المجموعة</label><select id="w-grp"></select>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="w-save">حفظ</button></div>'
+  );
+  function fillGroups(){
+    var s=secById(d.querySelector('#w-sec').value);
+    var L=s?lessonById(s,d.querySelector('#w-les').value):null;
+    var gs=L?groupsOf(L):[];
+    var h='<option value="">بدون مجموعة</option>';
+    gs.forEach(function(G){ h+='<option value="'+esc(G.id)+'">'+esc(G.title)+'</option>'; });
+    d.querySelector('#w-grp').innerHTML=h;
+  }
+  function fillLessons(){
+    var s=secById(d.querySelector('#w-sec').value);
+    var ls=s?lessonsOf(s):[];
+    var h='<option value="">بدون درس</option>';
+    ls.forEach(function(L){ h+='<option value="'+esc(L.id)+'">'+esc(L.title)+'</option>'; });
+    var sel=d.querySelector('#w-les');
+    sel.innerHTML=h;
+    if(ls.length) sel.value=ls[0].id;
+    fillGroups();
+  }
+  fillLessons();
+  d.querySelector('#w-sec').onchange=fillLessons;
+  d.querySelector('#w-les').onchange=fillGroups;
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#w-save').onclick=function(){
+    var de=d.querySelector('#w-de').value.trim();
+    var ar=d.querySelector('#w-ar').value.trim();
+    var pr=d.querySelector('#w-pr').value.trim();
+    var sid2=d.querySelector('#w-sec').value;
+    var lid=d.querySelector('#w-les').value||'';
+    var gid=d.querySelector('#w-grp').value||'';
+    if(!de||!ar){ toast('اكتب الكلمة الألماني والعربي'); return; }
+    var s=secById(sid2);
+    if(!s) return;
+    if(lid && !lessonById(s,lid)) lid='';
+    var L2=lid?lessonById(s,lid):null;
+    if(gid && (!L2 || !groupById(L2,gid))) gid='';
+    var it={de:de,ar:ar,pr:pr};
+    if(lid) it.lesson=lid;
+    if(gid) it.group=gid;
+    s.items.push(it);
+    saveContent(); d.close(); toast('اتضافت ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#w-de').focus(); },50);
+}
+function addGroupDialog(sid,lid){
+  var s=secById(sid); if(!s) return;
+  var L=lessonById(s,lid); if(!L) return;
+  var d=dialog(
+    '<h3>مجموعة جديدة في «'+esc(L.title)+'»</h3>'
+    + '<label>اسم المجموعة</label><input id="g-t" placeholder="حروف متحركة">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="g-save">إنشاء</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#g-save').onclick=function(){
+    var t=d.querySelector('#g-t').value.trim();
+    if(!t){ toast('اكتب اسم المجموعة'); return; }
+    groupsOf(L).push({id:'g'+Date.now().toString(36), title:t});
+    saveContent(); d.close(); toast('اتعملت ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#g-t').focus(); },50);
+}
+function addLessonDialog(sid){
+  var s=secById(sid);
+  if(!s) return;
+  var d=dialog(
+    '<h3>درس جديد</h3>'
+    + '<label>اسم الدرس</label><input id="l-t" placeholder="درس التحيات">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="l-save">إنشاء</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#l-save').onclick=function(){
+    var t=d.querySelector('#l-t').value.trim();
+    if(!t){ toast('اكتب اسم الدرس'); return; }
+    lessonsOf(s).push({id:'l'+Date.now().toString(36), title:t});
+    saveContent(); d.close(); toast('اتعمل ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#l-t').focus(); },50);
+}
+function noteDialog(sid,lid,gid){
+  var s=secById(sid); if(!s) return;
+  var L=lessonById(s,lid); if(!L) return;
+  var G=gid?groupById(L,gid):null;
+  if(gid && !G) return;
+  var tgt=G||L;
+  var d=dialog(
+    '<h3>ملاحظة «'+esc(tgt.title)+'»</h3>'
+    + '<label>النص — كل سطر بيظهر في سطر لوحده، وابدأ السطر بـ - عشان يطلع نقطة</label>'
+    + '<textarea id="n-t"></textarea>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="n-save">حفظ</button></div>'
+  );
+  var ta=d.querySelector('#n-t');
+  ta.value=tgt.note||'';
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#n-save').onclick=function(){
+    var v=ta.value.replace(/\r\n/g,'\n').replace(/\s+$/,'');
+    if(v) tgt.note=v; else delete tgt.note;
+    saveContent(); d.close(); render(); toast(v?'اتحفظت ✓':'اتمسحت');
+  };
+  setTimeout(function(){ ta.focus(); },50);
+}
+function appearanceDialog(){
+  var sw=PALETTES.map(function(pp){
+    return '<button class="swatch'+(palette===pp.id?' on':'')+'" data-act="palette" data-pal="'+pp.id+'">'
+        + '<span class="dot" style="background:linear-gradient(135deg,'+pp.a+','+pp.b+')"></span></button>';
+  }).join('');
+  var d=dialog(
+    '<h3>المظهر</h3>'
+    + '<label>اللون</label><div class="swatches">'+sw+'</div>'
+    + '<label>الوضع</label><div class="modes">'
+    +   '<button class="btn'+(theme==='dark'?' primary':'')+'" data-act="settheme" data-th="dark">🌙 داكن</button>'
+    +   '<button class="btn'+(theme==='light'?' primary':'')+'" data-act="settheme" data-th="light">☀️ فاتح</button>'
+    + '</div>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">تمام</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+}
+function addSectionDialog(){
+  var d=dialog(
+    '<h3>قسم جديد</h3>'
+    + '<label>اسم القسم</label><input id="s-t" placeholder="مثال: كلمات المدرسة">'
+    + '<label>بالألماني (اختياري)</label><input class="de" id="s-s" placeholder="Schule">'
+    + '<label>إيموجي (اختياري)</label><input id="s-e" placeholder="🏫" maxlength="4">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="s-save">إنشاء</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#s-save').onclick=function(){
+    var t=d.querySelector('#s-t').value.trim();
+    if(!t){ toast('اكتب اسم القسم'); return; }
+    var id='c'+Date.now().toString(36);
+    content.sections.push({id:id,emoji:d.querySelector('#s-e').value.trim()||'📘',title:t,sub:d.querySelector('#s-s').value.trim(),items:[]});
+    saveContent(); d.close(); toast('اتعمل ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#s-t').focus(); },50);
+}
+function helpDialog(){
+  var d=dialog(
+    '<h3>إزاي تضيف كلامك</h3>'
+    + '<div class="help">'
+    + '<h4>1) ضيف كلمة</h4>'
+    + '<p>افتح أي قسم ← <b>＋ كلمة</b> ← اكتب الألماني والعربي ← اختار الدرس ← حفظ.</p>'
+    + '<h4>2) ضيف درس جوه القسم</h4>'
+    + '<p>افتح القسم ← <b>＋ درس</b> ← اكتب اسم الدرس ← إنشاء. الكلمة بتتحط تحت الدرس اللي تختاره من قائمة «الدرس».</p>'
+    + '<p>وعايز تقسّم الدرس لمجموعات؟ دوس <b>✎ تعديل</b> جوه القسم ← <b>＋ مجموعة</b> تحت الدرس ← اكتب اسم المجموعة. وبعد كده في «＋ كلمة» اختار المجموعة من قائمة «المجموعة».</p>'
+    + '<h4>3) ضيف ملاحظة تحت الدرس</h4>'
+    + '<p>دوس <b>✎ تعديل</b> جوه القسم ← <b>＋ ملاحظة</b> تحت الدرس ← اكتب النص. كل سطر بيظهر في سطر، وابدأ السطر بـ <code>-</code> عشان يطلع نقطة.</p>'
+    + '<h4>4) ضيف قسم</h4>'
+    + '<p>من الصفحة الأولى: <b>＋ قسم جديد</b> ← اكتب الاسم ← إنشاء، وبعدها ضيف فيه دروس وكلمات.</p>'
+    + '<h4>5) نزّل نسخة من موقعك</h4>'
+    + '<p>اضغط <b>⬇️ نزّل الموقع</b>. هينزل ملف <code>index.html</code> فيه كل اللي ضفته. ده الملف اللي ترفعه أونلاين أو تحتفظ بيه.</p>'
+    + '<h4>6) حطّه أونلاين مجانًا (GitHub Pages)</h4>'
+    + '<ol>'
+    + '<li>اعمل حساب على <code>github.com</code>.</li>'
+    + '<li>اعمل Repository جديد اسمه مثلًا <code>german</code> واختار <b>Public</b>.</li>'
+    + '<li>دوس <b>Add file ← Upload files</b> وارفع ملف <code>index.html</code>.</li>'
+    + '<li>من <b>Settings ← Pages</b>: Branch: <code>main</code> و Folder: <code>/ (root)</code> ثم Save.</li>'
+    + '<li>استنى دقيقة، وموقعك هيبقى على: <code>اسم-حسابك.github.io/german</code></li>'
+    + '</ol>'
+    + '<h4>7) عدّلت بعد ما رفعته؟</h4>'
+    + '<p>نزّل الموقع تاني، وارفع الملف الجديد مكان القديم (Upload files ← هيستبدله). دقيقة وبيتحدّث.</p>'
+    + '<h4>مهم</h4>'
+    + '<p>لو فتحت الملف من تليفونك على طول، التعديلات بتفضل في الصفحة بس وبتضيع لما تقفلها — عشان كده <b>نزّل الموقع بعد أي إضافة</b>. أما على لينك أونلاين، التعديلات بتتحفظ على جهازك لوحده.</p>'
+    + '</div>'
+    + '<div class="dlgbtns"><button class="btn primary" data-close="1">تمام</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+}
+function editSiteDialog(){
+  var d=dialog(
+    '<h3>اسم الموقع</h3>'
+    + '<label>العنوان</label><input id="e-t" value="'+esc(content.site.title)+'">'
+    + '<label>الوصف تحت العنوان</label><input id="e-s" value="'+esc(content.site.subtitle)+'">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="e-save">حفظ</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#e-save').onclick=function(){
+    var t=d.querySelector('#e-t').value.trim(), sb=d.querySelector('#e-s').value.trim();
+    if(!t){ toast('اكتب عنوان'); return; }
+    content.site.title=t; content.site.subtitle=sb; saveContent(); d.close(); render(); toast('اتحفظ ✓');
+  };
+}
+function resetDialog(){
+  var d=dialog(
+    '<h3>رجوع للأصل</h3><p style="font-size:.88rem;color:var(--muted);margin:0">هيمسح كل الكلمات والأقسام اللي ضفتها انت، ويرجّع الموقع زي ما استلمته. الكلمات المحفوظة (✓) مش هتتمسح.</p>'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="r-ok">امسح</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#r-ok').onclick=function(){
+    content=clone(BASE); saveContent(); d.close(); toast('رجع للأصل'); render();
+  };
+}
+
+/* ---------- export ---------- */
+function exportSite(){
+  var doc=document.documentElement.cloneNode(true);
+  var dataEl=doc.querySelector('#data');
+  if(dataEl) dataEl.textContent=JSON.stringify(content).replace(/<\//g,'<\\/');
+  var a0=doc.querySelector('#app'); if(a0) a0.innerHTML='';
+  var html='<!doctype html>\n'+doc.outerHTML;
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download='index.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },6000);
+  toast('نزل ملف index.html — ده موقعك بكل اللي ضفته');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+  if(act==='fsdown'){ setFont(fontPx-1); return; }
+  if(act==='fsup'){ setFont(fontPx+1); return; }
+  if(act==='theme'){ setTheme(theme==='dark'?'light':'dark'); render(); return; }
+  if(act==='appearance'){ appearanceDialog(); return; }
+  if(act==='palette'){
+    setPalette(el.getAttribute('data-pal'));
+    var sws=el.parentNode.children;
+    for(var si=0;si<sws.length;si++){ sws[si].classList.toggle('on', sws[si]===el); }
+    return;
+  }
+  if(act==='settheme'){
+    setTheme(el.getAttribute('data-th'));
+    var mb=el.parentNode.children;
+    for(var mi=0;mi<mb.length;mi++){ mb[mi].classList.toggle('primary', mb[mi]===el); }
+    return;
+  }
+  if(act==='jump'){
+    var jt=document.getElementById('g_'+el.getAttribute('data-gid'));
+    if(jt && jt.scrollIntoView) jt.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  if(act==='open'){ go('#/s/'+encodeURIComponent(el.getAttribute('data-id'))); return; }
+  if(act==='back'){ go('#/'); return; }
+  if(act==='clearq'){ var qi=document.getElementById('q'); if(qi){ qi.value=''; onSearch(''); } return; }
+  if(act==='editmode'){ editMode=!editMode; render(); return; }
+  if(act==='addword'){ addWordDialog(el.getAttribute('data-id')); return; }
+  if(act==='addgroup'){ addGroupDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid')); return; }
+  if(act==='delgroup'){
+    var dsid=el.getAttribute('data-sid'), dlid=el.getAttribute('data-lid'), dgid=el.getAttribute('data-gid');
+    var dpk='G:'+dsid+'::'+dgid;
+    if(!pendingDel[dpk]){ pendingDel[dpk]=1; el.textContent='متأكد؟'; el.style.width='auto'; el.style.padding='0 10px';
+      setTimeout(function(){ pendingDel[dpk]=0; render(); },3000); return; }
+    var dsec=secById(dsid); var dL=dsec?lessonById(dsec,dlid):null; if(!dL) return;
+    dL.groups=groupsOf(dL).filter(function(G){ return G.id!==dgid; });
+    dsec.items=dsec.items.filter(function(it){ return it.group!==dgid; });
+    saveContent(); render(); toast('اتمسحت المجموعة وكلماتها'); return;
+  }
+  if(act==='editgnote'){ noteDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid'), el.getAttribute('data-gid')); return; }
+  if(act==='delgnote'){
+    var gsSid=el.getAttribute('data-sid'), gsLid=el.getAttribute('data-lid'), gsGid=el.getAttribute('data-gid');
+    var gnpk='GN:'+gsSid+'::'+gsGid;
+    if(!pendingDel[gnpk]){ pendingDel[gnpk]=1; el.textContent='متأكد؟';
+      setTimeout(function(){ pendingDel[gnpk]=0; render(); },3000); return; }
+    var gsSec=secById(gsSid), gsL=gsSec?lessonById(gsSec,gsLid):null, gsG=gsL?groupById(gsL,gsGid):null; if(!gsG) return;
+    delete gsG.note; saveContent(); render(); toast('اتمسحت'); return;
+  }
+  if(act==='editnote'){ noteDialog(el.getAttribute('data-sid'), el.getAttribute('data-lid')); return; }
+  if(act==='delnote'){
+    var nsid=el.getAttribute('data-sid'), nlid=el.getAttribute('data-lid');
+    var npk='N:'+nsid+'::'+nlid;
+    if(!pendingDel[npk]){ pendingDel[npk]=1; el.textContent='متأكد؟';
+      setTimeout(function(){ pendingDel[npk]=0; render(); },3000); return; }
+    var nsec=secById(nsid), nL=nsec?lessonById(nsec,nlid):null; if(!nL) return;
+    delete nL.note; saveContent(); render(); toast('اتمسحت'); return;
+  }
+  if(act==='addlesson'){ addLessonDialog(el.getAttribute('data-id')); return; }
+  if(act==='addsection'){ addSectionDialog(); return; }
+  if(act==='help'){ helpDialog(); return; }
+  if(act==='editsite'){ editSiteDialog(); return; }
+  if(act==='reset'){ resetDialog(); return; }
+  if(act==='export'){ exportSite(); return; }
+  if(act==='say'){ speak(el.getAttribute('data-say'), el); return; }
+  if(act==='mark'){
+    var k=el.getAttribute('data-key');
+    if(learned[k]) delete learned[k]; else learned[k]=1;
+    saveLearned(); render(); return;
+  }
+  if(act==='del'){
+    var sid=el.getAttribute('data-sid'), de=el.getAttribute('data-de');
+    var pk=sid+'::'+de;
+    if(!pendingDel[pk]){ pendingDel[pk]=1; el.textContent='متأكد؟'; el.style.width='auto'; el.style.padding='0 10px';
+      setTimeout(function(){ pendingDel[pk]=0; render(); },3000); return; }
+    var s=secById(sid); if(!s) return;
+    s.items=s.items.filter(function(it){ return it.de!==de; });
+    delete learned[pk]; saveContent(); saveLearned(); render(); toast('اتمسحت'); return;
+  }
+  if(act==='dellesson'){
+    var lsid=el.getAttribute('data-sid'), llid=el.getAttribute('data-lid');
+    var lpk='L:'+lsid+'::'+llid;
+    if(!pendingDel[lpk]){ pendingDel[lpk]=1; el.textContent='متأكد؟'; el.style.width='auto'; el.style.padding='0 10px';
+      setTimeout(function(){ pendingDel[lpk]=0; render(); },3000); return; }
+    var lsec=secById(lsid); if(!lsec) return;
+    lsec.lessons=lessonsOf(lsec).filter(function(L){ return L.id!==llid; });
+    lsec.items=lsec.items.filter(function(it){ return it.lesson!==llid; });
+    saveContent(); render(); toast('اتمسح الدرس وكلماته'); return;
+  }
+  if(act==='quiz'){ quiz=null; go('#/q/'+encodeURIComponent(el.getAttribute('data-id'))); return; }
+  if(act==='flip'){ if(!quiz) return; quiz.show=!quiz.show; renderQuiz(quiz.sid); return; }
+  if(act==='yes'||act==='no'){
+    if(!quiz) return;
+    var cur=quiz.arr[quiz.i];
+    if(act==='yes'){ learned[quiz.sid+'::'+cur.de]=1; quiz.ok++; saveLearned(); }
+    quiz.i++; quiz.show=false; renderQuiz(quiz.sid); return;
+  }
+  if(act==='again'){ quiz=null; renderQuiz(el.getAttribute('data-id')); return; }
+});
+
+/* ---------- boot ---------- */
+document.documentElement.style.setProperty('--fs',fontPx+'px');
+document.body.setAttribute('data-theme',theme);
+document.body.setAttribute('data-palette',palette);
+if(!location.hash) location.hash='#/';
+render();
+window.addEventListener('error',function(ev){
+  document.documentElement.setAttribute('data-err', (ev.message||'err')+' @'+(ev.lineno||0));
+});
+})();
+</script>
+</body>
+</html>
