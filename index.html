@@ -126,6 +126,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ib.ok{color:var(--ok);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.12)}
 .ib.del{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
 .ib.hide{display:none}
+.lessonhead{display:flex;align-items:center;gap:8px;margin:18px 2px 6px;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.lessonhead .lt{flex:1;min-width:0;font-weight:800;font-size:.95rem;unicode-bidi:plaintext;text-align:start}
+.lessonhead .ln{font-size:.78rem;color:var(--muted);font-weight:800}
+.lessonhead .ib{width:34px;height:34px}
 .grouphead{font-size:.78rem;color:var(--muted);font-weight:800;margin:14px 4px 2px;unicode-bidi:plaintext;text-align:start}
 .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:.9rem}
 
@@ -182,7 +186,7 @@ body[data-theme="light"] #toast{background:#1b2237;color:#fff}
 <div class="wrap" id="app"></div>
 <div id="toast"></div>
 
-<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[]}</script>
+<script type="application/json" id="data">{"site":{"title":"الألماني بتاعي","subtitle":""},"sections":[{"id":"a1","emoji":"📘","title":"المستوى A1","sub":"","lessons":[{"id":"l1","title":"درس التحيات"}],"items":[]}]}</script>
 
 <script>
 (function(){
@@ -215,6 +219,14 @@ function toast(msg){
 function totalWords(){ var n=0; content.sections.forEach(function(s){ n+=s.items.length; }); return n; }
 function learnedCount(){ var n=0; content.sections.forEach(function(s){ s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) n++; }); }); return n; }
 function secById(id){ for(var i=0;i<content.sections.length;i++) if(content.sections[i].id===id) return content.sections[i]; return null; }
+function lessonsOf(s){ if(!Array.isArray(s.lessons)) s.lessons=[]; return s.lessons; }
+function lessonById(s,id){ var ls=lessonsOf(s); for(var i=0;i<ls.length;i++){ if(ls[i].id===id) return ls[i]; } return null; }
+function wordsIn(s,lid){
+  return s.items.filter(function(it){
+    if(lid) return it.lesson===lid;
+    return !it.lesson || !lessonById(s,it.lesson);
+  });
+}
 function saveContent(){ lsSet(CK,content); }
 function saveLearned(){ lsSet(LK,learned); }
 function speak(text){
@@ -321,6 +333,7 @@ function renderSection(id){
   var s=secById(id);
   if(!s){ go('#/'); return; }
   var done=0; s.items.forEach(function(it){ if(learned[s.id+'::'+it.de]) done++; });
+  var ls=lessonsOf(s);
   var html='';
   html+='<div class="bar">'
       + '<button class="chip" data-act="back" aria-label="رجوع">→</button>'
@@ -334,9 +347,31 @@ function renderSection(id){
   html+='<div class="actions" style="margin-top:0">'
       + '<button class="btn primary" data-act="quiz" data-id="'+esc(s.id)+'">🎯 اختبر نفسك</button>'
       + '<button class="btn" data-act="addword" data-id="'+esc(s.id)+'">＋ كلمة</button>'
+      + '<button class="btn" data-act="addlesson" data-id="'+esc(s.id)+'">＋ درس</button>'
       + '</div>';
-  if(!s.items.length){ html+='<div class="empty">القسم ده فاضي — اضغط «＋ كلمة» وزوّد أول كلمة فيه.</div>'; }
-  else {
+  if(ls.length){
+    ls.forEach(function(L){
+      var items=wordsIn(s,L.id);
+      html+='<div class="lessonhead"><span class="lt">'+esc(L.title)+'</span><span class="ln">'+items.length+'</span>'
+          + (editMode?'<button class="ib del" data-act="dellesson" data-sid="'+esc(s.id)+'" data-lid="'+esc(L.id)+'" aria-label="مسح الدرس">✕</button>':'')
+          + '</div>';
+      if(items.length){
+        html+='<div class="list">';
+        items.forEach(function(it){ html+=rowHTML(s,it,editMode); });
+        html+='</div>';
+      } else {
+        html+='<div class="empty">الدرس ده لسه فاضي — اضغط «＋ كلمة» واختار «'+esc(L.title)+'».</div>';
+      }
+    });
+    var loose=wordsIn(s,'');
+    if(loose.length){
+      html+='<div class="grouphead">كلمات من غير درس</div><div class="list">';
+      loose.forEach(function(it){ html+=rowHTML(s,it,editMode); });
+      html+='</div>';
+    }
+  } else if(!s.items.length){
+    html+='<div class="empty">القسم ده فاضي — اضغط «＋ كلمة» وزوّد أول كلمة فيه.</div>';
+  } else {
     html+='<div class="list">';
     s.items.forEach(function(it){ html+=rowHTML(s,it,editMode); });
     html+='</div>';
@@ -424,21 +459,52 @@ function addWordDialog(sid){
     + '<label>بالعربي</label><input id="w-ar" placeholder="الشارع">'
     + '<label>النطق بالعربي (اختياري)</label><input id="w-pr" placeholder="دي شتراسه">'
     + '<label>القسم</label><select id="w-sec">'+opts+'</select>'
+    + '<label>الدرس</label><select id="w-les"></select>'
     + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="w-save">حفظ</button></div>'
   );
+  function fillLessons(){
+    var s=secById(d.querySelector('#w-sec').value);
+    var ls=s?lessonsOf(s):[];
+    var h='<option value="">بدون درس</option>';
+    ls.forEach(function(L){ h+='<option value="'+esc(L.id)+'">'+esc(L.title)+'</option>'; });
+    var sel=d.querySelector('#w-les');
+    sel.innerHTML=h;
+    if(ls.length) sel.value=ls[0].id;
+  }
+  fillLessons();
+  d.querySelector('#w-sec').onchange=fillLessons;
   d.querySelector('[data-close]').onclick=function(){ d.close(); };
   d.querySelector('#w-save').onclick=function(){
     var de=d.querySelector('#w-de').value.trim();
     var ar=d.querySelector('#w-ar').value.trim();
     var pr=d.querySelector('#w-pr').value.trim();
     var sid2=d.querySelector('#w-sec').value;
+    var lid=d.querySelector('#w-les').value||'';
     if(!de||!ar){ toast('اكتب الكلمة الألماني والعربي'); return; }
     var s=secById(sid2);
     if(!s) return;
-    s.items.push({de:de,ar:ar,pr:pr});
+    if(lid && !lessonById(s,lid)) lid='';
+    s.items.push({de:de,ar:ar,pr:pr,lesson:lid});
     saveContent(); d.close(); toast('اتضافت ✓'); render();
   };
   setTimeout(function(){ d.querySelector('#w-de').focus(); },50);
+}
+function addLessonDialog(sid){
+  var s=secById(sid);
+  if(!s) return;
+  var d=dialog(
+    '<h3>درس جديد</h3>'
+    + '<label>اسم الدرس</label><input id="l-t" placeholder="درس التحيات">'
+    + '<div class="dlgbtns"><button class="btn" data-close="1">إلغاء</button><button class="btn primary" id="l-save">إنشاء</button></div>'
+  );
+  d.querySelector('[data-close]').onclick=function(){ d.close(); };
+  d.querySelector('#l-save').onclick=function(){
+    var t=d.querySelector('#l-t').value.trim();
+    if(!t){ toast('اكتب اسم الدرس'); return; }
+    lessonsOf(s).push({id:'l'+Date.now().toString(36), title:t});
+    saveContent(); d.close(); toast('اتعمل ✓'); render();
+  };
+  setTimeout(function(){ d.querySelector('#l-t').focus(); },50);
 }
 function addSectionDialog(){
   var d=dialog(
@@ -463,12 +529,14 @@ function helpDialog(){
     '<h3>إزاي تضيف كلامك</h3>'
     + '<div class="help">'
     + '<h4>1) ضيف كلمة</h4>'
-    + '<p>افتح أي قسم ← <b>＋ كلمة</b> ← اكتب الألماني والعربي ← حفظ.</p>'
-    + '<h4>2) ضيف قسم</h4>'
-    + '<p>من الصفحة الأولى: <b>＋ قسم جديد</b> ← اكتب الاسم ← إنشاء، وبعدها ضيف فيه كلمات.</p>'
-    + '<h4>3) نزّل نسخة من موقعك</h4>'
+    + '<p>افتح أي قسم ← <b>＋ كلمة</b> ← اكتب الألماني والعربي ← اختار الدرس ← حفظ.</p>'
+    + '<h4>2) ضيف درس جوه القسم</h4>'
+    + '<p>افتح القسم ← <b>＋ درس</b> ← اكتب اسم الدرس ← إنشاء. الكلمة بتتحط تحت الدرس اللي تختاره من قائمة «الدرس».</p>'
+    + '<h4>3) ضيف قسم</h4>'
+    + '<p>من الصفحة الأولى: <b>＋ قسم جديد</b> ← اكتب الاسم ← إنشاء، وبعدها ضيف فيه دروس وكلمات.</p>'
+    + '<h4>4) نزّل نسخة من موقعك</h4>'
     + '<p>اضغط <b>⬇️ نزّل الموقع</b>. هينزل ملف <code>index.html</code> فيه كل اللي ضفته. ده الملف اللي ترفعه أونلاين أو تحتفظ بيه.</p>'
-    + '<h4>4) حطّه أونلاين مجانًا (GitHub Pages)</h4>'
+    + '<h4>5) حطّه أونلاين مجانًا (GitHub Pages)</h4>'
     + '<ol>'
     + '<li>اعمل حساب على <code>github.com</code>.</li>'
     + '<li>اعمل Repository جديد اسمه مثلًا <code>german</code> واختار <b>Public</b>.</li>'
@@ -476,7 +544,7 @@ function helpDialog(){
     + '<li>من <b>Settings ← Pages</b>: Branch: <code>main</code> و Folder: <code>/ (root)</code> ثم Save.</li>'
     + '<li>استنى دقيقة، وموقعك هيبقى على: <code>اسم-حسابك.github.io/german</code></li>'
     + '</ol>'
-    + '<h4>5) عدّلت بعد ما رفعته؟</h4>'
+    + '<h4>6) عدّلت بعد ما رفعته؟</h4>'
     + '<p>نزّل الموقع تاني، وارفع الملف الجديد مكان القديم (Upload files ← هيستبدله). دقيقة وبيتحدّث.</p>'
     + '<h4>مهم</h4>'
     + '<p>لو فتحت الملف من تليفونك على طول، التعديلات بتفضل في الصفحة بس وبتضيع لما تقفلها — عشان كده <b>نزّل الموقع بعد أي إضافة</b>. أما على لينك أونلاين، التعديلات بتتحفظ على جهازك لوحده.</p>'
@@ -539,6 +607,7 @@ document.addEventListener('click',function(e){
   if(act==='clearq'){ var qi=document.getElementById('q'); if(qi){ qi.value=''; onSearch(''); } return; }
   if(act==='editmode'){ editMode=!editMode; render(); return; }
   if(act==='addword'){ addWordDialog(el.getAttribute('data-id')); return; }
+  if(act==='addlesson'){ addLessonDialog(el.getAttribute('data-id')); return; }
   if(act==='addsection'){ addSectionDialog(); return; }
   if(act==='help'){ helpDialog(); return; }
   if(act==='editsite'){ editSiteDialog(); return; }
@@ -558,6 +627,16 @@ document.addEventListener('click',function(e){
     var s=secById(sid); if(!s) return;
     s.items=s.items.filter(function(it){ return it.de!==de; });
     delete learned[pk]; saveContent(); saveLearned(); render(); toast('اتمسحت'); return;
+  }
+  if(act==='dellesson'){
+    var lsid=el.getAttribute('data-sid'), llid=el.getAttribute('data-lid');
+    var lpk='L:'+lsid+'::'+llid;
+    if(!pendingDel[lpk]){ pendingDel[lpk]=1; el.textContent='متأكد؟'; el.style.width='auto'; el.style.padding='0 10px';
+      setTimeout(function(){ pendingDel[lpk]=0; render(); },3000); return; }
+    var lsec=secById(lsid); if(!lsec) return;
+    lsec.lessons=lessonsOf(lsec).filter(function(L){ return L.id!==llid; });
+    lsec.items=lsec.items.filter(function(it){ return it.lesson!==llid; });
+    saveContent(); render(); toast('اتمسح الدرس وكلماته'); return;
   }
   if(act==='quiz'){ quiz=null; go('#/q/'+encodeURIComponent(el.getAttribute('data-id'))); return; }
   if(act==='flip'){ if(!quiz) return; quiz.show=!quiz.show; renderQuiz(quiz.sid); return; }
