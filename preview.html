@@ -119,6 +119,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 }
 .btn.wide{grid-column:1 / -1}
 .btn.sm{height:36px;padding:0 12px;font-size:.78rem;border-radius:11px}
+.actions.one{grid-template-columns:1fr}
+.utils{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.utils .btn{color:var(--muted);background:transparent;border-color:var(--line2)}
+.utils .btn.primary{color:#fff;background:linear-gradient(96deg,var(--acc),var(--acc2));border-color:transparent}
 
 /* ---------- lessons & groups ---------- */
 .lessonhead{
@@ -394,12 +398,14 @@ function renderHome(){
   html+='<div class="prog"><span id="pcount">'+lc+' من '+tot+' كلمة</span>'
       + '<div class="track"><div class="fill" style="width:'+(tot?Math.round(lc/tot*100):0)+'%"></div></div></div>';
   html+='<div id="listarea">'+pillsHTML()+'</div>';
-  html+='<div class="actions">'
+  html+='<div class="actions one">'
       + '<button class="btn" data-act="addsection">＋ قسم جديد</button>'
-      + '<button class="btn'+(editMode?' primary':'')+'" data-act="editmode">'+(editMode?'خلصت التعديل':'✎ تعديل')+'</button>'
-      + '<button class="btn" data-act="export">⬇️ نزّل الموقع</button>'
-      + '<button class="btn" data-act="help">؟ إزاي تضيف كلامك</button>'
-      + (editMode?'<button class="btn wide" data-act="reset">🗑 رجوع للأصل</button>':'')
+      + '</div>';
+  html+='<div class="utils">'
+      + '<button class="btn sm'+(editMode?' primary':'')+'" data-act="editmode">'+(editMode?'خلصت التعديل':'✎ تعديل')+'</button>'
+      + '<button class="btn sm" data-act="export">⬇️ نزّل الموقع</button>'
+      + '<button class="btn sm" data-act="help">؟ إزاي تضيف كلامك</button>'
+      + (editMode?'<button class="btn sm" data-act="reset">🗑 رجوع للأصل</button>':'')
       + '</div>';
   html+='<div class="foot">كل حاجة في ملف واحد — الموقع بتاعك انت</div>';
   app.innerHTML=html;
